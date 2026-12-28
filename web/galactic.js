@@ -342,6 +342,15 @@ async function initPublishedPotentials() {
     const format = ages => ages.map(value => value.toFixed(1)).join(", ");
     row.textContent = `${name} · Midplane crossings ${format(data.planeMyr)} Ma · Radial turns ${format(data.radialTurnMyr)} Ma · Azimuth returns ${format(data.azimuthReturnMyr)} Ma`;
     events.append(row);
+    if (data.solarSensitivity) {
+      const summary = document.createElement("p");
+      const range = key => {
+        const [low, high, count] = data.solarSensitivity[key][0];
+        return `${low.toFixed(2)}–${high.toFixed(2)} Ma (${count}/11 runs)`;
+      };
+      summary.textContent = `${name} · Most recent events across solar input variations · Midplane ${range("planeMyr")} · Radial turn ${range("radialTurnMyr")} · Azimuth return ${range("azimuthReturnMyr")}`;
+      events.append(summary);
+    }
   }
   function render() {
     const time = age.valueAsNumber;

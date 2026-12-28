@@ -27,8 +27,32 @@ def check_browser(base, snapshot):
         page.goto(urljoin(base, "overlap.html?event=OMNI+IMF+sector+shift+away+from+Sun"
                               "&event=New+Moon&before=2024-01-12&days=7"))
         expect(page.locator("#event-result")).to_contain_text("2024-01-11")
+        page.locator("#event-file").set_input_files({
+            "name": "observations.tsv",
+            "mimeType": "text/tab-separated-values",
+            "buffer": b"event\tdate\tsource\nNew Moon\t2024-01-12\tTest record\n",
+        })
+        expect(page.locator("#event-import")).to_contain_text("Added 1")
+        expect(page.locator("#event-result")).to_contain_text("2024-01-12")
+        expected = page.locator("#event-result").text_content()
+        with page.expect_download() as download:
+            page.locator("#download-overlap-bundle").click()
+        artifact = download.value.path()
+        saved = json.loads(artifact.read_text(encoding="utf-8"))
+        assert saved["snapshot"] == snapshot and saved["customInputs"][0]["name"] == "observations.tsv"
+        page.goto(urljoin(base, "overlap.html"))
+        expect(page.locator("#open-overlap-bundle")).to_be_enabled()
+        page.locator("#open-overlap-bundle").set_input_files(artifact)
+        expect(page.locator("#overlap-bundle-status")).to_contain_text("Replaying")
+        expect(page.locator("#event-result")).to_have_text(expected)
+        page.locator("#open-overlap-bundle").set_input_files({
+            "name": "invalid.json", "mimeType": "application/json", "buffer": b'{"schema":99}',
+        })
+        expect(page.locator("#overlap-bundle-status")).to_have_text("Invalid CADENCE research bundle.")
+        expect(page.locator("#event-result")).to_have_text(expected)
         page.goto(urljoin(base, "galactic.html#published-potentials"))
         expect(page.locator("#potential-position")).to_contain_text("McMillan17")
+        expect(page.locator("#potential-events")).to_contain_text("11/11 runs")
         page.locator("#potential-age").evaluate(
             "(slider) => { slider.value = 100; slider.dispatchEvent(new Event('input')); }"
         )
@@ -71,6 +95,10 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(ProjectHandler, directory=str
         potentials = json.loads(read("data/galactic-potentials.json"))
         for orbit in potentials.values():
             assert all(age > 0 for age in orbit["azimuthReturnMyr"])
+            for key, ranges in orbit["solarSensitivity"].items():
+                assert len(ranges) == len(orbit[key])
+                assert all(low <= age <= high and 1 <= count <= 11
+                           for age, (low, high, count) in zip(orbit[key], ranges, strict=True))
         manifest = json.loads(read("data/catalog.json"))
         expected = manifest.pop("snapshot")
         assert expected == sha256(json.dumps(manifest, sort_keys=True).encode()).hexdigest()

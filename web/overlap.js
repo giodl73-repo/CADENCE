@@ -17,6 +17,9 @@ const previous = get("previous-overlap");
 const chosen = new Set(["New Moon", "Earth perihelion", "Jupiter opposition"]);
 const query = new URLSearchParams(globalThis.location?.search);
 let snapshot;
+let replaySnapshot;
+let replaying = false;
+let customInputs = [];
 const selectedReport = reports.find(report => report.id === query.get("report"));
 const savedChoices = query.getAll("event");
 let deepLoaded = false;
@@ -99,7 +102,8 @@ function render() {
   saved.set("certainty", certainty.value);
   if (deepLoaded) saved.set("deep", "1");
   if (modeledLoaded) saved.set("modeled", "1");
-  if (snapshot) saved.set("catalog", snapshot);
+  if (replaying) saved.delete("catalog");
+  if (!replaying && snapshot) saved.set("catalog", snapshot);
   get("overlap-share").href = "overlap.html?" + saved;
   get("baseline-result").textContent = "";
   renderCoverage();
@@ -272,7 +276,10 @@ get("event-file").addEventListener("change", async event => {
   const file = event.currentTarget.files[0];
   if (!file) return;
   try {
-    const added = readEvents(await file.text());
+    const content = await file.text();
+    if (replaying) return;
+    const added = readEvents(content);
+    customInputs.push({ name: file.name, content });
     events.push(...added);
     renderOptions();
     render();
@@ -326,7 +333,7 @@ await loadHistory();
 
 await Promise.all([
   ["cadence-history.tsv", "Historical cadence"],
-  ["omni-sector-shifts.tsv", "2024 OMNI sector shift"],
+  ["omni-sector-shifts.tsv", "2023–2025 OMNI sector shift"],
 ].map(async ([file, label]) => {
   try {
     const response = await fetch("data/" + file);
@@ -358,6 +365,7 @@ async function loadAncientEclipses() {
     const response = await fetch("data/eclipses-five-millennia.tsv");
     if (!response.ok) throw new Error();
     const archive = readEvents(await response.text());
+    if (replaying) return;
     events.push(...archive);
     deepLoaded = true;
     renderOptions();
@@ -544,6 +552,7 @@ async function loadModeledEvents() {
     const response = await fetch("data/modeled-events.tsv");
     if (!response.ok) throw new Error();
     const records = readEvents(await response.text());
+    if (replaying) return;
     events.push(...records);
     modeledLoaded = true;
     renderOptions();
@@ -566,3 +575,76 @@ if (query.has("days")) tolerance.value = query.get("days");
 if (query.get("certainty") === "guaranteed") certainty.value = "guaranteed";
 renderOptions();
 render();
+
+const bundleStatus = get("overlap-bundle-status");
+get("download-overlap-bundle").addEventListener("click", () => {
+  if (chosen.size < 2 || !Number.isFinite(parseDay(cutoff.value.trim())) ||
+      !Number.isSafeInteger(tolerance.valueAsNumber) || tolerance.valueAsNumber < 0) {
+    bundleStatus.textContent = "Choose at least two events and enter a valid cutoff and span.";
+    return;
+  }
+  const bundle = {
+    schema: 1,
+    snapshot: (replaying ? replaySnapshot : snapshot) ?? null,
+    selection: [...chosen],
+    cutoff: cutoff.value.trim(),
+    days: tolerance.valueAsNumber,
+    certainty: certainty.value,
+    eventTable: ["event\tstart\tend\tsource", ...events.filter(record => chosen.has(record.event))
+      .map(record => [record.event, record.startDate, record.date, record.source].join("\t"))].join("\n"),
+    customInputs,
+  };
+  const url = URL.createObjectURL(new Blob([JSON.stringify(bundle, null, 2)], { type: "application/json" }));
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "cadence-overlap.json";
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  bundleStatus.textContent = "Research bundle downloaded. It contains the selected records and copies of imported TSVs.";
+});
+
+get("open-overlap-bundle").addEventListener("change", async event => {
+  const file = event.currentTarget.files[0];
+  if (!file) return;
+  try {
+    const bundle = JSON.parse(await file.text());
+    if (bundle?.schema !== 1 ||
+        !Array.isArray(bundle.selection) || bundle.selection.length < 2 ||
+        !bundle.selection.every(name => typeof name === "string" && name.trim()) ||
+        new Set(bundle.selection).size !== bundle.selection.length ||
+        typeof bundle.cutoff !== "string" || !Number.isFinite(parseDay(bundle.cutoff)) ||
+        !Number.isSafeInteger(bundle.days) || bundle.days < 0 ||
+        !["possible", "guaranteed"].includes(bundle.certainty) ||
+        typeof bundle.eventTable !== "string" ||
+        (bundle.snapshot !== null && !/^[a-f0-9]{64}$/.test(bundle.snapshot)) ||
+        !Array.isArray(bundle.customInputs) || !bundle.customInputs.every(item =>
+          typeof item?.name === "string" && typeof item.content === "string")) {
+      throw new Error("Invalid CADENCE research bundle.");
+    }
+    const records = bundle.eventTable === "event\tstart\tend\tsource" ? [] : readEvents(bundle.eventTable);
+    if (records.some(record => !bundle.selection.includes(record.event))) {
+      throw new Error("Bundle includes records outside its event selection.");
+    }
+    events = records;
+    customInputs = bundle.customInputs;
+    replaySnapshot = bundle.snapshot;
+    replaying = true;
+    chosen.clear();
+    for (const name of bundle.selection) chosen.add(name);
+    cutoff.value = bundle.cutoff;
+    tolerance.value = bundle.days;
+    certainty.value = bundle.certainty;
+    filter.value = "";
+    get("overlap-share").hidden = true;
+    for (const id of ["event-file", "load-ancient-eclipses", "load-modeled-events"]) get(id).disabled = true;
+    bundleStatus.textContent = `Replaying ${records.length} embedded records from ${bundle.snapshot?.slice(0, 12) ?? "an unidentified snapshot"}. Reload the page to return to the live catalog.`;
+    renderOptions();
+    render();
+  } catch (error) {
+    bundleStatus.textContent = error.message;
+  } finally {
+    event.target.value = "";
+  }
+});
+get("download-overlap-bundle").disabled = false;
+get("open-overlap-bundle").disabled = false;

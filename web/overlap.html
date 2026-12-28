@@ -64,6 +64,11 @@
 <ol id="event-match"></ol>
 <button id="previous-overlap" disabled>Previous matching window</button>
 <p><a id="overlap-share">Link to this overlap search</a></p>
+<div class="controls">
+<button id="download-overlap-bundle" type="button" disabled>Download research bundle</button>
+<label>Open a research bundle <input id="open-overlap-bundle" type="file" accept=".json,application/json" disabled></label>
+</div>
+<p id="overlap-bundle-status" role="status">Bundles include the selected event records and any imported TSV files.</p>
 <p><span id="overlap-snapshot" role="status"></span> <a href="data/catalog.json">Dataset manifest</a></p>
 <p>A match is a timing overlap within the records searched. It does not imply that the bodies were close together in the sky or that one event caused another.</p>
 <p>For a possible match, each range must contain at least one date inside the window. For a guaranteed match, every date in every selected range must fit inside it. The guarantee is conditional on the input bounds.</p>

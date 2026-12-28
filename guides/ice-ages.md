@@ -64,3 +64,18 @@ python scripts/check-termination-phases.py path/to/zenodo-directory path/to/INSO
 ```
 
 The age-only check maps the nominal onsets to fixed U1308 depths using the pointwise median age model. It evaluates those depths jointly in each of the 1,000 published age-depth draws. The central 95% ranges for all nine are 0.542–0.697 in obliquity and 0.500–0.844 in precession. These ranges reflect chronology uncertainty at fixed depths. The paper also varies onset identification across 100 sampled isotope profiles and uses a stochastic null for significance. Its reported confidence intervals and significance estimates require those additional steps. See the [published methods](https://doi.org/10.1038/s41561-023-01235-x).
+
+### Stochastic phase baseline and isotope profiles
+
+For the nine-event test, `--null-trials 100000` uses NumPy to simulate the published biased random walk. Each 1-kyr increment has mean 1 and standard deviation 2. A glacial termination occurs at volume 90 and a 10-kyr reset precedes the next accumulation. CADENCE initializes volume uniformly from 0 to 90 and draws start ages uniformly from 2–4 Ma to avoid choosing a single orbital phase. Those initialization choices are documented here because the paper does not specify a random seed or exact starting epoch. The null contains nine sequential events per trial.
+
+```console
+python scripts/check-termination-phases.py path/to/zenodo-directory path/to/INSOLN.LA2004.BTL.ASC --null-trials 100000
+```
+
+| Cadence | CADENCE null 95th percentile | Published threshold | Nominal Monte Carlo p | Fixed-depth age draws above threshold |
+|---|---:|---:|---:|---:|
+| Obliquity | 0.572 | 0.56 | 0.0173 | 92.8% |
+| Climatic precession | 0.570 | 0.57 | 0.0028 | 90.3% |
+
+The paper reports 94% and 69% using both chronology and isotope-profile uncertainty. The larger precession exceedance fraction in the fixed-depth run shows why the profile ensemble matters. The [archive](https://doi.org/10.5281/zenodo.8135129) supplies the mean and marginal isotope uncertainty, the composite depths, and joint age draws. Its three files do not include the 100 correlated isotope profile realizations. If those profiles become available, pass them via `--profiles sampled-01.txt sampled-02.txt ...`. Supply whitespace-separated age in ka BP and δ¹⁸O in per mil on the ascending median-age 0.1-kyr grid. The script finds downward crossings of −0.02‰ per century from a centered 1-kyr slope, chooses the crossing closest to the nominal onset within ±5 kyr, and reports a missing crossing as an input error. This selection rule makes the independent workflow explicit. [Published timing and stochastic methods](https://doi.org/10.1038/s41561-023-01235-x)

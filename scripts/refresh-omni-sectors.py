@@ -39,11 +39,17 @@ def transitions(daily, threshold):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("annual_omni_file", type=Path)
+    parser.add_argument("annual_omni_files", type=Path, nargs="+")
     args = parser.parse_args()
-    daily = daily_fields(args.annual_omni_file)
-    if not daily or {day.year for day in daily} != {2024}:
-        parser.error("The bundled edition uses the annual 2024 OMNI2 file.")
+    daily = {}
+    for path in args.annual_omni_files:
+        year_days = daily_fields(path)
+        if len({day.year for day in year_days}) != 1 or daily.keys() & year_days.keys():
+            parser.error("Provide one OMNI2 file per year")
+        daily.update(year_days)
+        print(path.name, "SHA-256:", sha256(path.read_bytes()).hexdigest())
+    if {day.year for day in daily} != {2023, 2024, 2025}:
+        parser.error("The bundled edition uses the annual 2023–2025 OMNI2 files.")
     events = list(transitions(daily, .5))
     output = Path(__file__).resolve().parents[1] / "web/data/omni-sector-shifts.tsv"
     with output.open("w", encoding="utf-8", newline="") as stream:
@@ -53,7 +59,9 @@ def main():
     print(f"{len(daily)} usable days; {len(events)} persistent shifts")
     print("Counts at 0.25, 0.5 and 1.0 nT:",
           [sum(1 for _ in transitions(daily, limit)) for limit in (.25, .5, 1.)])
-    print("OMNI input SHA-256:", sha256(args.annual_omni_file.read_bytes()).hexdigest())
+    for year in sorted({day.year for day in daily}):
+        print(year, sum(day.year == year for day in daily),
+              sum(end.startswith(str(year)) for _, _, end, _ in events))
 
 
 if __name__ == "__main__":

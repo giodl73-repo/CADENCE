@@ -5,20 +5,20 @@ CADENCE combines source-linked records, interactive comparisons, and reproducibl
 ## 1. Make the climate comparisons reproducible end to end
 
 - Extend coverage from the current sea-level reconstruction and selected glacial benchmarks to additional independently dated ice-core, isotope, and sea-level records. Record normalization, coverage, age scale, and whether the chronology was orbitally tuned.
-- The glacial phase check reproduces the nominal Hobart et al. statistics and propagates 1,000 joint age models at fixed depths. Extend it to sampled isotope profiles and the published stochastic null, then propagate age ensembles through timing overlaps and lead–lag estimates. [Climate replication methods](guides/ice-ages.md#reproducing-the-published-phase-statistic)
+- The glacial phase check reproduces the nominal Hobart et al. statistics, propagates 1,000 joint age models at fixed depths, and tests a 100,000-trial stochastic null. Obtain the paired isotope profile draws for the full joint check, then extend age ensembles to timing overlaps and lead–lag estimates. [Climate replication methods](guides/ice-ages.md#reproducing-the-published-phase-statistic)
 - Extend comparisons of terrestrial climate and insolation across more long eccentricity and obliquity cycles. The existing orbit-only long-beat view already reads up to 8 million years of La2004 input.
 
 ## 2. Replace selected teaching scenarios with source-constrained histories
 
-- The Galactic explorer compares midplane, radial and azimuth events in two published potentials at a fixed solar phase point. Extend the comparison to measured position and velocity uncertainties and time-dependent spiral structure. [Galactic methods](guides/galactic-cadences.md#published-potential-comparison)
-- Link a published Taurid integration and particle selection to the observed return ledger. Reconcile survey exposures before comparing encounter counts or assigning ancient dates. [Taurid research guide](guides/taurids.md)
-- The 2024 OMNI pilot provides dated, persistent near-Earth sector polarity shifts. Extend coverage and validate against independently identified heliospheric current-sheet crossings. Galactic reversal surfaces separately require constraints on location and velocity. [Magnetic boundaries guide](guides/solar-galactic.md)
+- The Galactic explorer compares midplane, radial and azimuth events in two published potentials with one-input-at-a-time solar state sensitivity. Extend to joint solar uncertainties and time-dependent spiral structure. [Galactic methods](guides/galactic-cadences.md#published-potential-comparison)
+- The Taurid guide links the published A4 integration and verifies the 2015 branch counts and longitude bins. Obtain particle records and reconcile survey exposures before estimating encounter rates or assigning ancient dates. [Taurid research guide](guides/taurids.md)
+- The 2023–2025 OMNI catalog has been cross-checked against the archived SBCross series, including the Wind electron subset. Review unmatched events before expanding the catalog further. Galactic reversal surfaces separately require constraints on location and velocity. [Magnetic boundaries guide](guides/solar-galactic.md)
 - Extend planetary and lunar orientation work where longer integrations, additional precession terms, or published covariance information justify the requested time range. Document the model's range and reference frame alongside each event series.
 
 ## 3. Make complex comparisons easier to share and audit
 
 - Build a searchable inventory of event series with time scale, coverage, provenance, measurement and model type, and license or reuse terms.
-- Find overlaps links carry the build snapshot from the dataset manifest. Extend snapshot support to other comparisons and provide reusable research inputs for local imports. Keep explicit clock conversions for comparisons spanning calendar dates, geological ages, and barycentric times.
+- Find overlaps links carry the build snapshot and downloadable research bundles replay the selected event records and retain local imports. Extend replay support to other comparisons and keep explicit clock conversions for calendar dates, geological ages, and barycentric times.
 - Expand research checks for record coverage, alternative definitions, model sensitivity, and chance coincidences. Preserve negative results and show assumptions behind reference statistics.
 
 ## 4. Prepare a reproducible first public release

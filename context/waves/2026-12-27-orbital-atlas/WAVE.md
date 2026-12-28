@@ -40,3 +40,4 @@ Build a common research reference and a portable browser explorer.
 | [34](pulses/pulse-34.md) | Site-specific eclipse returns and meteor dark-sky windows |
 | [35](pulses/pulse-35.md) | Saros family maps and same-site eclipse comparisons |
 | [36](pulses/pulse-36.md) | Glacial phase replication, Galactic potentials, OMNI overlap series, and dataset snapshots |
+| [37](pulses/pulse-37.md) | Replayable overlap bundles, glacial significance, OMNI cross-checks, and orbital sensitivity |
