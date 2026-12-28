@@ -1,0 +1,9 @@
+# Planetary spin-pole alignments
+
+[Open Planetary Spin Poles](../spin-poles.html) to compare two or three planets. The source is NAIF’s generic text kernel `pck00011.tpc`, based on the IAU Working Group’s 2015 report. This page limits the scan to 1950–2050 in Julian years around J2000. The kernel includes low-order pole orientation models, with additional periodic terms for some planets. Earth uses the kernel’s simple IAU model. High-precision work on Earth orientation uses dedicated Earth orientation data. [NAIF release](https://naif.jpl.nasa.gov/pipermail/spice_announce/2022-December/000153.html) · [NAIF PCK conventions](https://naif.jpl.nasa.gov/pub/naif/toolkit_docs/C/req/pck.html)
+
+For each pole, CADENCE evaluates right ascension and declination in the J2000 equatorial frame with the TDB interval expressed in Julian centuries. It applies the kernel's sine terms in right ascension and cosine terms in declination, including the quadratic phase-angle format where supplied. The refresh command `python scripts/refresh-spin-poles.py` extracts the numeric coefficients. The source file and the reduced JSON retain separate frame and clock descriptions.
+
+IAU north is the cartographic pole convention. For retrograde planets it differs from the direction of the angular-momentum vector. Compare IAU north poles to measure their great-circle separation or choose axes in either direction to also count antipodal poles. The polar projection marks IAU north in both modes. Rust/WASM computes each spherical separation. All pairs must meet the same cutoff at the same instant.
+
+The search samples roughly once per day and refines detected threshold crossings by bisection. Windows wholly between samples, and tangencies without a threshold crossing, can be missed. The graph uses a coarser trace for readability. The window boundaries are model estimates. A shared pole direction gives no evidence by itself for a physical resonance or equality of precession rates.

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CADENCE | Maya Calendar Round and Venus</title>
+<link rel="stylesheet" href="style.css">
+<header><strong>CADENCE</strong><nav><a href="./">Explorer</a><a href="overlap.html">Find overlaps</a><a href="guides/maya.html">Method and sources</a></nav></header>
+<main>
+<h1>Maya Calendar Round and Venus</h1>
+<p>Combine a Tzolk’in day and a Haab date, then see when that pairing repeats. The Calendar Round contains 18,980 days.</p>
+<section>
+<h2>Find Calendar Round returns</h2>
+<div class="sky-inputs">
+<label>Tzolk’in number <input id="maya-number" type="number" min="1" max="13" step="1" value="4"></label>
+<label>Day name <select id="maya-name"></select></label>
+<label>Haab day <input id="maya-day" type="number" min="0" max="19" step="1" value="3"></label>
+<label>Haab month <select id="maya-month"></select></label>
+<label>Correlation (Long Count zero JDN) <input id="maya-correlation" type="number" min="580000" max="590000" step="1" value="584283"></label>
+<label>Find returns on or before <input id="maya-cutoff" value="2026-12-27"></label>
+</div>
+<p id="maya-status" role="status">Loading the Rust calendar calculator…</p>
+<ul id="maya-returns"></ul>
+<p><a id="maya-overlap" href="overlap.html" hidden>Compare this Calendar Round date with solstices</a></p>
+<p>JDN 584283 is the default GMT correlation, which places 4 Ajaw 3 K’ank’in at 21 December 2012 for Long Count 13.0.0.0.0. Other correlations shift the Gregorian dates. <a href="https://maya.nmai.si.edu/calendar/calendar-system">Smithsonian Living Maya Time</a></p>
+</section>
+<section class="comparison">
+<h2>The Dresden Venus count</h2>
+<label for="venus-rounds">Canonical Venus periods <input id="venus-rounds" type="range" min="1" max="65" step="1" value="65"></label>
+<output id="venus-round-count" for="venus-rounds"></output>
+<p id="venus-round-summary"></p>
+<p>Five canonical Venus periods of 584 days equal eight 365-day Haab years. At 65 periods, the count also equals two Calendar Rounds. The Venus comparison uses a modern mean of 583.92 days and shows the uncorrected drift. It does not generate dates of actual Venus appearances. <a href="https://www.slub-dresden.de/en/explore/manuscripts/the-dresden-maya-codex/content">SLUB Dresden manuscript guide</a></p>
+</section>
+</main>
+<script type="module" src="maya.js"></script>
+</html>

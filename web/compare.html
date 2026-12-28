@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CADENCE | Insolation and sea level</title>
+<link rel="stylesheet" href="style.css">
+<header><strong>CADENCE</strong><nav><a href="./">Explorer</a><a href="guides/ice-ages.html">Ice-age guide</a></nav></header>
+<main>
+<h1>Insolation and sea level</h1>
+<p>Compare a numerical orbital solution with reconstructed sea level over the last 798,000 years.</p>
+<section>
+<h2>Orbital input</h2>
+<p><a href="https://ssp.imcce.fr/insola/earth/online/earth/La2004/INSOLN.LA2004.BTL.ASC">Download the nominal La2004 past solution</a> from IMCCE and open it here. The file stays in your browser.</p>
+<label for="orbit-file">La2004 ASC file</label>
+<input id="orbit-file" type="file" accept=".asc,.txt">
+<p id="orbital-status" role="status">Choose the La2004 file to plot insolation.</p>
+<div class="controls">
+<label for="latitude">Latitude (° north)</label>
+<input id="latitude" type="number" min="-90" max="90" step="1" value="65">
+<label for="season">Seasonal marker</label>
+<select id="season">
+<option value="0">March equinox</option><option value="90" selected>June solstice</option>
+<option value="180">September equinox</option><option value="270">December solstice</option>
+</select>
+</div>
+</section>
+<section class="comparison">
+<h2>Daily mean top-of-atmosphere insolation (W/m²)</h2>
+<canvas id="solar-plot" width="960" height="250" role="img" aria-label="Insolation plotted versus age in thousands of years before 1950"></canvas>
+<p><a href="https://doi.org/10.1051/0004-6361:20041335">Laskar et al. (2004)</a> · Solar constant 1,361 W/m²</p>
+</section>
+<section class="comparison">
+<h2>Reconstructed global sea level (m)</h2>
+<canvas id="sea-plot" width="960" height="250" role="img" aria-label="Sea-level reconstruction and 95 percent confidence interval versus age in thousands of years before 1950"></canvas>
+<p id="sea-status" role="status">Loading sea-level data…</p>
+<p><a href="https://doi.org/10.1594/PANGAEA.979830">Spratt and Lisiecki, version 2</a> · <a href="data/spratt-lisiecki-v2.tsv" download>Dataset TSV</a> · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></p>
+</section>
+<section class="comparison" aria-labelledby="historical-title">
+<h2 id="historical-title">Perihelion alignments since a selected age</h2>
+<div class="controls">
+<label for="alignment-age">Start age (ka BP)</label>
+<input id="alignment-age" type="number" min="0.1" max="130" step="0.1" value="19">
+<label for="alignment-tolerance">Tolerance (°)</label>
+<input id="alignment-tolerance" type="number" min="0" max="15" step="0.5" value="0">
+<label for="alignment-markers">Seasonal markers</label>
+<select id="alignment-markers"><option value="all">All four</option>
+<option value="equinoxes">Equinoxes</option><option value="solstices">Solstices</option></select>
+</div>
+<p id="alignment-status" role="status">Open the La2004 file above to calculate alignments.</p>
+<table id="historical-alignments" hidden>
+<thead><tr><th scope="col">Marker</th><th scope="col">Exact crossing (ka BP)</th><th scope="col">Within tolerance (ka BP)</th></tr></thead>
+<tbody id="historical-rows"></tbody>
+</table>
+<p>19 ka BP is the younger end of the Last Glacial Maximum interval used in the explorer. Crossings are interpolated between 1 kyr samples. The tolerance measures orbital angle. It does not express uncertainty in the ages.</p>
+</section>
+<section class="comparison" aria-labelledby="termination-title">
+<h2 id="termination-title">Orbital conditions at glacial terminations</h2>
+<p>Onset ages and 95% confidence limits come from one North Atlantic benthic isotope stack with a chronology anchored by marine-to-speleothem tie points. <a href="https://doi.org/10.1038/s41561-023-01235-x">Hobart et al. (2023), Table 1</a></p>
+<p>Compare these same onsets with inclination in the <a href="pole.html#comparable-title">orbital-pole explorer</a>.</p>
+<label><input id="include-partial" type="checkbox"> Include partial and termination-like events</label>
+<p id="termination-status" role="status">Open the La2004 file above to calculate orbital conditions.</p>
+<div class="table-scroll"><table>
+<thead><tr><th scope="col">Event</th><th scope="col">Onset and age limits (ka BP)</th><th scope="col">Perihelion relative to June solstice</th><th scope="col">Phase swept across age limits</th><th scope="col">Obliquity across age limits</th><th scope="col">65° N June solstice insolation (W/m²)</th></tr></thead>
+<tbody id="termination-rows"></tbody>
+</table></div>
+<p>The perihelion column uses the central age. The other orbital values use the published age limits and the La2004 samples between them. Insolation is evaluated at those sample times and the two interpolated endpoints. Treat this as an age-sensitivity comparison before testing for phase clustering.</p>
+<p id="phase-comparison"></p>
+<p>The concentration score R runs from 0 (directions balance around the circle) to 1 (all angles coincide). Obliquity phase sets successive peaks and troughs half a cycle apart. CADENCE compares the central ages and scenarios that move every event to the same relative position within its age window. These scenarios illustrate timing sensitivity. A probability estimate requires the chronology ensemble.</p>
+</section>
+<section class="comparison" aria-labelledby="beats-title">
+<h2 id="beats-title">Long Milankovitch beats</h2>
+<p id="beats-status">Open the full La2004 file above to explore 8 million years.</p>
+<label for="beats-mode">Display</label>
+<select id="beats-mode"><option value="range">Local amplitude (half the rolling range)</option><option value="raw">Original orbital values</option></select>
+<h3>Obliquity (°)</h3>
+<canvas id="deep-tilt" width="960" height="250" role="img" aria-label="Obliquity or its local amplitude over eight million years"></canvas>
+<h3>Eccentricity</h3>
+<canvas id="deep-eccentricity" width="960" height="250" role="img" aria-label="Eccentricity or its local amplitude over eight million years"></canvas>
+<p>La2004 includes obliquity modulation near 1.2 million years and eccentricity modulation near 2.4 million years. The amplitude view uses centered windows of 101 kyr and 405 kyr respectively. It retains other frequencies as well. <a href="https://doi.org/10.1051/0004-6361:20041335">Laskar et al. (2004)</a></p>
+</section>
+<p>Both plots use thousands of years before 1950. The sea-level band shows reconstruction uncertainty in meters. Assess dating uncertainty and the chronology of the underlying records before testing lags or alignments.</p>
+</main>
+<script type="module" src="compare.js"></script>
+</html>

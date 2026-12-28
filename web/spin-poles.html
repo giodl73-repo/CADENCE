@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CADENCE | Planetary spin-pole alignments</title>
+<link rel="stylesheet" href="style.css">
+<header><a href="index.html">CADENCE</a><nav><a href="planet-precessions.html">Orbital precessions</a><a href="axis.html">Earth’s pole stars</a><a href="guides/spin-poles.html">Methods and sources</a></nav></header>
+<main>
+<h1>Planetary spin poles</h1>
+<p>Compare where two or three planetary spin axes point in the same J2000 equatorial frame.</p>
+<section>
+<h2>Search for a pole alignment</h2>
+<div class="controls">
+<label>First planet <select id="spin-first"></select></label>
+<label>Second planet <select id="spin-second"></select></label>
+<label>Third planet <select id="spin-third"></select></label>
+</div>
+<div class="controls">
+<label>Compare <select id="spin-mode"><option value="pole">IAU north poles</option><option value="axis">Axes in either direction</option></select></label>
+<label>Maximum gap (°) <input id="spin-limit" type="number" min="0" max="90" step="any" value="6.5" required></label>
+</div>
+<p id="spin-summary" role="status">Loading orientation models…</p>
+<div class="panels">
+<div><h3>Planetary poles around the J2000 north pole</h3><canvas id="spin-dial" width="490" height="390" aria-label="Polar projection of selected J2000-equatorial planetary pole directions"></canvas></div>
+<div><h3>Pair separations by year</h3><canvas id="spin-history" width="640" height="390" aria-label="Pair separation curves and highlighted spin-axis alignments from 1950 to 2050"></canvas></div>
+</div>
+<div class="controls">
+<label for="spin-year">Inspect Julian year from the J2000 model</label><input id="spin-year" type="range" min="1950" max="2050" step="0.001" value="2000">
+<button id="spin-latest" type="button">Jump to latest window</button>
+</div>
+<p id="spin-readout" role="status"></p>
+<p class="timeline-key"><span>━ Cutoff shown in gold</span><span>▰ Shaded intervals meet the cutoff</span></p>
+<p id="spin-windows"></p>
+<p><a id="spin-share">Link to this comparison</a> · <a href="guides/spin-poles.html">Conventions and model limits</a></p>
+<p>The chart marks the modeled IAU north poles in both modes. The axis comparison also treats antipodal poles as aligned. A two- or three-planet match requires every pair to meet the cutoff at one time.</p>
+</section>
+</main>
+<script type="module" src="spin-poles.js"></script>
+</html>

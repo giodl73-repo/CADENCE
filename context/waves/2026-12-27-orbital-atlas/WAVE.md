@@ -1,0 +1,42 @@
+# Orbital atlas
+
+Build a common research reference and a portable browser explorer.
+
+| Pulse | Goal |
+|---|---|
+| [01](pulses/pulse-01.md) | Charter, source guides, schematic Earth explorer and Pages build |
+| [02](pulses/pulse-02.md) | Versioned orbital and paleoclimate data with documented age alignment |
+| [03](pulses/pulse-03.md) | Lunar nodal geometry and standstills |
+| [04](pulses/pulse-04.md) | La2004 perihelion alignment dates |
+| [05](pulses/pulse-05.md) | La2010 Earth orbital-pole explorer |
+| [06](pulses/pulse-06.md) | Radiometrically anchored benchmarks against La2010a inclination |
+| [07](pulses/pulse-07.md) | Comparable glacial termination onsets |
+| [08](pulses/pulse-08.md) | Taurid node and perihelion geometry |
+| [09](pulses/pulse-09.md) | Taurid observations, glacial phase sensitivity, long beats, lunar nutation and eclipses |
+| [10](pulses/pulse-10.md) | Search dated overlaps across planetary, lunar and custom events |
+| [11](pulses/pulse-11.md) | Multi-year event archive, coverage and previous overlaps |
+| [12](pulses/pulse-12.md) | Antikythera cycle guide and linked teaching dials |
+| [13](pulses/pulse-13.md) | Historical inventory of tracked cadences and source traditions |
+| [14](pulses/pulse-14.md) | Searchable historical inventory, 185 dated entries and overlap uncertainty |
+| [15](pulses/pulse-15.md) | Five millennia of eclipses and an ancient Babylonian observation |
+| [16](pulses/pulse-16.md) | Historical angular conjunctions and observing-site checks |
+| [17](pulses/pulse-17.md) | Historical eclipse observations alongside modeled dates |
+| [18](pulses/pulse-18.md) | Maya Calendar Round correlation, Venus arithmetic and overlap query |
+| [19](pulses/pulse-19.md) | Shareable searches, chance baseline, pole stars, solar motion and calendar cadences |
+| [20](pulses/pulse-20.md) | Modeled planetary, lunar and seasonal archive with event filtering |
+| [21](pulses/pulse-21.md) | Interactive timeline for dated overlap searches |
+| [22](pulses/pulse-22.md) | Galactic solar motion, other disks, stellar motion and Local Group scenarios |
+| [23](pulses/pulse-23.md) | Deep-time conjunction windows, model support and a three-body sky proof |
+| [24](pulses/pulse-24.md) | Sky separation traces and deep-time phase maps |
+| [25](pulses/pulse-25.md) | Planetary apsidal and nodal alignment search |
+| [26](pulses/pulse-26.md) | Planetary spin-pole alignment in a common equatorial frame |
+| [27](pulses/pulse-27.md) | Three-dimensional orbital planes, perihelia and obliquity |
+| [28](pulses/pulse-28.md) | Galilean conjunctions and the Laplace resonance |
+| [29](pulses/pulse-29.md) | Exoplanet transit timing and overlap searches |
+| [30](pulses/pulse-30.md) | Spitzer transit observations and model residual checks |
+| [31](pulses/pulse-31.md) | Shared timing-period fits and observing-window diagnostics |
+| [32](pulses/pulse-32.md) | Chronological prediction and shuffled timing comparison |
+| [33](pulses/pulse-33.md) | Eclipse geometry, node offsets, and lunar distance |
+| [34](pulses/pulse-34.md) | Site-specific eclipse returns and meteor dark-sky windows |
+| [35](pulses/pulse-35.md) | Saros family maps and same-site eclipse comparisons |
+| [36](pulses/pulse-36.md) | Glacial phase replication, Galactic potentials, OMNI overlap series, and dataset snapshots |

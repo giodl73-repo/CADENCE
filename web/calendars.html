@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CADENCE | Calendar cadences</title>
+<link rel="stylesheet" href="style.css">
+<header><a href="index.html">CADENCE</a><nav><a href="overlap.html">Find overlaps</a><a href="guides/calendar-cadences.html">Calendar guide</a></nav></header>
+<main>
+<h1>Calendar cadences</h1>
+<p>Find the 24 Chinese solar terms, Hebrew leap months, and tabular Islamic month starts alongside available local Ramadan reports.</p>
+<label>Gregorian year <input id="calendar-year" type="number" min="1900" max="2100" value="2026" required></label>
+<p id="calendar-status" role="status"></p>
+<p>Solar-term instants use UTC. Calendar starts show the civil date containing the daylight portion of the calendar day. Religious observance can begin the previous evening.</p>
+<div class="table-scroll"><table>
+<thead><tr><th scope="col">Date</th><th scope="col">Event</th><th scope="col">Convention</th><th scope="col">Compare with New Moon</th></tr></thead>
+<tbody id="calendar-rows"></tbody>
+</table></div>
+</main>
+<script src="vendor/astronomy-engine-2.1.19.js"></script>
+<script type="module" src="calendars.js"></script>
+</html>

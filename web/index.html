@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CADENCE | Earth's orbital rhythms</title>
+<link rel="stylesheet" href="style.css">
+<header><strong>CADENCE</strong><nav><a href="spin-poles.html">Planetary spin poles</a><a href="planet-precessions.html">Planetary precessions</a><a href="axis.html">Pole stars</a><a href="deep-time.html">Deep time</a><a href="galactic.html">Galactic orbit</a><a href="solar-motion.html">Solar motion</a><a href="calendars.html">Calendar cadences</a><a href="maya.html">Maya cycles</a><a href="observations.html">Historical reports</a><a href="conjunctions.html">Sky conjunctions</a><a href="antikythera.html">Antikythera</a><a href="overlap.html">Find overlaps</a><a href="taurids.html">Taurids</a><a href="pole.html">Orbital pole</a><a href="exoplanet-transits.html">Exoplanet transits</a><a href="galilean.html">Galilean moons</a><a href="observing-cadences.html">Observing cadences</a><a href="saros-map.html">Saros map</a><a href="eclipse-geometry.html">Eclipse geometry</a><a href="lunar.html">Lunar standstills</a><a href="compare.html">Climate comparison</a><a href="guides/">Field guides</a><a href="model.rs" download>Rust source</a><a href="cadence.wasm" download>WASM</a></nav></header>
+<main>
+<h1>Earth in motion</h1>
+<p>Follow Earth's changing axis, orbit and seasons across an ice-age timeline.</p>
+<section aria-labelledby="controls-title">
+<h2 id="controls-title">Explore the model</h2>
+<label for="mode">Cadence</label>
+<select id="mode">
+<option value="seasonal">Climatic precession</option>
+<option value="axial">Axial precession</option>
+<option value="apsidal">Apsidal precession</option>
+<option value="tilt">Obliquity</option>
+<option value="eccentricity">Eccentricity</option>
+</select>
+<p id="status" role="status">Loading the Rust model…</p>
+<div class="controls"><button id="play" disabled>Play backward</button><label for="age">Age</label><input id="age" type="range" min="0" max="130" step="0.1" value="0" disabled><output id="date" for="age">0.0 ka</output></div>
+<label><input type="checkbox" id="ice" checked> Show Last Glacial Maximum</label>
+</section>
+<div class="panels">
+<section><h2>Geometry</h2><canvas id="orbit" width="440" height="290" role="img" aria-label="Schematic orbital or axis geometry"></canvas><p id="geometry"></p></section>
+<section><h2>Across time</h2><canvas id="trace" width="600" height="290" role="img" aria-label="Schematic model trace, from the present to 130 thousand years ago"></canvas><p><span class="ice-key">■</span> Last Glacial Maximum, 19–26.5 ka. <a href="https://pubs.usgs.gov/publication/70036965">Clark et al. (2009)</a></p></section>
+</div>
+<section id="alignments" aria-labelledby="alignments-title">
+<h2 id="alignments-title">When does perihelion meet a season?</h2>
+<p id="nearest"></p>
+<table>
+<thead><tr><th scope="col">Seasonal marker</th><th scope="col">Perihelion offset</th><th scope="col">Most recent model alignment</th></tr></thead>
+<tbody id="marker-rows"></tbody>
+</table>
+<p>Offsets are orbital angles at the selected age. Alignment ages are schematic. For exact modern dates, use the <a href="https://aa.usno.navy.mil/data/Earth_Seasons">US Naval Observatory year-by-year tables</a>.</p>
+</section>
+<p>The values and geometry are schematic. The shaded interval uses a published age range. The model uses a modern reference epoch and treats it as equivalent to 0 ka at this display scale.</p>
+</main>
+<script type="module" src="app.js"></script>
+</html>

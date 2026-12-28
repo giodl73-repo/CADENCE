@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CADENCE | Saros eclipse returns</title>
+<link rel="stylesheet" href="style.css">
+<header><a href="index.html">CADENCE</a><nav><a href="eclipse-geometry.html">Eclipse geometry</a><a href="observing-cadences.html">Local eclipse returns</a><a href="guides/saros-map.html">Methods and sources</a></nav></header>
+<main>
+<h1>Saros eclipse returns</h1>
+<p>Compare two eclipses from the same family and measure how far their points of greatest eclipse move.</p>
+<section>
+<div class="controls">
+<label>Solar Saros family <select id="saros-map-family"></select></label>
+<label>Starting eclipse <select id="saros-map-event"></select></label>
+<label>Compare with <select id="saros-map-step"><option value="-3">Three Saros earlier</option><option value="-1">One Saros earlier</option><option value="1" selected>One Saros later</option><option value="3">Three Saros later</option></select></label>
+</div>
+<p id="saros-map-summary" role="status">Loading the NASA family catalogs…</p>
+<canvas id="saros-map-chart" width="1080" height="570" aria-label="World map showing NASA points of greatest eclipse and available central lines, with a marker for the selected observing site"></canvas>
+<p class="timeline-key"><span style="color:#a1ded7">● Starting eclipse</span><span style="color:#f5cc91">● Compared eclipse</span><span style="color:#e7edee">◆ Site</span><span>━ Published central line, where available</span></p>
+<p id="saros-map-paths"></p>
+<p>The map shows eclipse centers and available central lines. The site calculation below checks shadow geometry at your coordinates.</p>
+</section>
+<section class="comparison">
+<h2>Check the same site twice</h2>
+<div class="controls">
+<label>Latitude (° north) <input id="saros-map-lat" type="number" min="-90" max="90" step="any" value="32.7767" required></label>
+<label>Longitude (° east) <input id="saros-map-lon" type="number" min="-180" max="180" step="any" value="-96.797" required></label>
+</div>
+<p id="saros-map-site" role="status"></p>
+<div class="table-scroll"><table><thead><tr><th scope="col">Family member</th><th scope="col">NASA greatest eclipse (approx. UT)</th><th scope="col">Modeled result at site</th></tr></thead><tbody id="saros-map-results"></tbody></table></div>
+<p><a id="saros-map-share">Link to this comparison</a> · <a id="saros-map-overlap">Compare this family with March equinox dates</a></p>
+</section>
+</main>
+<script src="vendor/astronomy-engine-2.1.19.js"></script>
+<script type="module" src="saros-map.js"></script>
+</html>

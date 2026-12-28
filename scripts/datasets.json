@@ -1,0 +1,16 @@
+[
+  {"file":"cadence-history.tsv","source":"../guides/history.html","coverage":"Selected historical reports and dated cadence records","clock":"ISO dates and inclusive date ranges","reuse":"Review each cited source"},
+  {"file":"eclipses-five-millennia.tsv","source":"../guides/eclipse-geometry.html","coverage":"NASA five-millennium solar and lunar catalogues","clock":"Catalog calendar converted to overlap ISO dates","reuse":"Review notices and attribution"},
+  {"file":"galactic-potentials.json","source":"../guides/galactic-cadences.html#published-potential-comparison","coverage":"0–550 Ma model trajectories and calculated events","clock":"Myr before the adopted present phase point","reuse":"CADENCE numerical outputs; credit the input models"},
+  {"file":"galaxy-rotation.json","source":"../guides/galactic-cadences.html","coverage":"Selected measured galaxy rotation curves","clock":"Radius and speed; derived periods","reuse":"Review upstream table terms"},
+  {"file":"local-group.json","source":"../guides/galactic-cadences.html","coverage":"Selected Local Group trajectories or scenarios","clock":"Model time relative to present","reuse":"Review source terms"},
+  {"file":"modeled-events.tsv","source":"../guides/planetary.html#modeled-event-archive","coverage":"Finite modeled planetary, lunar and seasonal events","clock":"Proleptic Gregorian UTC dates","reuse":"Review Astronomy Engine notice and derived output"},
+  {"file":"omni-sector-shifts.tsv","source":"../guides/solar-galactic.html#near-earth-magnetic-sector-shifts-in-2024","coverage":"Persistent daily IMF polarity transitions in 2024","clock":"Adjacent UTC day pairs from hourly OMNI records","reuse":"NASA OMNI Hourly Data, CC0 1.0; cite SPDF and contributors"},
+  {"file":"saros-land.json","source":"../guides/saros-map.html","coverage":"Simplified geographic land outlines","clock":"Static WGS84 longitude and latitude","reuse":"Natural Earth public-domain inputs; preserve attribution"},
+  {"file":"saros-map.json","source":"../guides/saros-map.html","coverage":"Three selected solar Saros families","clock":"Catalog time and geographic longitude/latitude","reuse":"Review NASA catalog notices"},
+  {"file":"sky-history.tsv","source":"../guides/planetary.html","coverage":"Selected planetary and lunar calendar events","clock":"Source dates converted to UTC","reuse":"Review each cited source"},
+  {"file":"solar-barycenter.json","source":"../guides/solar-galactic.html","coverage":"Sampled solar motion from JPL Horizons","clock":"Ephemeris time and source frame","reuse":"Review JPL data notices"},
+  {"file":"spin-poles.json","source":"../guides/spin-poles.html","coverage":"Selected planetary spin solutions","clock":"Source epochs and reference frames","reuse":"Review underlying publications"},
+  {"file":"spratt-lisiecki-v2.tsv","source":"../guides/ice-ages.html","coverage":"Sea-level stack version 2 with confidence limits","clock":"Thousands of years before 1950","reuse":"Review source attribution and license"},
+  {"file":"trappist-timings.json","source":"../guides/exoplanet-transits.html","coverage":"Published TRAPPIST-1 observed transit timings","clock":"Barycentric dynamical timing","reuse":"Review source table terms"}
+]

@@ -1,0 +1,27 @@
+# Field guides
+
+Use the [catalog record guide](catalog-records.md) to document a newly identified cadence or extend an existing entry.
+
+- [Earth's orbital and rotational cadences](orbits.md)
+- [Annual perihelion and seasonal alignments](orbits.md#annual-perihelion-and-the-seasons)
+- [Comparing cadences with ice ages](ice-ages.md)
+- [Taurid cadences and the Resonance research trail](taurids.md)
+- [Lunar nodal regression and standstills](lunar.md)
+- [Eclipse geometry, lunar phase, and node timing](eclipse-geometry.md)
+- [Local eclipses and dark-sky meteor cadences](observing-cadences.md)
+- [Saros returns on Earth’s surface](saros-map.md)
+- [Precessions beyond the first explorer](precessions.md)
+- [Solar motion and Galactic magnetic boundaries](solar-galactic.md)
+- [Galactic orbital cadences, stellar encounters, and galaxy rotation](galactic-cadences.md)
+- [Deep-time overlap methods and sources](deep-time.md)
+- [Planetary returns, lunar months, and changing pole stars](planetary.md)
+- [Comparing planetary precession directions](planet-precessions.md)
+- [Planetary spin-pole alignments](spin-poles.md)
+- [Galilean moon conjunctions and Laplace resonance](galilean.md)
+- [Exoplanet transit timing and overlaps](exoplanet-transits.md)
+- [Searching transit timing residuals for periods](transit-periods.md)
+- [Antikythera mechanism and ancient cycle tracking](antikythera.md)
+- [A history of tracked cadences](history.md)
+- [Historical sky conjunctions](conjunctions.md)
+- [Maya Calendar Round and Venus cycles](maya.md)
+- [Solar terms, intercalation, and lunar observance](calendar-cadences.md)

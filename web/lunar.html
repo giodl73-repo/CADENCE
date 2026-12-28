@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CADENCE | Lunar standstills</title>
+<link rel="stylesheet" href="style.css">
+<header><strong>CADENCE</strong><nav><a href="./">Earth explorer</a><a href="guides/lunar.html">Lunar guide</a></nav></header>
+<main>
+<h1>Lunar standstills</h1>
+<p>The Moon's orbit crosses the plane of Earth's orbit at two nodes. Watch those crossings move backward around the ecliptic over 18.6 years.</p>
+<section aria-labelledby="controls-title">
+<h2 id="controls-title">Explore one nodal cycle</h2>
+<p id="lunar-status" role="status">Loading the Rust model…</p>
+<div class="controls">
+<button id="play-lunar" disabled>Play</button>
+<label for="lunar-year">Years since major standstill</label>
+<input id="lunar-year" type="range" min="0" max="18.6" step="0.01" value="0" disabled>
+<output id="lunar-time" for="lunar-year">0.00 years</output>
+</div>
+<div class="controls">
+<button data-year="0" disabled>Major standstill</button>
+<button data-year="9.3" disabled>Minor standstill</button>
+</div>
+</section>
+<div class="panels">
+<section><h2>Line of nodes</h2>
+<canvas id="nodes" width="440" height="280" role="img" aria-label="Top-down view of the lunar ascending and descending nodes"></canvas>
+<p><span class="lunar-gold">●</span> Ascending node <span class="ice-key">●</span> Descending node</p>
+<p id="node-longitude"></p></section>
+<section><h2>Monthly declination limit</h2>
+<canvas id="declination" width="520" height="280" role="img" aria-label="Maximum magnitude of lunar declination over the 18.6-year cycle"></canvas>
+<p id="declination-limit"></p>
+<p>In the model, the Moon reaches roughly these northern and southern declinations during a month at the selected nodal phase.</p></section>
+</div>
+<p>The model starts at a schematic major standstill and uses fixed orbital tilts. For the orbital geometry and shorter lunar cadences, see <a href="https://eclipse.gsfc.nasa.gov/SEhelp/moonorbit.html">NASA's lunar orbit reference</a>.</p>
+<div class="panels">
+<section><h2>Moon’s moving perigee</h2>
+<canvas id="lunar-apsis" width="440" height="280" role="img" aria-label="Lunar perigee moves prograde while the orbital nodes regress"></canvas>
+<p>The gold dot shows perigee, which turns forward in about 8.85 years. The dashed line shows the regressing nodes. Eccentricity is exaggerated.</p></section>
+<section><h2>Earth’s forced nutation</h2>
+<canvas id="nutation" width="520" height="280" role="img" aria-label="Leading lunar-node terms in Earth's nutation in longitude and obliquity"></canvas>
+<p id="nutation-values"></p>
+<p>Gold shows longitude, blue shows obliquity. The chart shows the leading 18.6-year term in each coordinate in arcseconds. <a href="https://aa.usno.navy.mil/downloads/Circular_163.pdf">USNO nutation series</a></p></section>
+</div>
+<section class="comparison">
+<h2>Eclipse seasons and Saros families</h2>
+<p><a href="eclipse-geometry.html">Measure the phase, node and distance for each modeled eclipse</a>.</p>
+<p><a href="saros-map.html">Compare Saros family returns on the Earth map</a>.</p>
+<p>Eclipse seasons are spaced about 173 days apart as the Sun approaches one of the regressing lunar nodes. Over a Saros, the Moon returns to almost the same phase, node and distance. The fractional day shifts the longitude of the next event. <a href="https://eclipse.gsfc.nasa.gov/SEsaros/SEperiodicity.html">NASA eclipse periodicity</a></p>
+<label for="saros-step">Solar Saros 139 member</label>
+<select id="saros-step" disabled>
+<option value="0">2024 April 8</option><option value="1" selected>2042 April 20</option>
+<option value="2">2060 April 30</option><option value="3">2078 May 11</option>
+</select>
+<p id="saros-location"></p>
+<canvas id="saros-longitude" width="760" height="125" role="img" aria-label="Longitudes of greatest eclipse for four consecutive Saros 139 members"></canvas>
+<p id="saros-offsets"></p>
+<p>The chart marks the longitude of greatest eclipse for each selected family member. NASA’s catalog lists the full paths and circumstances. <a href="https://eclipse.gsfc.nasa.gov/SEsaros/SEsaros139.html">NASA Saros 139 catalog</a></p>
+</section>
+</main>
+<script type="module" src="lunar.js"></script>
+</html>

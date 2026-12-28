@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CADENCE | Deep Time Overlaps</title>
+<link rel="stylesheet" href="style.css">
+<header><a href="index.html">CADENCE</a><nav><a href="galactic.html">Galactic orbit</a><a href="overlap.html">Calendar-date overlaps</a><a href="conjunctions.html">Sky conjunctions</a></nav></header>
+<main class="deep-time">
+<h1>Deep Time Overlaps</h1>
+<p>Find when two or more events could fit in the same window, measured in millions of years before present.</p>
+<section>
+<h2>Choose a comparison</h2>
+<div class="controls"><button type="button" id="deep-earth">Impact, boundary and volcanism</button><button type="button" id="deep-galactic">Two Galactic motions and an extinction</button></div>
+<div id="deep-options" class="event-options" role="group" aria-label="Deep-time event series"></div>
+<div class="sky-inputs">
+<label>Younger bound (Ma) <input id="deep-younger" type="number" min="0" max="550" step="0.001" value="65"></label>
+<label>Older bound (Ma) <input id="deep-older" type="number" min="0" max="550" step="0.001" value="67"></label>
+<label>Maximum span (Myr) <input id="deep-width" type="number" min="0" max="550" step="0.001" value="0.02"></label>
+<label>Age-range rule <select id="deep-rule"><option value="possible">Possible overlap</option><option value="guaranteed">Guaranteed within supplied bounds</option></select></label>
+</div>
+<details>
+<summary>Teaching-model settings and custom records</summary>
+<div class="sky-inputs">
+<label>Center radial period (Myr) <input id="deep-radial" type="number" min="130" max="190" step="1" value="160"></label>
+<label>Center vertical period (Myr) <input id="deep-vertical" type="number" min="45" max="95" step="1" value="68"></label>
+<label>Center vertical phase (Myr) <input id="deep-phase" type="number" min="-25" max="25" step="1" value="8"></label>
+</div>
+<p>The 27 teaching variants take every combination of radial period ±10 Myr, vertical period ±8 Myr, and vertical phase ±5 Myr, including each center. They illustrate sensitivity to assumptions.</p>
+<label>Add age ranges (TSV) <input id="deep-import" type="file" accept=".tsv,.txt"></label>
+<p>Use columns <code>event</code>, <code>younger_ma</code>, <code>older_ma</code>, <code>source</code>. Ages run from 0 to 550 Ma. Imported files stay in this browser.</p>
+<p id="deep-import-status" role="status"></p>
+</details>
+</section>
+<section class="comparison">
+<h2>Matching windows</h2>
+<p id="deep-result" role="status"></p>
+<canvas id="deep-chart" width="1100" height="220" aria-label="Selected deep-time events and support for simultaneous time windows"></canvas>
+<p class="timeline-key"><span>┃ Age marker</span><span>━ Published age band</span><span>▰ Matching end ages, brighter where more models agree</span></p>
+<div class="table-scroll"><table>
+<thead><tr><th scope="col">Window end age (Ma)</th><th scope="col">Support at that age</th><th scope="col">Evidence</th></tr></thead>
+<tbody id="deep-matches"></tbody>
+</table></div>
+<p id="deep-evidence" aria-live="polite"></p>
+<p><a id="deep-share">Link to this comparison</a> · <a href="guides/deep-time.html">Methods and sources</a></p>
+<details><summary>Selected source records</summary><ul id="deep-sources"></ul></details>
+</section>
+<section class="comparison" id="deep-phase-map">
+<h2>Galactic phase map</h2>
+<p>Plot an Earth-history age range against the radial and vertical phases of the Galactic teaching orbit. The line traces the age range and the dot marks the inspected age.</p>
+<div class="controls">
+<label>Selected source age <select id="deep-phase-record"></select></label>
+<label>Model view <select id="deep-phase-grid"><option value="center">Center model</option><option value="all">All 27 variants</option></select></label>
+<label>Age within range <input id="deep-phase-age" type="range" min="0" max="1000" value="500"></label>
+</div>
+<canvas id="deep-phase-chart" width="920" height="465" aria-label="Radial phase on the horizontal axis and vertical phase on the vertical axis, with color showing position around the Galactic center"></canvas>
+<p id="deep-phase-info" role="status"></p>
+</section>
+<section class="comparison">
+<h2>Shifted-timeline baseline</h2>
+<p>Keep the first selected series fixed and shift each of the others. Each series gets the same shift in every variant, preserving its spacing and age ranges. Compare how many variants produce at least one joint match anywhere in the selected age span.</p>
+<button id="deep-shift" type="button">Run 99 timing shifts</button>
+<p id="deep-baseline" role="status"></p>
+</section>
+</main>
+<script type="module" src="deep-time.js"></script>
+</html>

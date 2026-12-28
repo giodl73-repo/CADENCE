@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CADENCE | Planetary precessions</title>
+<link rel="stylesheet" href="style.css">
+<header><a href="index.html">CADENCE</a><nav><a href="axis.html">Earth’s spin axis</a><a href="conjunctions.html">Sky conjunctions</a><a href="guides/planet-precessions.html">Method and sources</a></nav></header>
+<main>
+<h1>Planetary precessions</h1>
+<p>When do the orbital directions of two or three planets line up? Choose the direction, planets, and angular tolerance.</p>
+<p><a href="?first=Mercury&amp;second=Mars&amp;third=&amp;mode=node&amp;tolerance=0&amp;year=2938.357893761745">Try the Mercury–Mars node alignment</a> · <a href="?first=Earth&amp;second=Venus&amp;third=Uranus&amp;mode=plane&amp;tolerance=5&amp;year=2000">Compare orbital and spin tilt at J2000</a></p>
+<section>
+<h2>Compare orbital directions</h2>
+<div class="controls">
+<label>First planet <select id="precession-first"></select></label>
+<label>Second planet <select id="precession-second"></select></label>
+<label>Third planet <select id="precession-third"></select></label>
+</div>
+<div class="controls">
+<label>Compare <select id="precession-mode"><option value="apsis">Perihelion longitudes · same direction</option><option value="axis">Apsidal longitudes · same or opposite</option><option value="node">Ascending-node longitudes</option><option value="plane">Orbital planes · 3D tilt</option><option value="peri3d">Perihelion directions · 3D</option></select></label>
+<label>Tolerance (°) <input id="precession-tolerance" type="number" min="0" max="45" step="any" value="1" required></label>
+</div>
+<p id="precession-summary" role="status"></p>
+<div class="panels">
+<div><h3>Directions in the J2000 frame</h3><canvas id="precession-dial" width="490" height="365" aria-label="Projection of fitted orbital directions for the selected planets"></canvas></div>
+<div><h3>Separation through time</h3><canvas id="precession-history" width="640" height="365" aria-label="Time series of planetary orientation separations and highlighted alignment windows"></canvas></div>
+</div>
+<div class="controls">
+<label for="precession-year">Inspect year</label><input id="precession-year" type="range" min="-2999" max="3000" step="0.1" value="2000">
+<button type="button" id="precession-jump">Jump to latest window</button>
+</div>
+<p id="precession-position" role="status"></p>
+<p id="precession-obliquity" hidden></p>
+<p id="precession-windows"></p>
+<p><a id="precession-link">Link to this comparison</a> · <a href="https://ssd.jpl.nasa.gov/planets/approx_pos.html">JPL fitted elements, Table 2a</a></p>
+<p>Years run from 3000 BCE to 3000 CE. Each pair must satisfy the same limit at the same time. Earth uses the Earth–Moon barycenter for the orbit. The 3D searches sample every quarter model year and refine detected crossings. In orbital-plane mode, the spin-tilt readout is available from 1950 to 2050.</p>
+</section>
+<section class="comparison">
+<h2>Spin-axis precession</h2>
+<p><a href="spin-poles.html">Compare the planetary spin poles</a> to search for alignment windows using the NAIF orientation models.</p>
+<p>Planetary spin axes also change direction. Venus radar measurements give a spin precession rate of 44.58 ± 3.3 arcseconds per year. Mars has a spin precession timescale of about 170,000 years. Saturn’s tilt illustrates another comparison worth modeling: its spin-axis precession and Neptune’s orbital nodal mode, with Titan’s migration affecting the evolution. <a href="https://arxiv.org/abs/2103.01504">Venus radar study</a> · <a href="https://www.youtube.com/watch?v=3feWwlrgBCs">Royal Observatory of Belgium on Mars</a> · <a href="https://doi.org/10.1038/s41550-020-01284-x">Saturn spin-orbit model</a></p>
+</section>
+</main>
+<script type="module" src="planet-precessions.js"></script>
+</html>

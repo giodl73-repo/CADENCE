@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CADENCE | Galilean moon resonance</title>
+<link rel="stylesheet" href="style.css">
+<header><a href="index.html">CADENCE</a><nav><a href="conjunctions.html">Sky conjunctions</a><a href="overlap.html">Find overlaps</a><a href="guides/galilean.html">Methods and sources</a></nav></header>
+<main>
+<h1>Galilean moon resonance</h1>
+<p>Follow Io, Europa, Ganymede, and Callisto around Jupiter. Compare pairwise conjunctions with the shared orbital phase of the three inner moons.</p>
+<p><a href="exoplanet-transits.html">Compare transit cadences in resonant exoplanet systems</a>.</p>
+<section>
+<div class="controls">
+<label>Start date (UTC) <input id="galilean-start" type="date" min="1900-01-01" max="2100-12-31" value="2026-01-01" required></label>
+<label>Span <select id="galilean-span"><option value="7">7 days</option><option value="30" selected>30 days</option><option value="180">180 days</option></select></label>
+<label>Outer moon in phase test <select id="galilean-outer"><option value="2">Ganymede</option><option value="3">Callisto</option></select></label>
+</div>
+<p id="galilean-status" role="status"></p>
+<div class="panels">
+<div><h2>View above Jupiter’s equator</h2><canvas id="galilean-orbits" width="460" height="420" aria-label="Projected moon positions and orbital distances around Jupiter"></canvas></div>
+<div><h2>Three-moon phase</h2><canvas id="galilean-phase" width="640" height="420" aria-label="Laplace angle over time with a reference line at 180 degrees"></canvas></div>
+</div>
+<div class="controls">
+<label for="galilean-clock">Inspect time</label><input id="galilean-clock" type="range" min="0" max="1" value="0" step="any">
+<button id="galilean-play" type="button">Play</button>
+</div>
+<p id="galilean-position" role="status"></p>
+</section>
+<section class="comparison">
+<h2>Pairwise and three-way conjunctions</h2>
+<div class="controls"><label>Pair <select id="galilean-pair"></select></label><label>Three-way cutoff (°) <input id="galilean-cutoff" type="number" min="0" max="180" step="any" value="10" required></label></div>
+<p id="galilean-triple" role="status"></p>
+<button id="galilean-closest" type="button">Inspect the closest three-way sample</button>
+<table><thead><tr><th scope="col">Modeled conjunction (UTC)</th><th scope="col">Inspect</th></tr></thead><tbody id="galilean-events"></tbody></table>
+<p><a id="galilean-share">Link to this comparison</a> · <a id="galilean-overlap">Compare conjunction dates in Find overlaps</a></p>
+<p>A conjunction here means equal longitude around Jupiter. Earth-view occultations, transits, and eclipses require their own geometry. The three-way check uses the widest of the three inner moons’ pairwise longitude gaps at each two-hour sample.</p>
+</section>
+</main>
+<script src="vendor/astronomy-engine-2.1.19.js"></script>
+<script type="module" src="galilean.js"></script>
+</html>

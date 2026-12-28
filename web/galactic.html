@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CADENCE | Galactic orbit explorer</title>
+<link rel="stylesheet" href="style.css">
+<header><a href="index.html">CADENCE</a><nav><a href="solar-motion.html">Solar motion</a><a href="#galaxy-rotation">Other galaxies</a><a href="#stellar-motion">Stellar motion</a><a href="#local-group">Local Group</a></nav></header>
+<main class="galactic">
+<h1>Galactic orbit explorer</h1>
+<p>Follow the Sun around the Milky Way, toward and away from the center, and above and below the Galactic disk.</p>
+<section>
+<h2>The Sun’s path through the Milky Way</h2>
+<div class="controls">
+<label for="gal-age">Lookback age (million years)</label>
+<input id="gal-age" type="range" min="0" max="550" step="0.1" value="0">
+<button id="gal-play" type="button">Play backward in time</button>
+</div>
+<div class="sky-inputs">
+<label>Radial cycle (Myr) <input id="gal-radial" type="range" min="130" max="190" value="160"><output id="gal-radial-value">160</output></label>
+<label>Vertical cycle (Myr) <input id="gal-vertical" type="range" min="45" max="95" value="68"><output id="gal-vertical-value">68</output></label>
+<label>Vertical phase offset (Myr) <input id="gal-offset" type="range" min="-25" max="25" value="8"><output id="gal-offset-value">8</output></label>
+<label><span>Galactic structures</span><span><input id="gal-structures" type="checkbox"> Show spiral arms and bar</span></label>
+</div>
+<p id="gal-position" role="status">Loading the Rust orbit model…</p>
+<div class="panels">
+<div><h3>View from above the disk</h3><canvas id="gal-plan" width="520" height="410" aria-label="Face-on schematic trace of the solar orbit"></canvas></div>
+<div><h3>Height above the midplane</h3><canvas id="gal-height" width="520" height="410" aria-label="Solar height as a function of lookback age"></canvas></div>
+</div>
+<p>The teaching model uses a 230 Myr guiding orbit. The optional arms and bar have independently chosen pattern speeds. The plane crossings refer to the Galactic midplane. The orbital phases are illustrative. <a href="guides/galactic-cadences.html">Model, units and sources</a></p>
+</section>
+<section class="comparison">
+<h2>When do the motions line up?</h2>
+<div class="controls">
+<label>Compare midplane crossings with <select id="gal-compare"><option value="0">Inner radial turning points</option><option value="1">Outer radial turning points</option></select></label>
+<label>Maximum gap in Myr <input id="gal-gap" type="number" min="0" max="100" step="0.1" value="6"></label>
+</div>
+<canvas id="gal-events" width="1000" height="165" aria-label="Midplane crossings and radial turning points over 550 million years with close pairs marked in gold"></canvas>
+<p id="gal-matches" role="status"></p>
+<label>Inspect a matched pair <select id="gal-match"></select></label>
+<p><a id="gal-deep-link" href="deep-time.html">Compare these motions across models or add Earth-history events</a></p>
+</section>
+<section class="comparison" id="galaxy-rotation">
+<h2>Orbital time in other galaxies</h2>
+<p>Compare the local circular orbital time at the observed radii of three SPARC disk galaxies.</p>
+<div class="controls">
+<label>First galaxy <select id="rotation-first"></select></label>
+<label>Second galaxy <select id="rotation-second"></select></label>
+<label>Radius to inspect (kpc) <input id="rotation-radius" type="range" min="0" max="40" step="0.1" value="8"></label>
+</div>
+<canvas id="rotation-chart" width="1000" height="320" aria-label="Circular orbital time versus radius for the selected SPARC galaxies"></canvas>
+<p id="rotation-results" role="status"></p>
+<p>Each plotted point comes from an observed speed and its reported uncertainty. The readout uses the nearest observed radius and gives its actual radius. <a href="https://astroweb.cwru.edu/SPARC/">SPARC data and paper</a></p>
+</section>
+<section class="comparison" id="published-potentials">
+<h2>The Sun in two published Galactic potentials</h2>
+<p>Both integrations start from the same present solar position and velocity. Compare the resulting heights, radial turning points, and azimuth returns over 550 million years.</p>
+<label>Millions of years ago <input id="potential-age" type="range" min="0" max="550" value="0"></label>
+<canvas id="potential-chart" width="1000" height="300" aria-label="Height above the model midplane over time for MWPotential2014 and McMillan17"></canvas>
+<p id="potential-position" role="status">Loading published-potential calculations…</p>
+<div id="potential-events"></div>
+<p>These trajectories use static, axisymmetric potentials and a fixed present-day state. The spread illustrates model dependence. <a href="guides/galactic-cadences.html#published-potential-comparison">Methods and limitations</a></p>
+</section>
+<section class="comparison" id="stellar-motion">
+<h2>A star around a black hole</h2>
+<div class="controls"><label>S2 orbit number <input id="stellar-orbit" type="range" min="0" max="30" value="0"></label><label>Advance magnification <select id="stellar-magnification"><option value="1">Actual scale</option><option value="30" selected>30×</option></select></label></div>
+<canvas id="stellar-chart" width="1000" height="420" aria-label="S2 orbit schematic comparing the initial ellipse to the precessed ellipse"></canvas>
+<p id="stellar-results"></p>
+<p>S2 completes an orbit in about 16 years. The measured advance is about 12.1 arcminutes per orbit. This drawing shows the ellipse in its orbital plane. <a href="https://www.hq.eso.org/public/archives/releases/sciencepapers/eso2119/eso2119b.pdf#page=6">GRAVITY observations</a></p>
+<h3>A stellar flyby</h3>
+<p>Gaia observations place Gliese 710’s closest approach about 1.3 million years in the future. This local straight-line illustration uses ESA’s rounded estimates of 16,000 AU at closest approach and 50,000 km/h. <a href="https://www.esa.int/da/articles/about-us/directorates/science/gaia/close-encounters-of-the-stellar-kind">ESA Gaia encounter estimate</a></p>
+<label>Years from closest approach <input id="flyby-time" type="range" min="-10000" max="10000" step="100" value="0"></label>
+<canvas id="flyby-chart" width="1000" height="280" aria-label="Schematic straight path of Gliese 710 relative to the Sun, with equal spatial scale on both axes"></canvas>
+<p id="flyby-results"></p>
+</section>
+<section class="comparison" id="local-group">
+<h2>Milky Way and Andromeda</h2>
+<p>Explore the spread of outcomes in the published Local Group calculations.</p>
+<div class="controls"><label>Published horizon <select id="group-horizon"><option value="10">Within 10 billion years</option><option value="5">Early collision around 4–5 billion years</option></select></label></div>
+<progress id="group-meter" max="100" value="50"></progress>
+<p id="group-result" role="status"></p>
+<div class="controls">
+<label>Example ensemble <select id="group-ensemble"></select></label>
+<label>Billions of years from now <input id="group-age" type="range" min="0" max="10" value="0" step="0.05"></label>
+</div>
+<canvas id="group-chart" width="1000" height="310" aria-label="Examples of modeled Milky Way to Andromeda separation over time"></canvas>
+<p id="group-distance" role="status">Loading orbit sample…</p>
+<p>Each line is one example from the authors’ integrator. These small samples show possible trajectories. The probabilities above come from the published study.</p>
+<p>Triangulum (M33) increased the merger fraction in the authors’ calculations, while the Large Magellanic Cloud decreased it. <a href="https://www.nature.com/articles/s41550-025-02563-1">Published orbit ensemble and example trajectories</a> · <a href="https://github.com/TillSawala/MW-M31">Authors’ simulation code</a></p>
+</section>
+</main>
+<script type="module" src="galactic.js"></script>
+</html>

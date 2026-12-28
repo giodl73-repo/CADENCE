@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CADENCE | Historical sky conjunctions</title>
+<link rel="stylesheet" href="style.css">
+<header><strong>CADENCE</strong><nav><a href="./">Explorer</a><a href="overlap.html">Find dated overlaps</a><a href="guides/conjunctions.html">Method and sources</a></nav></header>
+<main>
+<h1>Historical sky conjunctions</h1>
+<p>Find when two or three bodies last appeared close together from a chosen site. CADENCE measures the widest separation between any two selected bodies.</p>
+<p><a href="planet-precessions.html">Compare planetary orbital directions</a> to look for alignments of perihelia and ascending nodes.</p>
+<p><a href="galilean.html">Explore conjunctions and resonance among Jupiter’s moons</a>.</p>
+<section>
+<h2>Search the sky</h2>
+<form id="sky-query">
+<div class="sky-inputs">
+<label>First body <select id="sky-first"></select></label>
+<label>Second body <select id="sky-second"></select></label>
+<label>Third body <select id="sky-third"></select></label>
+<label>From (UT date) <input id="sky-start" value="2025-01-01" required></label>
+<label>Through (UT date) <input id="sky-end" value="2026-12-27" required></label>
+<label>Maximum separation (°) <input id="sky-limit" type="number" min="0.01" max="45" step="any" value="8" required></label>
+<label>Latitude (° north) <input id="sky-lat" type="number" min="-90" max="90" step="any" value="37.77" required></label>
+<label>Longitude (° east) <input id="sky-lon" type="number" min="-180" max="180" step="any" value="-122.42" required></label>
+<label>Altitude cutoff (°) <input id="sky-alt" type="number" min="0" max="60" step="any" value="5" required></label>
+</div>
+<p>Use ISO dates, including signed six-digit years such as <code>-000135-04-12</code>. Search up to 12 years at a time. The default site is San Francisco.</p>
+<div class="controls"><label><input id="sky-visible" type="checkbox"> Only show matches with all bodies above the altitude cutoff and the Sun at or below −6°</label></div>
+<button id="sky-search" type="submit">Find closest approaches</button>
+<button id="sky-cancel" type="button" disabled>Cancel search</button>
+<button id="sky-example" type="button">Try Jupiter–Saturn, 2020</button>
+<button id="sky-triple-example" type="button">Try Moon–Mercury–Venus, 2020</button>
+</form>
+<p id="sky-status" role="status"></p>
+<div class="controls"><a id="sky-share" hidden>Link to this sky search</a><a id="sky-transfer" hidden>Compare these dates in Find overlaps</a></div>
+</section>
+<section class="comparison" aria-labelledby="sky-results-title">
+<h2 id="sky-results-title">Closest approaches, latest first</h2>
+<div class="table-scroll"><table id="sky-results" hidden>
+<thead><tr><th scope="col">Modeled closest approach (UT)</th><th scope="col">Widest separation</th><th scope="col">Pair separations</th><th scope="col">Altitude / azimuth at closest approach</th><th scope="col">Sun altitude at closest approach</th><th scope="col">Nearby observing opportunity</th></tr></thead>
+<tbody id="sky-rows"></tbody>
+</table></div>
+<div id="sky-trace-panel" class="overlap-visual" hidden>
+<h2>How the separations change</h2>
+<div class="controls">
+<label>Approach <select id="sky-trace-match"></select></label>
+<label>Hours on either side <select id="sky-trace-hours"><option>3</option><option selected>12</option><option>24</option></select></label>
+</div>
+<canvas id="sky-trace-chart" width="1000" height="340" aria-label="Angular separation over time for each pair and the widest pair. The viewing conditions and angular cutoff can be checked with the sample slider."></canvas>
+<div id="sky-trace-key" class="timeline-key"></div>
+<p id="sky-trace-status" role="status"></p>
+<label>Inspect a modeled instant <input id="sky-trace-cursor" type="range" min="0" max="0" value="0"></label>
+<p id="sky-trace-readout" aria-live="polite"></p>
+</div>
+<p>The observing check starts at closest approach and samples up to 24 hours on either side in 10-minute steps, stopping once the bodies exceed the separation limit. It uses a level geometric horizon at sea level, without refraction, local terrain, weather, or a brightness model.</p>
+<p>Positions come from <a href="https://github.com/cosinekitty/astronomy">Astronomy Engine</a>. Ancient times of day and apparent positions depend on the model of Earth’s rotation.</p>
+</section>
+</main>
+<script type="module" src="conjunctions.js"></script>
+</html>

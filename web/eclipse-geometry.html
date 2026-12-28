@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CADENCE | Eclipse geometry</title>
+<link rel="stylesheet" href="style.css">
+<header><a href="index.html">CADENCE</a><nav><a href="lunar.html">Lunar cadences</a><a href="observations.html">Historical reports</a><a href="guides/eclipse-geometry.html">Methods and sources</a></nav></header>
+<main>
+<h1>Eclipse geometry</h1>
+<p>Follow each New and Full Moon to see how lunar phase, node passage, and distance line up.</p>
+<p><a href="observing-cadences.html">Compare when solar eclipses return to a chosen site</a>.</p>
+<section>
+<div class="controls">
+<label>Start year <input id="eclipse-geometry-year" type="number" min="1900" max="2100" step="1" value="2026" required></label>
+<label>Span <select id="eclipse-geometry-span"><option value="1">1 year</option><option value="3">3 years</option><option value="5">5 years</option></select></label>
+<label>Show <select id="eclipse-geometry-phase"><option value="all">New and Full Moons</option><option value="new">New Moons</option><option value="full">Full Moons</option></select></label>
+</div>
+<p id="eclipse-geometry-summary" role="status"></p>
+<div class="panels">
+<div><h2>Moon latitude at each phase</h2><canvas width="640" height="350" id="eclipse-geometry-time" aria-label="Ecliptic latitude versus date at each New and Full Moon, with eclipse clusters"></canvas></div>
+<div><h2>Node timing and distance</h2><canvas width="640" height="350" id="eclipse-geometry-scatter" aria-label="Hours from nearest lunar node versus Earth–Moon distance for each phase"></canvas></div>
+</div>
+<p class="timeline-key"><span>● New Moon</span><span style="color:#a6bfff">● Full Moon</span><span>◈ Eclipse</span><span>▰ First to last eclipse in a group</span></p>
+<div class="controls"><label>Inspect phase <select id="eclipse-geometry-event"></select></label></div>
+<p id="eclipse-geometry-readout" role="status"></p>
+<p>The background bands connect the first and last eclipse in each group. The ephemeris classifies eclipses by shadow geometry. The time and distance cutoffs below let you test your own combinations.</p>
+</section>
+<section class="comparison">
+<h2>Compare these cadences</h2>
+<div class="controls">
+<label>Near-node cutoff (hours) <input id="eclipse-geometry-node" type="number" min="0" max="168" value="36" step="any" required></label>
+<label>Near-perigee cutoff (hours) <input id="eclipse-geometry-perigee" type="number" min="0" max="168" value="36" step="any" required></label>
+</div>
+<p id="eclipse-geometry-count" role="status"></p>
+<p><a id="eclipse-geometry-share">Link to this view</a> · <a id="eclipse-geometry-overlap">Send the dates to Find overlaps</a></p>
+</section>
+</main>
+<script src="vendor/astronomy-engine-2.1.19.js"></script>
+<script type="module" src="eclipse-geometry.js"></script>
+</html>

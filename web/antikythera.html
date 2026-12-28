@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CADENCE | The Antikythera mechanism</title>
+<link rel="stylesheet" href="style.css">
+<header><strong>CADENCE</strong><nav><a href="./">Explorer</a><a href="overlap.html">Find overlaps</a><a href="guides/antikythera.html">Mechanism guide</a></nav></header>
+<main>
+<h1>Antikythera</h1>
+<p>Turn a single time control and watch the lunar calendar and eclipse cycles fall into and out of step. These are teaching dials based on the surviving back scales.</p>
+<section>
+<h2>Advance the lunar months</h2>
+<p id="mechanism-status" role="status">Loading the Rust model…</p>
+<div class="controls">
+<label for="mechanism-month">Elapsed lunar months</label>
+<input id="mechanism-month" type="range" min="0" max="669" value="0" step="1" disabled>
+<output id="mechanism-time" for="mechanism-month">0 months</output>
+</div>
+<div class="controls">
+<button data-month="223" disabled>One Saros</button>
+<button data-month="235" disabled>One Metonic cycle</button>
+<button data-month="669" disabled>Three Saros cycles</button>
+</div>
+</section>
+<div class="panels">
+<section><h2>Metonic calendar · 235 months</h2>
+<canvas id="metonic-dial" width="420" height="340" role="img" aria-label="Five-turn Metonic calendar spiral"></canvas>
+<p id="metonic-status"></p></section>
+<section><h2>Saros eclipse cycle · 223 months</h2>
+<canvas id="saros-dial" width="420" height="340" role="img" aria-label="Four-turn Saros eclipse cycle spiral"></canvas>
+<p id="mechanism-saros-status"></p></section>
+</div>
+<section class="comparison">
+<h2>How close are the returns?</h2>
+<p id="metonic-residual"></p>
+<p id="exeligmos"></p>
+<p>The original Saros dial marked months with predicted eclipse possibilities. This view shows the cycle position using a shared teaching epoch. Use the <a href="overlap.html">dated event finder</a> for historical calendar dates and the <a href="lunar.html#saros-step">lunar explorer</a> to compare eclipses in a named Saros family.</p>
+</section>
+</main>
+<script type="module" src="antikythera.js"></script>
+</html>

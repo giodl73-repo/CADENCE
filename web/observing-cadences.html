@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CADENCE | Observing cadences</title>
+<link rel="stylesheet" href="style.css">
+<header><a href="index.html">CADENCE</a><nav><a href="eclipse-geometry.html">Eclipse geometry</a><a href="taurids.html">Taurid cadences</a><a href="guides/observing-cadences.html">Methods and sources</a></nav></header>
+<main>
+<h1>Observing cadences</h1>
+<p>Choose a site and compare when eclipses return there and when annual meteor showers meet a dark, moonless sky.</p>
+<section>
+<h2>Observing site</h2>
+<div class="controls">
+<label>Preset <select id="observe-place"><option value="">Custom coordinates</option><option value="madrid" selected>Madrid</option><option value="bilbao">Bilbao</option><option value="dallas">Dallas</option><option value="sydney">Sydney</option></select></label>
+<label>Latitude (° north) <input id="observe-lat" type="number" min="-90" max="90" step="any" value="40.4168" required></label>
+<label>Longitude (° east) <input id="observe-lon" type="number" min="-180" max="180" step="any" value="-3.7038" required></label>
+<label>Start year <input id="observe-year" type="number" min="1900" max="2100" step="1" value="2026" required></label>
+</div>
+<p><a id="observe-share">Link to this site and comparison</a></p>
+</section>
+<section class="comparison">
+<h2>When does a solar eclipse return here?</h2>
+<p><a href="saros-map.html">Map the return of the same Saros family</a>.</p>
+<div class="controls">
+<label>Search span <select id="observe-span"><option value="10">10 years</option><option value="25" selected>25 years</option><option value="50">50 years</option></select></label>
+</div>
+<p id="observe-eclipse-summary" role="status"></p>
+<canvas id="observe-eclipse-chart" width="1000" height="220" aria-label="Local eclipse peaks and the fraction of the Sun obscured"></canvas>
+<div class="table-scroll"><table><thead><tr><th scope="col">Local peak (UTC)</th><th scope="col">Local type</th><th scope="col">Obscuration</th><th scope="col">Sun altitude at peak</th><th scope="col">Gap from previous event</th></tr></thead><tbody id="observe-eclipse-rows"></tbody></table></div>
+<p><a id="observe-eclipse-overlap">Compare local and global eclipse dates</a></p>
+<p>Visibility uses the modeled sea-level site. A partial phase can be visible even when the local peak is below the horizon.</p>
+</section>
+<section class="comparison">
+<h2>Dark sky near a meteor maximum</h2>
+<div class="controls">
+<label>Shower <select id="observe-shower"></select></label>
+<label>Minimum radiant altitude (°) <input id="observe-radiant" type="number" min="0" max="90" step="any" value="15" required></label>
+</div>
+<p id="observe-meteor-summary" role="status"></p>
+<canvas id="observe-meteor-chart" width="1000" height="320" aria-label="Sun, Moon and shower radiant altitudes in the 24 hours on either side of the nominal maximum"></canvas>
+<p class="timeline-key"><span style="color:#f5cc91">━ Sun</span><span style="color:#a6bfff">━ Moon</span><span style="color:#a1ded7">━ Radiant</span><span>▰ Moonless dark-sky samples with radiant up</span></p>
+<p id="observe-meteor-window" role="status"></p>
+<p><a id="observe-meteor-overlap">Compare this maximum with New Moon dates</a></p>
+<p>The peak is the crossing of a fixed solar longitude. Actual shower activity varies. The dark-sky check uses the geometric horizon and excludes weather and light pollution.</p>
+</section>
+</main>
+<script src="vendor/astronomy-engine-2.1.19.js"></script>
+<script type="module" src="observing-cadences.js"></script>
+</html>

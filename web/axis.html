@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CADENCE | Pole stars and equinoxes</title>
+<link rel="stylesheet" href="style.css">
+<header><a href="index.html">CADENCE</a><nav><a href="pole.html">Orbital pole</a><a href="guides/planetary.html">Planetary guide</a></nav></header>
+<main>
+<h1>Pole stars and equinoxes</h1>
+<p>The north celestial pole sweeps around the north ecliptic pole. The March equinox moves along the ecliptic against the stars. Drag the year or animate one turn of the schematic Rust model.</p>
+<label>Years from J2000 <input id="axis-year" type="range" min="-12886" max="12886" value="0"></label>
+<button id="axis-play" type="button">Play</button>
+<output id="axis-status" aria-live="polite"></output>
+<canvas id="axis-chart" width="680" height="400" aria-label="Ecliptic projection of the north celestial pole and three reference stars"></canvas>
+<p id="axis-stars"></p>
+<label>Equal-sector Aries origin in J2000 longitude <input id="axis-origin" type="number" min="0" max="359" value="24">°</label>
+<p id="axis-equinox"></p>
+<p>The circles use fixed J2000 obliquity and fixed star coordinates. The constellation uses IAU boundaries. The 30° zodiac sectors use your chosen origin as an illustration of how age conventions change the answer.</p>
+</main>
+<script src="vendor/astronomy-engine-2.1.19.js"></script>
+<script type="module" src="axis.js"></script>
+</html>

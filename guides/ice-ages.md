@@ -1,0 +1,66 @@
+# Comparing cadences with ice ages
+
+The Last Glacial Maximum marks a period of extensive global ice, about 26.5 to 19 or 20 ka in Clark and colleagues' synthesis. The explorer uses the wider 26.5 to 19 ka range. This interval differs from an individual regional warming, a glacial termination and a marine isotope stage boundary. Choose one event definition before looking for alignments. [Clark et al. (2009)](https://pubs.usgs.gov/publication/70036965)
+
+## A first reproducible comparison
+
+1. Use IMCCE La2004 for orbital elements and compute a declared insolation metric, such as northern summer-solstice daily insolation at 65 degrees north. Record the season, latitude, solar constant, solution and units.
+2. Select a reconstruction and its chronology. LR04 benthic oxygen isotopes reflect ice volume and deep ocean temperature. Its orbitally tuned age model can introduce agreement with the forcing under study. Independently dated records provide a useful check.
+3. Preserve the age origin. BP convention uses 1950 CE, while Greenland b2k uses 2000 CE. Subtract 50 years from b2k ages to express them relative to 1950.
+4. Define the tested event set, metric, allowed lag and age uncertainty. Compare orbital phases at all eligible events against controls that preserve event spacing or record autocorrelation. Adjust for searching across many cadences, offsets and definitions.
+5. Treat single overlays as exploratory. Check results across chronologies and proxy types, report sensitivity to dating uncertainty, and ask whether a physical mechanism explains a consistent lag.
+
+## Records to start with
+
+- [LR04 benthic oxygen isotope stack](https://www.lorraine-lisiecki.com/stack.html)
+- [Spratt and Lisiecki late Pleistocene sea-level stack](https://escholarship.org/uc/item/51f657tj)
+- [Rasmussen et al. Greenland event stratigraphy](https://pure.royalholloway.ac.uk/ws/portalfiles/portal/38435557/1_s2.0_S0277379114003485_main.pdf)
+- [PAGES interglacial synthesis over 800,000 years](https://agupubs.onlinelibrary.wiley.com/doi/full/10.1002/2015RG000482)
+- [Hays, Imbrie and Shackleton on orbital pacing](https://www2.atmos.umd.edu/~nigam/AOSC617/Hays.Imbrie.Shackelton.Orbital.theory.ice.age.Science.1976.pdf)
+- [Huybers and Wunsch on testing obliquity pacing of terminations](https://www.nature.com/articles/nature03401)
+- [Lisiecki on phase and the late-Pleistocene 100 kyr signal](https://escholarship.org/content/qt7s0527m3/qt7s0527m3.pdf)
+
+## Interactive comparison
+
+Open Climate comparison on the built site. The sea-level reconstruction loads with its 95% interval. Download the nominal past La2004 ASC file from the linked IMCCE directory and open it locally to add the orbital curve. Choose a latitude and a seasonal marker. The June solstice at 65 degrees north is the starting view.
+
+CADENCE reads the first 800 one-kyr rows of the nominal solution and converts J2000 ages to ka BP (1950) by subtracting 0.05 kyr. The J2000 row falls outside the plot. The Rust model calculates daily mean top-of-atmosphere irradiance at a fixed apparent solar longitude, using 1,361 W/m2 at 1 AU. The Earth-orbit perihelion longitude from La2004 is heliocentric, so the apparent solar longitude of perihelion differs by 180 degrees.
+
+The sea-level plot uses the long stack from the CC BY 3.0 PANGAEA version 2 dataset, from 5 to 798 ka BP. The study scaled the reconstruction to 0 m at 5 ka. The shaded limits express vertical reconstruction uncertainty rather than age uncertainty. The comparison supports visual exploration. A lag test needs chronology and uncertainty for the individual proxy records. [La2004 data and documentation](https://ssp.imcce.fr/insola/earth/online/earth/La2004/index.html), [PANGAEA dataset](https://doi.org/10.1594/PANGAEA.979830), [Sea-level paper](https://doi.org/10.5194/cp-12-1079-2016)
+
+## Orbital inclination at radiometrically anchored glacial benchmarks
+
+The Orbital pole explorer pairs La2010a with two published age windows. At Tahiti, U-Th-dated corals bracket meltwater pulse 1A at 14.31 to 14.65 ka BP in the 2012 reconstruction. Local sea level rose by an estimated 12 to 22 m. La2010a inclination relative to the invariant plane spans 2.228 to 2.240 degrees across that age window. Later reef work argues that the Tahiti timing and magnitude merit revision. [Deschamps et al. (2012)](https://doi.org/10.1038/nature10902), [Blanchon et al. (2023)](https://pubmed.ncbi.nlm.nih.gov/38094270/)
+
+Drysdale and colleagues dated the onset of Termination II to 141 +/- 2.5 ka BP by aligning a North Atlantic marine record to a U-Th-dated Corchia Cave speleothem chronology. La2010a inclination spans 2.366 to 2.469 degrees across the published window. This age depends on the proxy alignment as well as radiometric measurements. [Drysdale et al. (2009)](https://doi.org/10.1126/science.1170371)
+
+The two windows constrain a sea-level pulse and the onset of a glacial termination, respectively. To test a shared orbital phase across glacial cycles, select the same event definition across terminations, propagate chronology uncertainty, and compare orbital inclination with other forcing metrics.
+
+## Like-for-like termination onsets
+
+Climate comparison includes the nine onset estimates in Hobart et al. (2023), Table 1. The default view uses six full glacial-to-interglacial terminations. A checkbox includes the three starred events. The age model uses North Atlantic ice-rafted debris tie points to radiometrically dated speleothem records, and the reported limits incorporate age-model and proxy-stack uncertainty. [Hobart et al. (2023)](https://doi.org/10.1038/s41561-023-01235-x)
+
+At the six central onset ages, the nominal La2004 perihelion position falls approximately 32 to 128 degrees before the June solstice. The published onset interval for Termination II alone spans about 184 degrees of perihelion longitude. The comparison uses geometric longitude; it does not weight by eccentricity or reproduce the study's statistical orbital-phase analysis. A formal replication should use the joint chronology ensemble and the study's phase definition.
+
+## Phase sensitivity and longer orbital beats
+
+The same six full onset ages can be compared against La2004 geometric perihelion longitude, obliquity phase and 65-degree north June-solstice insolation, and against La2010a inclination in Orbital pole. The phase score is the normalized length of the vector sum of unit phase arrows. The 101 age-window scenarios move every event through the same relative position in its published range. They illustrate sensitivity to a common age assignment and provide no probability or significance estimate. Geometric perihelion longitude and the published climatic precession phase are different measures.
+
+With the full La2004 file, the long-beat panel displays up to 8 million years of original orbital values or half the local rolling range. The latter highlights amplitude change and is a descriptive diagnostic, not an isolated frequency estimate.
+
+## Reproducing the published phase statistic
+
+The independent phase-check script uses the nine Table 1 onset ages, La2004 eccentricity-weighted climatic precession and obliquity, and a phase that advances by half a turn between successive extrema. The separately plotted geometric perihelion angle still answers the seasonal alignment question.
+
+| Events | CADENCE obliquity R | Published R | CADENCE precession R | Published R |
+|---|---:|---:|---:|---:|
+| All nine | 0.653 | 0.65 | 0.760 | 0.76 |
+| Six full terminations | 0.615 | 0.61 | 0.827 | 0.83 |
+
+Download the [Hobart et al. chronology](https://doi.org/10.5281/zenodo.8135129) and the [La2004 insolation file](https://vo.imcce.fr/insola/earth/online/earth/earth.html). From the repository root run:
+
+```console
+python scripts/check-termination-phases.py path/to/zenodo-directory path/to/INSOLN.LA2004.BTL.ASC
+```
+
+The age-only check maps the nominal onsets to fixed U1308 depths using the pointwise median age model. It evaluates those depths jointly in each of the 1,000 published age-depth draws. The central 95% ranges for all nine are 0.542–0.697 in obliquity and 0.500–0.844 in precession. These ranges reflect chronology uncertainty at fixed depths. The paper also varies onset identification across 100 sampled isotope profiles and uses a stochastic null for significance. Its reported confidence intervals and significance estimates require those additional steps. See the [published methods](https://doi.org/10.1038/s41561-023-01235-x).

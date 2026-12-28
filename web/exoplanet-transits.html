@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CADENCE | Exoplanet transit cadences</title>
+<link rel="stylesheet" href="style.css">
+<header><a href="index.html">CADENCE</a><nav><a href="galilean.html">Galilean resonance</a><a href="guides/exoplanet-transits.html">Methods and sources</a></nav></header>
+<main>
+<h1>Exoplanet transit cadences</h1>
+<p>Compare TRAPPIST-1 and HD 110067. Find when planets in each system pass in front of their star close together in time.</p>
+<section>
+<h2>Search for overlapping transits</h2>
+<div class="controls">
+<label>System <select id="transit-system"><option value="trappist">TRAPPIST-1</option><option value="hd">HD 110067</option></select></label>
+<label>Start (BJD<sub>TDB</sub>) <input id="transit-start" type="number" min="2457000" max="2461000" step="any" value="2457660" required></label>
+<label>Span <select id="transit-span"><option value="14">14 days</option><option value="60">60 days</option><option value="180" selected>180 days</option><option value="730">730 days</option><option value="1500">1,500 days</option></select></label>
+</div>
+<div class="controls" id="transit-planets" role="group" aria-label="Planets to compare"></div>
+<div class="controls">
+<label>Match rule <select id="transit-rule"><option value="midpoint">Mid-transit times within a window</option><option value="contact">In transit at the same time</option></select></label>
+<label id="transit-hours-label">Maximum span (hours) <input id="transit-hours" type="number" value="3" min="0" max="24" step="any" required></label>
+</div>
+<p id="transit-summary" role="status"></p>
+<canvas id="transit-chart" width="1060" height="265" aria-label="Selected planet transit lanes with shared time windows highlighted in gold"></canvas>
+<p class="timeline-key"><span>━ Modeled transit duration</span><span>▰ Matching window</span><span id="transit-observed-key" hidden>◆ Recorded midpoint</span></p>
+<div class="controls">
+<label>Inspect a match <select id="transit-match"></select></label>
+<button type="button" id="transit-zoom">Zoom to selected match</button>
+<button type="button" id="transit-reset">Show full span</button>
+</div>
+<p id="transit-detail" role="status"></p>
+<p id="transit-observation-check" role="status" hidden></p>
+<p><a id="transit-share">Link to this search</a> · <a id="transit-source">Published transit parameters</a></p>
+<p>These are linear ephemeris comparisons using source epochs, periods, and fixed transit durations. The plots use BJD<sub>TDB</sub>. Timing variations from planet–planet interactions can shift actual transits.</p>
+</section>
+<section class="comparison">
+<h2>Orbital period ratios</h2>
+<div class="table-scroll"><table>
+<thead><tr><th scope="col">Adjacent planets</th><th scope="col">Outer ÷ inner</th><th scope="col">Nearby ratio</th><th scope="col">Offset from ratio</th></tr></thead>
+<tbody id="transit-ratios"></tbody>
+</table></div>
+<p>A nearby period ratio describes how often the planets complete orbits. The transit search also uses each planet’s phase from its reference mid-transit time. <a href="guides/exoplanet-transits.html">How the comparisons work</a></p>
+</section>
+<section class="comparison" id="measured-transits">
+<h2>Measured TRAPPIST-1 transit timing</h2>
+<p><a href="transit-periods.html">Search the Spitzer residuals for shared periods</a>.</p>
+<p>Compare Spitzer’s observed midpoints with the fixed-period ephemeris. Positive residuals mean the transit arrived later than predicted.</p>
+<p id="ttv-load" role="status">Loading the Spitzer timing archive…</p>
+<div class="controls">
+<label>Planet to inspect <select id="ttv-planet"></select></label>
+<label>Recorded transit <select id="ttv-epoch"></select></label>
+<button type="button" id="ttv-use-archive" disabled>Search the full observation span</button>
+</div>
+<canvas id="ttv-chart" width="1000" height="315" aria-label="Spitzer observed minus computed transit midpoints, with one-sigma timing error bars"></canvas>
+<p class="timeline-key"><span>● 3.6 μm</span><span style="color:#adc4ff">● 4.5 μm</span><span>● Inspected transit</span></p>
+<p id="ttv-point" role="status"></p>
+<h3>Observed midpoint matches in the current search</h3>
+<label>Maximum observed midpoint span (hours) <input id="ttv-hours" type="number" min="0" max="24" step="any" value="3" required></label>
+<p id="ttv-search" role="status"></p>
+<label>Inspect an observed match <select id="ttv-match"></select></label>
+<p id="ttv-evidence" role="status"></p>
+<p><a href="https://doi.org/10.26093/cds/vizier.36400112">Ducrot et al. Spitzer timing tables at CDS</a></p>
+</section>
+</main>
+<script type="module" src="exoplanet-transits.js"></script>
+</html>

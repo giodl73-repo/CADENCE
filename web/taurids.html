@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CADENCE | Taurid orbital geometry</title>
+<link rel="stylesheet" href="style.css">
+<header><strong>CADENCE</strong><nav><a href="./">Earth explorer</a><a href="guides/taurids.html">Taurid guide</a></nav></header>
+<main>
+<h1>Taurid orbital geometry</h1>
+<p>Rotate a representative Taurid-like orbit and see where it crosses the ecliptic relative to Earth's path.</p>
+<div class="panels">
+<section>
+<h2>Rotate the orbit</h2>
+<p id="stream-status" role="status">Loading the Rust model…</p>
+<label for="stream-argument">Perihelion angle from the ascending node</label>
+<div class="controls"><input id="stream-argument" type="range" min="0" max="360" step="0.1" value="244.6" disabled><output id="stream-argument-value" for="stream-argument"></output></div>
+<label for="stream-node">Ascending-node longitude</label>
+<div class="controls"><input id="stream-node" type="range" min="0" max="360" step="0.1" value="152.7" disabled><output id="stream-node-value" for="stream-node"></output></div>
+<button id="stream-play" disabled>Rotate perihelion</button>
+<p>Model orbit: semimajor axis 2.25 AU, eccentricity 0.83, inclination 5.4°. Earth's path is represented by a circle at 1 AU.</p>
+<p id="ascending"></p><p id="descending"></p>
+</section>
+<section>
+<h2>View from above the ecliptic</h2>
+<canvas id="stream-orbit" width="480" height="420" role="img" aria-label="Projected Taurid-like ellipse, circular Earth orbit, and ascending and descending nodes"></canvas>
+<p><span class="lunar-gold">●</span> Ascending node <span class="ice-key">●</span> Descending node · Dashed circle: Earth's orbit</p>
+</section>
+</div>
+<section class="comparison">
+<h2>Where the 7:2 resonance fits</h2>
+<p>Seven meteoroid orbits take about two Jupiter orbits near the 7:2 resonance. Jupiter's perturbations can keep some particles concentrated in orbital phase. The drawing shows where the orbits cross. A meteor encounter also requires Earth and a particle to arrive together. Rotation here follows an angle control with no assigned chronology. <a href="https://doi.org/10.1093/mnras/stac397">Taurid observations and resonance</a></p>
+</section>
+<section class="comparison">
+<h2>Observed returns and comparison seasons</h2>
+<div class="table-scroll"><table>
+<thead><tr><th scope="col">Season</th><th scope="col">Evidence</th><th scope="col">Coverage and interpretation</th></tr></thead>
+<tbody>
+<tr><td>1988, 1991, 1995, 1998, 2005</td><td>Visual archive: 184 Taurid fireballs across the selected years, with a mean fireball proportion of 1.83%.</td><td>1995 total Taurid activity was near the ordinary profile. Moonlight affected that season. <a href="https://oup.silverchair-cdn.com/article-minimal/1076756">Dubietis and Arlt</a></td></tr>
+<tr><td>Other seasons, 1985–2004</td><td>More than 18,000 shower meteors contributed to the visual comparison profile.</td><td>The study pooled the non-swarm seasons. The entries use different denominators, so these totals cannot be divided to estimate enhancement. <a href="https://oup.silverchair-cdn.com/article-minimal/1076756">Visual comparison profile</a></td></tr>
+<tr><td>2005 and 2015</td><td>The Polish Fireball Network documented enhanced Southern Taurid activity in both seasons.</td><td>Optical observations sample larger meteoroids than typical radar returns. <a href="https://arxiv.org/abs/1701.08990">Olech et al.</a></td></tr>
+<tr><td>2015</td><td>The European Fireball Network identified 113 fireballs in a common orbital branch. Earth encountered the branch from 25 October to 17 November (roughly 212°–235° apparent solar longitude).</td><td>This is a sample of orbits from one observing network. <a href="https://arxiv.org/abs/1705.08633">Spurný et al.</a></td></tr>
+<tr><td>2022</td><td>The European Fireball Network recorded over 150 Taurid fireballs, most associated with the resonant branch.</td><td>A separate telescopic search used different size and sky coverage and constrained the larger population. <a href="https://iopscience.iop.org/article/10.3847/PSJ/adde50">Swarm observations and limits</a></td></tr>
+</tbody></table></div>
+<p>The visual, optical and radar surveys have different detection thresholds and exposure. The published synthesis found an optical enhancement in swarm years and no clear radar counterpart. <a href="https://doi.org/10.1093/mnras/stac397">Egal et al. (2022)</a></p>
+<h3>Checking the published 2022 forecast</h3>
+<p>The Encke A4 stream model anticipated an autumn 2022 return comparable in strength to 2015. The European Fireball Network later reported similar raw counts of resonant fireballs, with roughly a quarter more stations and somewhat better weather in 2022. The observers inferred somewhat stronger activity in 2015. This provides a check on the predicted return, while a rate comparison still needs matched exposure and detection thresholds. <a href="https://academic.oup.com/mnras/article/515/2/2800/6632988">A4 forecast</a> · <a href="https://www.hou.usra.edu/meetings/acm2023/pdf/2066.pdf">European Fireball Network comparison</a> · <a href="guides/taurids.html#linking-a-stream-model-to-observed-returns">Research inputs</a></p>
+</section>
+</main>
+<script type="module" src="taurids.js"></script>
+</html>

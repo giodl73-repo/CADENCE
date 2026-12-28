@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CADENCE | Historical eclipse observations</title>
+<link rel="stylesheet" href="style.css">
+<header><strong>CADENCE</strong><nav><a href="./">Explorer</a><a href="overlap.html">Find overlaps</a><a href="guides/history.html">Historical catalog</a></nav></header>
+<main>
+<h1>Historical eclipse observations</h1>
+<p>Compare eight documented solar eclipse reports with NASA’s calculated dates. The reports describe what people recorded. The model column matches the calendar day without testing whether the calculated shadow crossed the reported site.</p>
+<section>
+<h2>Reports and their calculated counterparts</h2>
+<p id="observation-status" role="status">Loading calendar comparisons…</p>
+<div class="table-scroll"><table>
+<thead><tr><th scope="col">Report</th><th scope="col">Julian date</th><th scope="col">Proleptic Gregorian date</th><th scope="col">NASA calendar match</th><th scope="col">Sources and query</th></tr></thead>
+<tbody id="observation-rows"></tbody>
+</table></div>
+</section>
+<p>Dates in the Julian column are published historical identifications, including conversions from local calendars. The second date is normalized for CADENCE searches. Negative years use astronomical numbering, so 709 BCE is year −708. Ancient shadow paths depend on Earth’s rotation. <a href="https://eclipse.gsfc.nasa.gov/help/rotation.html">NASA on eclipse dating and ΔT</a></p>
+</main>
+<script type="module" src="observations.js"></script>
+</html>

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CADENCE | Transit timing periods</title>
+<link rel="stylesheet" href="style.css">
+<header><a href="index.html">CADENCE</a><nav><a href="exoplanet-transits.html#measured-transits">Measured transit times</a><a href="guides/transit-periods.html">Method and sources</a></nav></header>
+<main>
+<h1>Transit timing periods</h1>
+<p>Search for repeating shifts in TRAPPIST-1’s observed transit times. Compare the strength of a trial period in two planets and the pattern made by the observing dates alone.</p>
+<section>
+<h2>Compare timing residuals</h2>
+<div class="controls">
+<label>First planet <select id="ttvp-first"></select></label>
+<label>Second planet <select id="ttvp-second"></select></label>
+<label>Shortest period (days) <input id="ttvp-short" type="number" value="20" min="5" max="1500" step="any" required></label>
+<label>Longest period (days) <input id="ttvp-long" type="number" value="900" min="5" max="1500" step="any" required></label>
+</div>
+<div class="controls">
+<label><input id="ttvp-weight" type="checkbox" checked> Weight by reported timing uncertainty</label>
+<label><input id="ttvp-window" type="checkbox" checked> Show sampling windows</label>
+</div>
+<p id="ttvp-status" role="status">Loading Spitzer timing measurements…</p>
+<canvas id="ttvp-chart" width="1050" height="390" aria-label="Periodogram of each planet’s timing residuals and the observing-date sampling windows"></canvas>
+<div id="ttvp-key" class="timeline-key"></div>
+<div class="controls">
+<label for="ttvp-inspect">Inspect a trial period</label><input id="ttvp-inspect" type="range" min="0" max="1800" value="0" disabled>
+<button type="button" id="ttvp-peak" disabled>Inspect strongest shared fit</button>
+</div>
+<p id="ttvp-readout" role="status"></p>
+<p><a id="ttvp-share">Link to this comparison</a></p>
+<p>Fit power is the fraction of residual variation explained by one sinusoid with a floating mean. Shared fit uses the lower power of the two planets at the same period. Dashed curves show the sampling windows. A peak is a candidate period from these Spitzer measurements.</p>
+</section>
+<section class="comparison">
+<h2>Does the pattern predict later transits?</h2>
+<p>Choose the dividing date. The calculator finds a period using the earlier points, then compares its predictions for the later points with a constant-offset fit from the same earlier data.</p>
+<div class="controls"><label>Split date (BJD<sub>TDB</sub>) <input type="number" id="ttvp-split" step="any" value="2458000" required></label></div>
+<p id="ttvp-holdout" role="status"></p>
+<div class="table-scroll"><table>
+<thead><tr><th scope="col">Planet</th><th scope="col">Earlier / later timings</th><th scope="col">Prediction error, sinusoid</th><th scope="col">Prediction error, constant</th></tr></thead>
+<tbody id="ttvp-predictions"></tbody>
+</table></div>
+</section>
+<section class="comparison">
+<h2>How often do shuffled timings fit as well?</h2>
+<p>This check shuffles residuals independently for each planet while holding its observing dates and reported timing errors fixed. Each run searches the same period range as the real data.</p>
+<button type="button" id="ttvp-shuffle" disabled>Run 99 shuffles</button>
+<p id="ttvp-shuffle-result" role="status"></p>
+<canvas id="ttvp-distribution" width="1000" height="255" aria-label="Histogram of maximum shared powers after shuffling, with the measured peak marked in gold" hidden></canvas>
+</section>
+</main>
+<script type="module" src="transit-periods.js"></script>
+</html>

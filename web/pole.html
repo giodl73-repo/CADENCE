@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CADENCE | Earth's orbital pole</title>
+<link rel="stylesheet" href="style.css">
+<header><strong>CADENCE</strong><nav><a href="./">Earth explorer</a><a href="guides/precessions.html">Precession guide</a></nav></header>
+<main>
+<h1>Earth's orbital pole</h1>
+<p>Follow the changing orientation of the Earth–Moon barycenter's orbit in La2010a, relative to the Solar System's invariant plane.</p>
+<section>
+<h2>Explore La2010a</h2>
+<div class="controls">
+<button id="load-orbit">Load from IMCCE</button>
+<label for="orbit-data">Or open the <a id="orbit-source" href="https://ssp.imcce.fr/insola/earth/online/earth/La2010/La2010a_alkhqp3L.dat">original data file</a></label>
+<input id="orbit-data" type="file" accept=".dat,.txt">
+</div>
+<p id="pole-status" role="status">Load the published orbital data to begin.</p>
+<div class="controls">
+<label for="orbit-span">Time span</label>
+<select id="orbit-span" disabled><option value="130">130 kyr</option><option value="160" selected>160 kyr</option><option value="800">800 kyr</option><option value="3000">3,000 kyr</option></select>
+<button id="play-pole" disabled>Play backward</button>
+<label for="orbit-age">Age before J2000</label><input id="orbit-age" type="range" min="0" max="160" step="1" value="0" disabled>
+<output id="orbit-date" for="orbit-age">0 kyr</output>
+</div>
+<label><input type="checkbox" id="glacial-windows" checked> Show radiometrically anchored glacial benchmarks</label>
+<label><input type="checkbox" id="comparable-windows"> Show comparable full termination onsets</label>
+</section>
+<div class="panels" id="pole-plots" hidden>
+<section><h2>Path of the orbital pole</h2>
+<canvas id="pole-path" width="420" height="300" role="img" aria-label="Top-down projection of the orbital pole around the invariant plane normal"></canvas>
+<p>The center is the invariant-plane pole. The orange dot is the selected sample.</p></section>
+<section><h2>Inclination through time</h2>
+<canvas id="pole-trace" width="570" height="300" role="img" aria-label="Orbital inclination in degrees versus age before J2000"></canvas>
+<p id="pole-values"></p></section>
+</div>
+<section class="comparison" aria-labelledby="benchmark-title">
+<h2 id="benchmark-title">Glacial benchmarks</h2>
+<table>
+<thead><tr><th scope="col">Evidence</th><th scope="col">Published age (ka BP)</th><th scope="col">La2010a inclination within age window</th></tr></thead>
+<tbody>
+<tr><td>Tahiti meltwater pulse 1A, U–Th-dated corals. Estimated local sea-level rise of 12–22 m. <a href="https://doi.org/10.1038/nature10902">Deschamps et al. (2012)</a></td><td>14.31–14.65</td><td id="tahiti-range">Load La2010a</td></tr>
+<tr><td>Termination II onset, marine record aligned to a radiometrically dated Corchia Cave speleothem chronology. <a href="https://doi.org/10.1126/science.1170371">Drysdale et al. (2009)</a></td><td>141 ± 2.5</td><td id="termination-range">Load La2010a</td></tr>
+</tbody>
+</table>
+<p>Gold bands show the published age bounds. The plot uses J2000, so CADENCE adds 0.05 kyr to the published BP ages. The inclination range comes from linearly interpolating the 1 kyr samples over each age window. The two benchmarks measure different stages of deglaciation.</p>
+</section>
+<section class="comparison" aria-labelledby="comparable-title">
+<h2 id="comparable-title">Comparable full termination onsets</h2>
+<p>These six onsets use the same event definition as the <a href="compare.html#termination-title">climate comparison</a>. Published 95% age limits are used to sample the La2010a inclination history. The inclination angle is relative to the Solar System’s invariant plane. <a href="https://doi.org/10.1038/s41561-023-01235-x">Hobart et al. (2023)</a></p>
+<table><thead><tr><th scope="col">Event</th><th scope="col">Age and limits (ka BP)</th><th scope="col">Inclination across age limits</th></tr></thead><tbody id="comparable-rows"></tbody></table>
+</section>
+<p>Inclination is the angle between the two planes. The ascending node marks where the orbit crosses the invariant plane going north. As inclination approaches zero, the orbital pole stays well defined while the node direction becomes sensitive to small changes.</p>
+<p><a href="https://ssp.imcce.fr/insola/earth/online/earth/La2010/README.TXT">IMCCE data format and frame</a> · <a href="https://doi.org/10.1051/0004-6361/201116836">Laskar et al. (2011)</a></p>
+</main>
+<script type="module" src="pole.js"></script>
+</html>

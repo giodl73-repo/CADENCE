@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CADENCE | Solar motion</title>
+<link rel="stylesheet" href="style.css">
+<header><a href="index.html">CADENCE</a><nav><a href="overlap.html">Find overlaps</a><a href="guides/solar-galactic.html">Solar and Galactic guide</a></nav></header>
+<main>
+<h1>Solar motion</h1>
+<section>
+<h2>The Sun around the Solar System barycenter</h2>
+<label>Horizons sample <input type="range" id="solar-month" min="0" value="0" disabled></label>
+<button type="button" id="solar-play" disabled>Play</button>
+<p id="solar-sample" role="status">Loading monthly Horizons samples…</p>
+<canvas id="solar-chart" width="700" height="420" aria-label="Ten-year projected path of the Sun around the Solar System barycenter"></canvas>
+<p>The origin is the Solar System barycenter. The path shows ten years ending at the selected month in the J2000 ecliptic plane. The distance uses all three axes.</p>
+<p id="solar-extrema"></p>
+<p id="solar-magnetic"></p>
+<p><a href="guides/solar-galactic.html#near-earth-magnetic-sector-shifts-in-2024">2024 near-Earth magnetic sector shifts</a> · <a href="overlap.html?event=OMNI+IMF+sector+shift+away+from+Sun&amp;event=New+Moon&amp;before=2024-01-12&amp;days=7">Compare a shift with a new moon</a></p>
+<p><a id="solar-source" href="https://ssd.jpl.nasa.gov/horizons/">Horizons input query</a> · <a href="https://www.sidc.be/SILSO/cyclesmm">SILSO cycle extrema</a> · <a href="https://link.springer.com/article/10.1007/s41116-023-00036-z">Solar magnetic cycle review</a></p>
+</section>
+<section>
+<h2>The Sun around the Milky Way</h2>
+<p><a href="galactic.html">Open the Galactic Orbit Explorer</a> to compare radial turns, midplane crossings and other galaxies.</p>
+<label>Millions of years before the reference epoch <input id="galactic-age" type="range" min="0" max="460" value="0"></label>
+<p id="galactic-phase"></p>
+<canvas id="galactic-chart" width="700" height="320" aria-label="Circular orbit illustration of the Sun around the Galactic center"></canvas>
+<p>This schematic uses a circular orbit and a nominal 230 million years per turn, with an arbitrary starting angle. <a href="https://science.nasa.gov/solar-system/solar-system-facts/">NASA Solar System facts</a></p>
+</section>
+</main>
+<script type="module" src="solar-motion.js"></script>
+</html>
