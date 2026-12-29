@@ -76,3 +76,4 @@ Build a common research reference and a portable browser explorer.
 | [70](pulses/pulse-70.md) | Search for star-pair separation crossings |
 | [71](pulses/pulse-71.md) | Reader quick start and portfolio handoff |
 | [72](pulses/pulse-72.md) | Homepage overlap search, polar handoff, and measured ocean example |
+| [73](pulses/pulse-73.md) | Simpler homepage and complete explorer-to-guide directory |

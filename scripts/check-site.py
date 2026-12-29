@@ -4,12 +4,13 @@ from functools import partial
 from hashlib import sha256
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from threading import Thread
-from urllib.parse import urljoin
+from urllib.parse import urldefrag, urljoin, urlsplit
 from urllib.request import urlopen
 import json
 from csv import DictReader
 from math import cos, sin, tau
 import sys
+import re
 
 from site_catalog import ROOT
 
@@ -20,6 +21,12 @@ def check_browser(base, snapshot):
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch()
         page = browser.new_page(viewport={"width": 390, "height": 844})
+        page.goto(base)
+        expect(page.get_by_role("navigation", name="Main navigation").get_by_role("link")).to_have_count(3)
+        page.get_by_role("link", name="Explorers and guides").click()
+        expect(page.get_by_role("heading", name="Explorers and field guides")).to_be_visible()
+        page.get_by_role("link", name="overlap walkthrough").click()
+        expect(page.get_by_role("heading", name="Find and read an overlap")).to_be_visible()
         page.goto(base)
         expect(page.locator("#quick-result")).to_contain_text("2025-12-21 to 2026-01-03")
         page.locator("#quick-third").select_option("New Moon (ephemeris)")
@@ -209,6 +216,22 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(ProjectHandler, directory=str
         assert b"CADENCE" in read("")
         assert b"overlap-snapshot" in read("overlap.html")
         assert read("cadence.wasm").startswith(b"\x00asm")
+        checked_pages = {}
+        directory_targets = set()
+        for guide in ("guides/index.html", "guides/overlap.html"):
+            guide_url = urljoin(base, guide)
+            for href in re.findall(r'<a href="([^"]+)"', read(guide).decode("utf-8")):
+                target, fragment = urldefrag(urljoin(guide_url, href))
+                if not target.startswith(base):
+                    continue
+                path = urlsplit(target).path.removeprefix("/CADENCE/")
+                if not path or ("/" not in path and path.endswith(".html")):
+                    directory_targets.add(path or "index.html")
+                if target not in checked_pages:
+                    checked_pages[target] = read(target).decode("utf-8")
+                if fragment:
+                    assert f'id="{fragment}"' in checked_pages[target], (guide, href)
+        assert {file.name for file in (ROOT / "web").glob("*.html")} <= directory_targets
         potentials = json.loads(read("data/galactic-potentials.json"))
         for orbit in potentials.values():
             assert all(age > 0 for age in orbit["azimuthReturnMyr"])

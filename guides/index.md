@@ -1,28 +1,44 @@
-# Field guides
+# Explorers and field guides
 
-Use the [catalog record guide](catalog-records.md) to document a newly identified cadence or extend an existing entry.
+Start with [Find overlaps](../overlap.html) if you have dates to compare. Use the [overlap walkthrough](overlap.md) to see what counts as a match and how to save a search. For a specific motion, choose a topic below.
 
-- [Earth's orbital and rotational cadences](orbits.md)
-- [Annual perihelion and seasonal alignments](orbits.md#annual-perihelion-and-the-seasons)
-- [Comparing cadences with ice ages](ice-ages.md)
-- [Annual ocean-current cadences](ocean-cadences.md)
-- [Taurid cadences and the Resonance research trail](taurids.md)
-- [Lunar nodal regression and standstills](lunar.md)
-- [Eclipse geometry, lunar phase, and node timing](eclipse-geometry.md)
-- [Local eclipses and dark-sky meteor cadences](observing-cadences.md)
-- [Saros returns on Earth’s surface](saros-map.md)
-- [Precessions beyond the first explorer](precessions.md)
-- [Solar motion and Galactic magnetic boundaries](solar-galactic.md)
-- [Galactic orbital cadences, stellar encounters, and galaxy rotation](galactic-cadences.md)
-- [Deep-time overlap methods and sources](deep-time.md)
-- [Planetary returns, lunar months, and changing pole stars](planetary.md)
-- [Comparing planetary precession directions](planet-precessions.md)
-- [Planetary spin-pole alignments](spin-poles.md)
-- [Galilean moon conjunctions and Laplace resonance](galilean.md)
-- [Exoplanet transit timing and overlaps](exoplanet-transits.md)
-- [Searching transit timing residuals for periods](transit-periods.md)
-- [Antikythera mechanism and ancient cycle tracking](antikythera.md)
-- [A history of tracked cadences](history.md)
-- [Historical sky conjunctions](conjunctions.md)
-- [Maya Calendar Round and Venus cycles](maya.md)
-- [Solar terms, intercalation, and lunar observance](calendar-cadences.md)
+## Earth, climate, and oceans
+
+| Topic | Open an explorer | Read the guide |
+| --- | --- | --- |
+| Earth’s axis, tilt, orbit, and perihelion | [Earth model](../#controls-title) | [Earth’s orbital and rotational cadences](orbits.md) |
+| Orbital plane and glaciations | [Orbital pole](../pole.html) · [Climate comparison](../compare.html) | [Precessions](precessions.md) · [Comparing cadences with ice ages](ice-ages.md) |
+| Annual polar motion and Chandler wobble | [Observed polar motion](../pole.html#observed-polar-motion) | [Measure with the IERS record](precessions.md#measuring-polar-motion-with-iers-data) |
+| Ocean currents, tides, and climate indices | [M6 mooring example](ocean-cadences.md#m6-westward-flow-and-the-june-solstice) | [Ocean cadences](ocean-cadences.md) |
+| Earth history on million-year timescales | [Deep Time Overlaps](../deep-time.html) | [Age ranges and model comparisons](deep-time.md) |
+
+## Moon, planets, and observing
+
+| Topic | Open an explorer | Read the guide |
+| --- | --- | --- |
+| Planetary returns, lunar phases, and seasonal dates | [Find overlaps](../overlap.html?modeled=1) | [Planetary and lunar returns](planetary.md#modeled-event-archive) |
+| Lunar nodes, apsides, and standstills | [Lunar standstills](../lunar.html) | [Moon’s orbital cadences](lunar.md) |
+| Eclipse geometry and repeating eclipse tracks | [Eclipse geometry](../eclipse-geometry.html) · [Saros map](../saros-map.html) | [Eclipse geometry](eclipse-geometry.md) · [Saros returns](saros-map.md) |
+| Local eclipses, meteor showers, and the Taurids | [Observing cadences](../observing-cadences.html) · [Taurids](../taurids.html) | [Observing windows](observing-cadences.md) · [Taurid research](taurids.md) |
+| Angular conjunctions and recorded observations | [Sky conjunctions](../conjunctions.html) · [Historical reports](../observations.html) | [Historical conjunctions](conjunctions.md) · [History of tracked cadences](history.md) |
+| Planetary orbital directions and spin poles | [Planetary precessions](../planet-precessions.html) · [Planetary spin poles](../spin-poles.html) | [Orbit precession](planet-precessions.md) · [Spin-pole models](spin-poles.md) |
+| Jupiter’s moons | [Galilean moons](../galilean.html) | [Conjunctions and the Laplace resonance](galilean.md) |
+
+## Stars, the Sun, and galaxies
+
+| Topic | Open an explorer | Read the guide |
+| --- | --- | --- |
+| Constellation shapes, pole stars, and astrological ages | [Moving Stars](../stars.html) · [Pole stars](../axis.html) | [Tracking pattern shape](planetary.md#tracking-pattern-shape) · [Pole stars and astrological ages](planetary.md#pole-stars-and-astrological-ages) |
+| The Sun’s motion and magnetic boundaries | [Solar motion](../solar-motion.html) | [Solar and Galactic magnetic boundaries](solar-galactic.md) |
+| Galactic orbits, stellar encounters, and galaxy rotation | [Galactic orbit](../galactic.html) | [Galactic cadences](galactic-cadences.md) |
+| Exoplanet transit dates and repeating timing patterns | [Exoplanet transits](../exoplanet-transits.html) · [Transit periods](../transit-periods.html) | [Transit overlaps](exoplanet-transits.md) · [Timing residuals](transit-periods.md) |
+
+## Calendars and instruments
+
+| Topic | Open an explorer | Read the guide |
+| --- | --- | --- |
+| Antikythera mechanism and ancient astronomical cycles | [Antikythera](../antikythera.html) | [Mechanism and cycle tracking](antikythera.md) |
+| Maya Calendar Round and Venus | [Maya cycles](../maya.html) | [Calendar and Venus arithmetic](maya.md) |
+| Solar terms, leap months, and lunar observance | [Calendar cadences](../calendars.html) | [Calendar systems](calendar-cadences.md) |
+
+The guides also cover topics awaiting a dedicated model or event series, including [lunar libration, length-of-day tides and free core nutation](precessions.md#cadences-to-add-from-earth-orientation-and-lunar-geometry). Use [Cataloging a cadence](catalog-records.md) to add a source, an observable, and a reproducible comparison.

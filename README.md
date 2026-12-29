@@ -14,7 +14,7 @@ To recreate the example directly in Find overlaps:
 2. Select **Earth perihelion (ephemeris)** and **December solstice (ephemeris)**. Search through `2026-12-31` with a tolerance of `20` calendar days.
 3. Inspect the latest matching window and the dates that support it. Change the tolerance, step to an earlier match, or download the research bundle to replay the search.
 
-In Moving stars, pick Dubhe and Mizar and search for a 20° separation to jump to the modeled crossing. For the methods behind each explorer, see the [field guides](guides/index.md).
+In Moving Stars, pick Dubhe and Mizar and search for a 20° separation to jump to the modeled crossing. The [explorer and guide directory](guides/index.md) pairs each interactive page with its methods. For help with date ranges, tolerance and replay, use the [overlap walkthrough](guides/overlap.md).
 
 ## Start with a research question
 
