@@ -71,7 +71,7 @@
 <ol id="event-match"></ol>
 <button id="previous-overlap" disabled>Previous matching window</button>
 <p><a id="overlap-share">Link to this overlap search</a></p>
-<div class="controls">
+<div class="controls" id="overlap-replay">
 <button id="download-overlap-bundle" type="button" disabled>Download research bundle</button>
 <label>Open a research bundle <input id="open-overlap-bundle" type="file" accept=".json,application/json" disabled></label>
 </div>
@@ -85,8 +85,9 @@
 <p>First and last dates describe the loaded records. Imported series may have gaps.</p>
 </details>
 </section>
-<section class="comparison"><h2>Chance baseline</h2>
+<section class="comparison" id="chance-baseline"><h2>Chance baseline</h2>
 <p>Compare observed matching dates with circularly shifted event dates over the preceding five years. Shifts preserve each series’ internal spacing on the circular timeline. Use exact dates and at least five records per series in that period.</p>
+<p>The comparison counts how often shifted dates reach the observed number of matches. The result depends on the chosen interval, tolerance, and which series is held fixed. <a href="guides/overlap.html#compare-ranges-and-save-a-result">Read the walkthrough</a></p>
 <button id="overlap-baseline" disabled>Run 199 timing shifts</button><p id="baseline-result" role="status"></p>
 </section>
 <section class="comparison">

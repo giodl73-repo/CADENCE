@@ -1,5 +1,18 @@
 # Explorers and field guides
 
+<section id="cadence-finder" aria-labelledby="finder-title" hidden>
+<h2 id="finder-title">Find a cadence or tool</h2>
+<form id="finder-form" class="controls" role="search">
+<label for="finder-query">What are you looking for?</label>
+<input id="finder-query" name="q" type="search" placeholder="e.g. tide lag, dense cloud, research bundle" maxlength="100" required>
+<button type="submit">Search</button>
+</form>
+<p id="finder-status" role="status"></p>
+<ul id="finder-results"></ul>
+</section>
+
+<script type="module" src="../cadence-finder.js"></script>
+
 Start with [Find overlaps](../overlap.html) if you have dates to compare. Use the [overlap walkthrough](overlap.md) to see what counts as a match and how to save a search. For a specific motion, choose a topic below.
 
 [Earth and oceans](#earth-climate-and-oceans) · [Moon and planets](#moon-planets-and-observing) · [Stars and galaxies](#stars-the-sun-and-galaxies) · [Calendars and instruments](#calendars-and-instruments)

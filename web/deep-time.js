@@ -89,6 +89,7 @@ function render() {
   get("deep-shift").disabled = true;
   lastComparison = undefined;
   const ids = [...selected];
+  get("deep-cloud-scope").hidden = !selected.has("lynx");
   const saved = new URLSearchParams();
   for (const name of fields) saved.set(name, get("deep-" + name).value);
   for (const id of ids) saved.append("event", id);

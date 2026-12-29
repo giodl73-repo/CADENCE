@@ -81,3 +81,4 @@ Build a common research reference and a portable browser explorer.
 | [75](pulses/pulse-75.md) | Compare lunar libration at modeled Full Moons |
 | [76](pulses/pulse-76.md) | Measured harbor tide ranges around lunar phases |
 | [77](pulses/pulse-77.md) | First-visit timing and responsive fixes from synthetic sessions |
+| [78](pulses/pulse-78.md) | Plain-language cadence finder and evidence cues |
