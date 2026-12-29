@@ -52,6 +52,8 @@ function preset(ids, younger, older, width) {
 
 get("deep-earth").addEventListener("click", () => preset(["chicxulub", "kpg", "deccan"], 65, 67, 0.02));
 get("deep-galactic").addEventListener("click", () => preset(["plane", "inner", "extinction"], 220, 280, 10));
+get("deep-cloud").addEventListener("click", () => preset(["lynx", "iron60", "northernIce"], 0.5, 3.5, 0));
+get("deep-cloud-mpt").addEventListener("click", () => preset(["lynx", "mpt"], 0.5, 3.5, 0));
 
 const bandText = (first, last) => first === last ? formatAge(first) : formatAge(first) + "–" + formatAge(last);
 
@@ -134,7 +136,7 @@ function render() {
     const newest = bands[0];
     status.textContent = "Latest matching end age " + formatAge(newest.last) + " Ma · " + (usesModel
       ? supporting + " of " + models.length + " teaching variants match somewhere in this span."
-      : ids.length + " Earth-history series support a common window.");
+      : ids.length + " catalog series support a common window.");
   } else {
     status.textContent = "No joint match in this age span" + (usesModel ? " across the 27 teaching variants." : ".");
   }

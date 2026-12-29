@@ -15,6 +15,7 @@ const beatsMode = get("beats-mode");
 let deepSeries;
 
 let orbitalRows = [];
+let seaLevelPoints = [];
 const model = fetch("cadence.wasm")
   .then(response => {
     if (!response.ok) throw new Error("Rust model unavailable.");
@@ -211,27 +212,111 @@ async function drawTerminations() {
     phases.reduce((sum, angle) => sum + Math.cos(angle), 0),
     phases.reduce((sum, angle) => sum + Math.sin(angle), 0),
   ) / phases.length;
-  const extrema = [];
-  for (let i = 1; i < 799; i++) {
-    const [age, , tilt] = orbitalRows[i];
-    const left = orbitalRows[i - 1][2], right = orbitalRows[i + 1][2];
-    if (tilt > left && tilt >= right) extrema.push([age, 0]);
-    if (tilt < left && tilt <= right) extrema.push([age, Math.PI]);
+  function extremaPhase(value) {
+    const series = orbitalRows.slice(0, 800).map(value);
+    const extrema = [];
+    for (let i = 1; i < series.length - 1; i++) {
+      const left = series[i - 1], center = series[i], right = series[i + 1];
+      if (!((center > left && center > right) || (center < left && center < right))) continue;
+      const offset = 0.5 * (left - right) / (left - 2 * center + right);
+      extrema.push([orbitalRows[i][0] + offset, center > left ? 0 : Math.PI]);
+    }
+    return age => {
+      const next = extrema.findIndex(([time]) => time >= age);
+      if (next < 1) return NaN;
+      const [first, phase] = extrema[next - 1];
+      const [last] = extrema[next];
+      return phase + Math.PI * (age - first) / (last - first);
+    };
   }
-  function tiltPhase(age) {
-    const next = extrema.findIndex(([time]) => time >= age);
-    const [first, phase] = extrema[next - 1];
-    const [last] = extrema[next];
-    return phase + Math.PI * (age - first) / (last - first);
-  }
-  const scores = [["Perihelion longitude", age => orbitAt(age)[1]], ["Obliquity phase", tiltPhase]]
+  const scores = [
+    ["Climatic precession phase", extremaPhase(([, eccentricity, , perihelion]) => eccentricity * Math.sin(perihelion))],
+    ["Obliquity phase", extremaPhase(([, , tilt]) => tilt)],
+    ["Perihelion longitude", age => orbitAt(age)[1]],
+  ]
     .map(([label, phase]) => {
       const central = concentration(events.map(([, onset]) => phase(onset)));
       const scenarios = Array.from({ length: 101 }, (_, i) =>
         concentration(events.map(([, , low, high]) => phase(low + (high - low) * i / 100))));
-      return `${label} R = ${central.toFixed(2)} at the central ages (${Math.min(...scenarios).toFixed(2)}–${Math.max(...scenarios).toFixed(2)} across 101 age-window scenarios).`;
+      if (!Number.isFinite(central) || scenarios.some(score => !Number.isFinite(score))) {
+        return `${label} requires extrema bracketing the event age windows.`;
+      }
+      return `${label} R = ${central.toFixed(3)} at the central ages (${Math.min(...scenarios).toFixed(2)}–${Math.max(...scenarios).toFixed(2)} across 101 age-window scenarios).`;
     });
   get("phase-comparison").textContent = scores.join(" ");
+}
+
+function spearman(first, second) {
+  const ranks = values => values.map(value => values.reduce((sum, other) =>
+    sum + (other < value ? 1 : other === value ? 0.5 : 0), 0) - values.length / 2);
+  const a = ranks(first), b = ranks(second);
+  return a.reduce((sum, value, i) => sum + value * b[i], 0) /
+    (Math.hypot(...a) * Math.hypot(...b));
+}
+
+async function drawSeverity() {
+  const scores = get("severity-scores"), lows = get("severity-lows");
+  const message = get("severity-status");
+  const wasm = await model;
+  scores.hidden = true;
+  lows.hidden = !seaLevelPoints.length;
+  if (!seaLevelPoints.length) {
+    message.textContent = "The sea-level reconstruction is required for this comparison.";
+    return;
+  }
+  const events = terminations.filter(([name]) => !name.endsWith("*")).map(([name, onset]) => {
+    const candidates = seaLevelPoints.filter(([age]) => age >= onset && age <= onset + 30);
+    const low = candidates.reduce((best, point) => point[1] < best[1] ? point : best);
+    return [name, ...low];
+  });
+
+  const window = Number(get("severity-window").value);
+  const canScore = orbitalRows.length && wasm;
+  const metric = get("severity-metric").value;
+  const solstice = metric === "solstice";
+  const threshold = metric === "excess" ? 275 : 0;
+  const sunlight = (e, tilt, perihelion) => solstice
+    ? wasm.daily_insolation(radians(65), Math.PI / 2, e, tilt, perihelion)
+    : wasm.northern_summer_energy(radians(65), e, tilt, perihelion, threshold);
+  get("severity-units").textContent = solstice ? "Combined sunlight (W/m²)" : "Combined energy (MJ/m²)";
+  const measures = [
+    ["Combined sunlight", ([tilt, perihelion, e]) => sunlight(e, tilt, perihelion)],
+    ["Tilt only", ([tilt]) => sunlight(0, tilt, 0)],
+    ["Orbital distance only", ([, perihelion, e]) => sunlight(e, radians(23.44), perihelion)],
+  ];
+  const means = canScore ? measures.map(([, calculate]) => events.map(([, age]) => {
+    let total = 0;
+    for (let i = 0; i <= window; i++) {
+      total += calculate(orbitAt(age + i)) * (i === 0 || i === window ? 0.5 : 1);
+    }
+    return total / window;
+  })) : [];
+  const renderRows = (table, rows) => table.tBodies[0].replaceChildren(...rows.map(values => {
+    const row = document.createElement("tr");
+    for (const value of values) row.insertCell().textContent = value;
+    return row;
+  }));
+  renderRows(lows, events.map(([name, age, level, low, high], i) =>
+    [name, age, level.toFixed(1), `${low.toFixed(1)} to ${high.toFixed(1)}`,
+      canScore ? means[0][i].toFixed(1) : "Load La2004"]));
+  if (!canScore) {
+    message.textContent = orbitalRows.length ? "The Rust insolation model is unavailable." :
+      "Sea-level lows are shown below. Load La2004 to compare their preceding sunlight.";
+    return;
+  }
+  const depth = events.map(([, , level]) => -level);
+  const score = number => Number.isFinite(number) ? number.toFixed(2) : "Undefined";
+  renderRows(scores, measures.map(([name], i) => {
+    const dimness = means[i].map(value => -value);
+    const omissions = depth.map((_, omitted) => spearman(depth.filter((_, j) => j !== omitted),
+      dimness.filter((_, j) => j !== omitted))).filter(Number.isFinite);
+    return [name, score(spearman(depth, dimness)),
+      `${score(Math.min(...omissions))} to ${score(Math.max(...omissions))}`];
+  }));
+  scores.hidden = false;
+  const label = { solstice: "June-solstice daily flux", summer: "total summer energy",
+    excess: "summer energy above 275 W/m²" }[metric];
+  message.textContent = `Compared six lows using ${label} averaged over the ${window},000 years ending at each low.`;
 }
 
 function drawBeats() {
@@ -267,6 +352,7 @@ file.addEventListener("change", async () => {
     status.textContent = error.message;
   }
   await drawTerminations();
+  await drawSeverity();
   drawBeats();
   await drawAlignments();
 });
@@ -277,6 +363,8 @@ alignmentTolerance.addEventListener("input", drawAlignments);
 alignmentMarkers.addEventListener("change", drawAlignments);
 includePartial.addEventListener("change", drawTerminations);
 beatsMode.addEventListener("change", drawBeats);
+get("severity-window").addEventListener("change", drawSeverity);
+get("severity-metric").addEventListener("change", drawSeverity);
 
 try {
   const response = await fetch("data/spratt-lisiecki-v2.tsv");
@@ -289,7 +377,9 @@ try {
     throw new Error("Sea-level data could not be read.");
   }
   draw(get("sea-plot"), points, true);
+  seaLevelPoints = points;
   get("sea-status").textContent = "Long stack, 5–798 ka BP. Shading shows the published 95% interval.";
 } catch (error) {
   get("sea-status").textContent = error.message;
 }
+await drawSeverity();

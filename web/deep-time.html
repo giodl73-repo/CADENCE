@@ -11,6 +11,11 @@
 <section>
 <h2>Choose a comparison</h2>
 <div class="controls"><button type="button" id="deep-earth">Impact, boundary and volcanism</button><button type="button" id="deep-galactic">Two Galactic motions and an extinction</button></div>
+<div class="controls">
+<button type="button" id="deep-cloud">Cloud encounter, iron-60 and glaciation</button>
+<button type="button" id="deep-cloud-mpt">Cloud encounter and the shift to longer ice ages</button>
+</div>
+<p>The cloud comparisons use modeled encounter ages, measured deposition intervals and published climate markers. <a href="#cloud-detectability">Test what a short exposure would leave in an archive</a> · <a href="guides/solar-galactic.html#testing-cloud-encounters-against-ice-age-records">Study assumptions and limits</a></p>
 <div id="deep-options" class="event-options" role="group" aria-label="Deep-time event series"></div>
 <div class="sky-inputs">
 <label>Younger bound (Ma) <input id="deep-younger" type="number" min="0" max="550" step="0.001" value="65"></label>
@@ -55,6 +60,32 @@
 <canvas id="deep-phase-chart" width="920" height="465" aria-label="Radial phase on the horizontal axis and vertical phase on the vertical axis, with color showing position around the Galactic center"></canvas>
 <p id="deep-phase-info" role="status"></p>
 </section>
+<section class="comparison" id="cloud-detectability">
+<h2>How much of a cosmic-ray pulse could an archive record?</h2>
+<p>A short increase in atmospheric beryllium-10 production can be diluted when one geological sample spans much more time. Compare idealized samples for the proposed dense-cloud encounter.</p>
+<div class="controls">
+<label>Exposure duration (kyr) <input id="cloud-duration" type="number" min="0.001" max="2000" step="any" value="10"></label>
+<label>Production during exposure (times background) <input id="cloud-pulse" type="number" min="1" max="20" step="any" value="9"></label>
+</div>
+<div class="table-scroll"><table>
+<caption>Excess in the strongest sample, depending on where the pulse lands</caption>
+<thead><tr><th scope="col">Time integrated per sample</th><th scope="col">Apparent increase above background</th></tr></thead>
+<tbody id="cloud-dilution"></tbody>
+</table></div>
+<p id="cloud-dilution-status" role="status">Loading sample comparisons…</p>
+<p>The 9× example comes from an extreme compression simulation. This calculation assumes uniform, contiguous samples and a constant production pulse. It quantifies averaging only. Sampling gaps, deposition, age uncertainty and geomagnetic variability also affect detectability. <a href="guides/solar-galactic.html#how-archive-averaging-changes-the-signal">Archive evidence and calculation</a></p>
+<h3>Pacific crust VA13/2-237KD</h3>
+<p>Move the same exposure across candidate center ages from 2 to 3 Ma. This uses published drill-hole slices and a fitted depth–age model. Each column summarizes the strongest sample at each candidate age.</p>
+<div class="table-scroll"><table>
+<thead><tr><th scope="col">Drill hole</th><th scope="col">Predicted excess</th><th scope="col">Reported analytical error in the relevant samples</th></tr></thead>
+<tbody id="cloud-crust-results"></tbody>
+</table></div>
+<p id="cloud-crust-status" role="status">Loading crust sample geometry…</p>
+<p>Analytical error measures laboratory precision. It excludes natural background variation and age-model error, so comparison with it alone cannot establish detectability. <a href="guides/solar-galactic.html#testing-the-published-pacific-crust-slices">Crust data and age fit</a> · <a href="guides/solar-galactic.html#injecting-pulses-into-the-measured-crust">Pulse recovery in the measured records</a></p>
+<p><a href="guides/solar-galactic.html#injecting-pulses-into-the-eltanin-isotope-profiles">See the measured Indian Ocean sediment comparison</a>.</p>
+<p><a href="guides/solar-galactic.html#a-same-core-benchmark-at-the-last-reversal">See how averaging changes a measured reversal signal in a younger Indian Ocean core</a>.</p>
+<p><a href="guides/solar-galactic.html#does-pulse-shape-change-the-eltanin-result">Compare a constant pulse with a pulse shaped like the measured reversal</a>.</p>
+</section>
 <section class="comparison">
 <h2>Shifted-timeline baseline</h2>
 <p>Keep the first selected series fixed and shift each of the others. Each series gets the same shift in every variant, preserving its spacing and age ranges. Compare how many variants produce at least one joint match anywhere in the selected age span.</p>
@@ -63,4 +94,5 @@
 </section>
 </main>
 <script type="module" src="deep-time.js"></script>
+<script type="module" src="cloud-detectability.js"></script>
 </html>

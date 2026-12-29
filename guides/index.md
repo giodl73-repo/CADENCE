@@ -5,6 +5,7 @@ Use the [catalog record guide](catalog-records.md) to document a newly identifie
 - [Earth's orbital and rotational cadences](orbits.md)
 - [Annual perihelion and seasonal alignments](orbits.md#annual-perihelion-and-the-seasons)
 - [Comparing cadences with ice ages](ice-ages.md)
+- [Annual ocean-current cadences](ocean-cadences.md)
 - [Taurid cadences and the Resonance research trail](taurids.md)
 - [Lunar nodal regression and standstills](lunar.md)
 - [Eclipse geometry, lunar phase, and node timing](eclipse-geometry.md)

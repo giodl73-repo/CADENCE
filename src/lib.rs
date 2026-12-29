@@ -215,6 +215,34 @@ pub extern "C" fn lunar_apsis(years: f64) -> f64 {
     phase(years, 8.85).rem_euclid(TAU)
 }
 
+/// ICRS direction after rectilinear space motion. RA and Dec are in degrees,
+/// parallax in mas, proper motions in mas/Julian year, and RV in km/s.
+#[no_mangle]
+pub extern "C" fn stellar_direction(
+    ra: f64,
+    dec: f64,
+    parallax: f64,
+    pm_ra_cos_dec: f64,
+    pm_dec: f64,
+    radial_velocity: f64,
+    years: f64,
+    axis: usize,
+) -> f64 {
+    let (sin_ra, cos_ra) = ra.to_radians().sin_cos();
+    let (sin_dec, cos_dec) = dec.to_radians().sin_cos();
+    let radial = [cos_dec * cos_ra, cos_dec * sin_ra, sin_dec];
+    let east = [-sin_ra, cos_ra, 0.0];
+    let north = [-sin_dec * cos_ra, -sin_dec * sin_ra, cos_dec];
+    let mas_to_rad = (1.0_f64 / 3_600_000.0).to_radians();
+    let km_s_to_pc_year = 31_557_600.0 / 30_856_775_814_913.67;
+    let radial_scale = 1.0 + radial_velocity * km_s_to_pc_year * years * parallax / 1000.0;
+    let position: [f64; 3] = std::array::from_fn(|i| {
+        radial[i] * radial_scale
+            + years * mas_to_rad * (east[i] * pm_ra_cos_dec + north[i] * pm_dec)
+    });
+    position[axis] / position.iter().map(|v| v * v).sum::<f64>().sqrt()
+}
+
 /// Leading forced nutation terms in arcseconds, evaluated at the schematic node.
 #[no_mangle]
 pub extern "C" fn nodal_nutation(years: f64, obliquity: u32) -> f64 {
@@ -266,16 +294,71 @@ pub extern "C" fn daily_insolation(
     let noon_offset = latitude.sin() * declination.sin();
     let daily_amplitude = latitude.cos() * declination.cos();
     let sunset_angle = (-noon_offset / daily_amplitude).clamp(-1.0, 1.0).acos();
-    let inverse_distance = (1.0 - eccentricity * (solar_longitude - perihelion_longitude).cos())
-        / (1.0 - eccentricity * eccentricity);
+    let inverse_distance =
+        inverse_solar_distance(solar_longitude, eccentricity, perihelion_longitude);
     1361.0 / PI
         * inverse_distance.powi(2)
         * (sunset_angle * noon_offset + daily_amplitude * sunset_angle.sin())
 }
 
+fn inverse_solar_distance(
+    solar_longitude: f64,
+    eccentricity: f64,
+    perihelion_longitude: f64,
+) -> f64 {
+    (1.0 - eccentricity * (solar_longitude - perihelion_longitude).cos())
+        / (1.0 - eccentricity * eccentricity)
+}
+
+/// March-to-September energy in MJ/m² above a daily flux threshold (W/m²).
+#[no_mangle]
+pub extern "C" fn northern_summer_energy(
+    latitude: f64,
+    eccentricity: f64,
+    obliquity: f64,
+    perihelion_longitude: f64,
+    threshold: f64,
+) -> f64 {
+    const STEPS: u32 = 720;
+    // Each midpoint spans half a revolution / STEPS. Kepler's area law
+    // gives the elapsed time per unit longitude, in units of the circular rate.
+    let circular_seconds = 365.2422 * 86_400.0 / (2.0 * f64::from(STEPS));
+    let angular_momentum = (1.0 - eccentricity * eccentricity).sqrt();
+    (0..STEPS)
+        .map(|i| {
+            let longitude = (f64::from(i) + 0.5) * std::f64::consts::PI / f64::from(STEPS);
+            let inverse_distance =
+                inverse_solar_distance(longitude, eccentricity, perihelion_longitude);
+            let elapsed = circular_seconds / (inverse_distance.powi(2) * angular_momentum);
+            let flux = daily_insolation(
+                latitude,
+                longitude,
+                eccentricity,
+                obliquity,
+                perihelion_longitude,
+            );
+            (flux - threshold).max(0.0) * elapsed / 1e6
+        })
+        .sum()
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn summer_energy_accounts_for_brightness_and_season_length() {
+        let latitude = 65_f64.to_radians();
+        let tilt = 23.44_f64.to_radians();
+        let june = std::f64::consts::FRAC_PI_2;
+        let december = 3.0 * june;
+        let total = |perihelion| northern_summer_energy(latitude, 0.05, tilt, perihelion, 0.0);
+        assert!((total(june) - total(december)).abs() < 1e-8);
+        let excess = |perihelion| northern_summer_energy(latitude, 0.05, tilt, perihelion, 275.0);
+        // Heliocentric December puts Earth's closest approach in boreal summer.
+        assert!(excess(december) > excess(june));
+        assert!(excess(december) < total(december));
+    }
 
     #[test]
     fn maya_calendar_round_reproduces_the_anchor_and_next_day() {
@@ -290,6 +373,18 @@ mod tests {
         assert!((sky_separation(23.9, 0.0, 0.1, 0.0) - 3.0).abs() < 1e-10);
         assert!(sky_separation(0.0, 90.0, 12.0, 90.0).abs() < 1e-10);
         assert!((sky_separation(0.0, 0.0, 12.0, 0.0) - 180.0).abs() < 1e-10);
+    }
+
+    #[test]
+    fn stellar_motion_uses_tangent_and_radial_velocity() {
+        let direction = |rv, years| {
+            [0, 1, 2].map(|axis| stellar_direction(0.0, 0.0, 100.0, 1000.0, 0.0, rv, years, axis))
+        };
+        assert_eq!(direction(50.0, 0.0), [1.0, 0.0, 0.0]);
+        let [x, y, z] = direction(0.0, 3600.0);
+        assert!((y.atan2(x) - 1.0_f64.to_radians().atan()).abs() < 1e-12);
+        assert_eq!(z, 0.0);
+        assert!(direction(50.0, 3600.0)[1] < y);
     }
 
     #[test]

@@ -51,3 +51,19 @@ Run `node scripts/refresh-modeled-events.cjs` to regenerate the TSV using the pi
 Share links retain event selections, cutoff, tolerance and any linked sky or calendar query. Import the same TSV on each device when comparing custom records. The chance baseline counts matching end dates over 1,826 days and compares that count with 199 circular shifts of the event series, keeping the first series fixed. Interpret the result in light of catalog coverage, seasonal structure, and how many combinations were tried.
 
 The refresh script at scripts/refresh-sky-history.py records the source URL for every row. [USNO phases and seasons API](https://aa.usno.navy.mil/data/api), [Espenak and Meeus solar eclipse catalog](https://eclipse.gsfc.nasa.gov/SEcat5/SE2001-2100.html), [Espenak and Meeus lunar eclipse catalog](https://eclipse.gsfc.nasa.gov/LEcat5/LE2001-2100.html)
+
+## Why familiar stars return
+
+Earth's rotation brings stars back to the same point in the local sky after about 23 hours 56 minutes. At the same civil clock time, that is roughly four minutes earlier each night. Earth's orbit changes which direction faces away from the Sun at night, so seasonal star patterns return around the same time each year. Which stars stay above the horizon throughout the night or year depends on latitude. [NASA skywatching FAQ](https://science.nasa.gov/skywatching/faq/)
+
+The nearby stars shift a little each year with Earth's changing viewpoint. This is annual parallax. Stars also drift across the sky through their own **proper motion**, gradually changing constellation shapes. Earth's axial precession changes the pole and the sky coordinates used to describe these patterns. An explorer should compare each effect separately, using an observer location and an explicit epoch. [ESA Gaia astrometry](https://www.esa.int/articles/about-us/directorates/science/gaia/how-does-gaia-study-the-milky-way) · [NASA reference systems](https://science.nasa.gov/learn/basics-of-space-flight/chapter2-1/)
+
+### Tracking pattern shape
+
+Open **Moving stars** from the atlas home page. The Rust/WASM model uses ICRS positions at J1991.25, parallaxes, proper motion in both coordinates and spectroscopic radial velocities for the Big Dipper’s seven stars. It converts each row to a space position and velocity relative to the Solar System, advances them with constant velocity and compares all 21 angular separations. Catalog proper motions already describe stellar motion relative to our viewpoint, so the model does not add the Sun’s Galactic orbital velocity on top. [XHIP catalog](https://vizier.cfa.harvard.edu/viz-bin/VizieR-3?-source=V%2F137D%2FXHIP) · [Anderson and Francis](https://arxiv.org/abs/1108.4971)
+
+For example, Dubhe and Mizar are about 19.336° apart at the reference epoch, 20.014° apart 10,000 years later and 26.398° apart 100,000 years later in this model. The pairwise angles capture actual changes in pattern shape independently of a common rotation of the coordinate frame. The plot uses a fixed tangent plane and overlays the reference pattern.
+
+The ±100,000-year slider is a model illustration. Values are rounded for comparison and do not carry formal uncertainties. Galactic acceleration, motion within multiple-star systems and changes in the apparent view from Earth’s yearly orbit are omitted. Local rising times would require observer coordinates and a separate Earth orientation and visibility calculation.
+
+Use **Find crossings** to choose a star pair and look for a specified separation. The search compares the modeled angle with that target every 100 years across the slider range. It refines each sign-changing bracket and rounds the jump to the nearest Julian year. A touch without a sign change, or multiple crossings inside one sampling step, can be missed. For example, Dubhe and Mizar cross 20° about 9,792 years after J1991.25 in this model.

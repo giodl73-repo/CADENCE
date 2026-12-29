@@ -52,6 +52,8 @@ With the full La2004 file, the long-beat panel displays up to 8 million years of
 
 The independent phase-check script uses the nine Table 1 onset ages, La2004 eccentricity-weighted climatic precession and obliquity, and a phase that advances by half a turn between successive extrema. The separately plotted geometric perihelion angle still answers the seasonal alignment question.
 
+The [Climate comparison page](../compare.html#termination-fit) shows the nominal scores and the published uncertainty comparison. Loading La2004 recomputes the scores for the full or expanded set of onsets and shows the effect of moving all onsets through their reported age windows.
+
 | Events | CADENCE obliquity R | Published R | CADENCE precession R | Published R |
 |---|---:|---:|---:|---:|
 | All nine | 0.653 | 0.65 | 0.760 | 0.76 |
@@ -79,3 +81,27 @@ python scripts/check-termination-phases.py path/to/zenodo-directory path/to/INSO
 | Climatic precession | 0.570 | 0.57 | 0.0028 | 90.3% |
 
 The paper reports 94% and 69% using both chronology and isotope-profile uncertainty. The larger precession exceedance fraction in the fixed-depth run shows why the profile ensemble matters. The [archive](https://doi.org/10.5281/zenodo.8135129) supplies the mean and marginal isotope uncertainty, the composite depths, and joint age draws. Its three files do not include the 100 correlated isotope profile realizations. If those profiles become available, pass them via `--profiles sampled-01.txt sampled-02.txt ...`. Supply whitespace-separated age in ka BP and δ¹⁸O in per mil on the ascending median-age 0.1-kyr grid. The script finds downward crossings of −0.02‰ per century from a centered 1-kyr slope, chooses the crossing closest to the nominal onset within ±5 kyr, and reports a missing crossing as an input error. This selection rule makes the independent workflow explicit. [Published timing and stochastic methods](https://doi.org/10.1038/s41561-023-01235-x)
+
+## Testing glacial severity
+
+The [glacial severity panel](../compare.html#glacial-severity) tests whether colder northern summers accompany deeper sea-level lows. For each full Hobart et al. termination, it selects the lowest central Spratt–Lisiecki long-stack sample from the 30 kyr before onset. It ranks the resulting six lows against the negative of mean daily June-solstice insolation at 65° N over the 5, 10 or 20 kyr ending at each low. Means use 1-kyr spacing and trapezoidal endpoint weights. A positive Spearman ρ means colder June-solstice days accompany deeper lows. The tilt-only control makes the orbit circular. The distance-only control holds tilt at 23.44° while allowing eccentricity and perihelion to vary.
+
+| Window before low | Combined ρ | Tilt only ρ | Distance only ρ |
+|---|---:|---:|---:|
+| 5 kyr | +0.37 | +0.26 | +0.54 |
+| 10 kyr | −0.54 | +0.26 | −0.31 |
+| 20 kyr | −0.54 | +0.09 | −0.60 |
+
+The selected lows are at 24, 138, 270, 342, 433 and 636 ka BP. For combined sunlight at 5 kyr, leaving out one event at a time moves ρ from −0.10 to +0.90. The sign reversal across averaging windows and the spread across omissions make the simple severity relationship unstable in this sample. The analysis uses reconstructed central ages and heights, which can carry shared proxy and chronology assumptions. The sea-level bands describe vertical uncertainty and do not account for age uncertainty. The correlations are descriptive. A follow-up can compare independently dated lows and integrate summer energy across the season to test the role of melt-season duration. [Sea-level stack](https://doi.org/10.1594/PANGAEA.979830) · [Termination ages](https://doi.org/10.1038/s41561-023-01235-x)
+
+### Testing summer duration
+
+The severity panel also integrates daily top-of-atmosphere energy from the March equinox to the September equinox using 720 equal solar-longitude steps. The Rust model weights each step by the actual time spent there under Kepler's area law. It calculates either total energy or the excess above a daily mean of 275 W/m², a fixed diagnostic threshold for this comparison. These energy measures describe incoming sunlight at 65° N. They do not simulate temperature, snow, or melt.
+
+| Combined forcing | 5 kyr ρ | 10 kyr ρ | 20 kyr ρ |
+|---|---:|---:|---:|
+| June-solstice daily flux | +0.37 | −0.54 | −0.54 |
+| March-to-September total energy | +0.26 | +0.26 | +0.26 |
+| Summer energy above 275 W/m² | +0.49 | −0.43 | −0.43 |
+
+The half-year total gives a weak positive match at all three windows, but in every window the leave-one-out range includes zero. At fixed eccentricity and tilt, moving perihelion has no effect on this total in the adopted Keplerian model. Higher flux when Earth is closer to the Sun cancels against less time spent there per degree of orbital motion. The thresholded measure retains sensitivity to perihelion timing and changes sign across windows. In this six-event sample, adding duration does not establish a stable severity ranking. [Background on integrated summer insolation](https://phuybers.sites.fas.harvard.edu/Doc/Huybers_Science2006.pdf)

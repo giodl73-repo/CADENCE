@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CADENCE | Moving stars</title>
+<link rel="stylesheet" href="style.css">
+<header><strong>CADENCE</strong><nav><a href="./">Explorer</a><a href="guides/planetary.html#why-familiar-stars-return">Stellar guide</a></nav></header>
+<main>
+<h1>How the Big Dipper changes shape</h1>
+<p>Compare the seven stars at the Hipparcos reference epoch with their modeled positions as you move through time.</p>
+<section class="comparison">
+<div class="controls">
+<label for="stellar-time">Julian years from J1991.25</label>
+<input id="stellar-time" type="range" min="-100000" max="100000" step="1" value="10000" disabled>
+<label>Exact year offset <input id="stellar-year" type="number" min="-100000" max="100000" step="1" value="10000" disabled></label>
+</div>
+<p id="stellar-status" role="status">Loading the stellar model…</p>
+<canvas id="stellar-chart" width="760" height="440" role="img" aria-label="Big Dipper at the reference epoch and the selected time"></canvas>
+<p>Slate shows the reference pattern. Teal shows the selected epoch on the same sky projection. Angular measurements below use the full three-dimensional directions.</p>
+<form id="stellar-search" class="controls">
+<label>Star pair <select id="stellar-pair" disabled></select></label>
+<label>Separation in degrees <input id="stellar-angle" type="number" min="0" max="180" step="any" value="20" required></label>
+<button id="stellar-find" disabled>Find crossings</button>
+</form>
+<p id="stellar-crossing-status" role="status"></p>
+<ul id="stellar-crossings"></ul>
+<details open>
+<summary>Pairwise angular changes</summary>
+<table><thead><tr><th scope="col">Star pair</th><th scope="col">Reference angle</th><th scope="col">Selected angle</th><th scope="col">Change</th></tr></thead><tbody id="stellar-pairs"></tbody></table>
+</details>
+</section>
+<p>The model extends each star’s measured space velocity along a straight line. It assumes steady motion and uses a fixed ICRS frame. <a href="guides/planetary.html#tracking-pattern-shape">Method and limits</a> · <a href="https://vizier.cfa.harvard.edu/viz-bin/VizieR-3?-source=V%2F137D%2FXHIP">XHIP catalog</a></p>
+</main>
+<script type="module" src="stars.js"></script>
+</html>

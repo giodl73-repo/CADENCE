@@ -8,6 +8,19 @@
 <main>
 <h1>Insolation and sea level</h1>
 <p>Compare a numerical orbital solution with reconstructed sea level over the last 798,000 years.</p>
+<section class="comparison" id="termination-fit">
+<h2>Which orbital phase best matches ice-age endings?</h2>
+<p>At the published onset ages, climatic precession clusters more tightly than obliquity for this Late Pleistocene record. R measures phase clustering from 0 to 1.</p>
+<div class="table-scroll"><table>
+<caption>CADENCE phase check using La2004 and the published onset ages</caption>
+<thead><tr><th scope="col">Onsets</th><th scope="col">Climatic precession R</th><th scope="col">Obliquity R</th></tr></thead>
+<tbody>
+<tr><th scope="row">Six full deglaciations</th><td>0.827</td><td>0.615</td></tr>
+<tr><th scope="row">All nine, including partial events</th><td>0.760</td><td>0.653</td></tr>
+</tbody>
+</table></div>
+<p>For all nine events, the published joint uncertainty analysis found that 69% of precession draws and 94% of obliquity draws exceeded their respective phase-clustering thresholds. The comparison concerns the timing of deglaciation onsets. It does not estimate the spacing between ice ages or test how much ice was lost. <a href="https://doi.org/10.1038/s41561-023-01235-x">Hobart et al. (2023), Figure 4</a> · <a href="guides/ice-ages.html#reproducing-the-published-phase-statistic">Reproduce the phase check</a> · <a href="#termination-title">Inspect the individual events</a></p>
+</section>
 <section>
 <h2>Orbital input</h2>
 <p><a href="https://ssp.imcce.fr/insola/earth/online/earth/La2004/INSOLN.LA2004.BTL.ASC">Download the nominal La2004 past solution</a> from IMCCE and open it here. The file stays in your browser.</p>
@@ -65,7 +78,27 @@
 </table></div>
 <p>The perihelion column uses the central age. The other orbital values use the published age limits and the La2004 samples between them. Insolation is evaluated at those sample times and the two interpolated endpoints. Treat this as an age-sensitivity comparison before testing for phase clustering.</p>
 <p id="phase-comparison"></p>
-<p>The concentration score R runs from 0 (directions balance around the circle) to 1 (all angles coincide). Obliquity phase sets successive peaks and troughs half a cycle apart. CADENCE compares the central ages and scenarios that move every event to the same relative position within its age window. These scenarios illustrate timing sensitivity. A probability estimate requires the chronology ensemble.</p>
+<p>Obliquity and climatic precession phases place successive peaks and troughs half a cycle apart. Climatic precession uses eccentricity times the sine of perihelion longitude. The geometric perihelion score uses the longitude itself. The 101 age-window scenarios move every event to the same relative position within its age window and illustrate timing sensitivity.</p>
+</section>
+<section class="comparison" id="glacial-severity">
+<h2>Did colder summers precede deeper sea-level lows?</h2>
+<p>For each of the six full terminations, CADENCE finds the lowest sea-level sample in the preceding 30,000 years. It compares how low sea level fell with sunlight at 65° N in the millennia leading up to that low.</p>
+<label for="severity-metric">Sunlight measure</label>
+<select id="severity-metric"><option value="solstice">June-solstice daily flux</option><option value="summer">March-to-September total energy</option><option value="excess">Summer energy above 275 W/m²</option></select>
+<label for="severity-window">Sunlight averaging window before each low</label>
+<select id="severity-window"><option value="5">5,000 years</option><option value="10" selected>10,000 years</option><option value="20">20,000 years</option></select>
+<p id="severity-status" role="status">Load La2004 to compare sunlight and sea-level lows.</p>
+<div class="table-scroll"><table id="severity-scores" hidden>
+<caption>Rank correlation with deeper sea-level lows</caption>
+<thead><tr><th scope="col">Sunlight calculation</th><th scope="col">Spearman ρ</th><th scope="col">Range omitting one low at a time</th></tr></thead>
+<tbody></tbody>
+</table></div>
+<div class="table-scroll"><table id="severity-lows" hidden>
+<caption>Selected sea-level lows and preceding mean summer sunlight</caption>
+<thead><tr><th scope="col">Following termination</th><th scope="col">Low (ka BP)</th><th scope="col">Sea level (m)</th><th scope="col">Published sea-level interval (m)</th><th scope="col" id="severity-units">Combined sunlight (W/m²)</th></tr></thead>
+<tbody></tbody>
+</table></div>
+<p>A positive score means lower summer sunlight accompanies deeper sea-level lows. The tilt-only calculation uses a circular orbit. The orbital-distance calculation keeps tilt fixed at 23.44° and lets perihelion and eccentricity vary. The combined calculation varies all three. This six-event comparison uses the central sea-level reconstruction and its published ages. The sea-level intervals do not enter the ranking. <a href="guides/ice-ages.html#testing-glacial-severity">Methods and results</a></p>
 </section>
 <section class="comparison" aria-labelledby="beats-title">
 <h2 id="beats-title">Long Milankovitch beats</h2>

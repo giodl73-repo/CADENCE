@@ -1,5 +1,6 @@
 [
   {"file":"cadence-history.tsv","source":"../guides/history.html","coverage":"Selected historical reports and dated cadence records","clock":"ISO dates and inclusive date ranges","reuse":"Review each cited source"},
+  {"file":"cloud-crust-samples.json","source":"../guides/solar-galactic.html#testing-the-published-pacific-crust-slices","coverage":"Selected VA13/2-237KD drill-hole slices from two profiles","clock":"Model kyr before present, fitted from published sample concentrations","reuse":"Adapted from Koll et al. (2025), CC BY 4.0"},
   {"file":"eclipses-five-millennia.tsv","source":"../guides/eclipse-geometry.html","coverage":"NASA five-millennium solar and lunar catalogues","clock":"Catalog calendar converted to overlap ISO dates","reuse":"Review notices and attribution"},
   {"file":"galactic-potentials.json","source":"../guides/galactic-cadences.html#published-potential-comparison","coverage":"0–550 Ma model trajectories and calculated events","clock":"Myr before the adopted present phase point","reuse":"CADENCE numerical outputs; credit the input models"},
   {"file":"galaxy-rotation.json","source":"../guides/galactic-cadences.html","coverage":"Selected measured galaxy rotation curves","clock":"Radius and speed; derived periods","reuse":"Review upstream table terms"},

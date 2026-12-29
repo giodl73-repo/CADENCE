@@ -1,0 +1,159 @@
+{
+  "source": "https://doi.org/10.1038/s41467-024-55662-4",
+  "halfLifeKyr": 1390,
+  "profiles": [
+    {
+      "hole": "a",
+      "ratesMmPerMyr": [
+        2.2497,
+        3.7234
+      ],
+      "samples": [
+        {
+          "depthMm": [
+            2.0,
+            3.0
+          ],
+          "youngerKyr": 888.994,
+          "olderKyr": 1333.491,
+          "relativeError": 0.010184
+        },
+        {
+          "depthMm": [
+            3.0,
+            4.0
+          ],
+          "youngerKyr": 1333.491,
+          "olderKyr": 1777.988,
+          "relativeError": 0.010035
+        },
+        {
+          "depthMm": [
+            4.0,
+            5.0
+          ],
+          "youngerKyr": 1777.988,
+          "olderKyr": 2222.484,
+          "relativeError": 0.010101
+        },
+        {
+          "depthMm": [
+            5.0,
+            6.0
+          ],
+          "youngerKyr": 2222.484,
+          "olderKyr": 2666.981,
+          "relativeError": 0.01032
+        },
+        {
+          "depthMm": [
+            6.0,
+            7.0
+          ],
+          "youngerKyr": 2666.981,
+          "olderKyr": 3111.478,
+          "relativeError": 0.010753
+        },
+        {
+          "depthMm": [
+            7.0,
+            8.0
+          ],
+          "youngerKyr": 3111.478,
+          "olderKyr": 3555.975,
+          "relativeError": 0.009915
+        },
+        {
+          "depthMm": [
+            8.0,
+            9.0
+          ],
+          "youngerKyr": 3555.975,
+          "olderKyr": 3824.546,
+          "relativeError": 0.009885
+        },
+        {
+          "depthMm": [
+            9.0,
+            10.0
+          ],
+          "youngerKyr": 3824.546,
+          "olderKyr": 4093.116,
+          "relativeError": 0.009766
+        }
+      ]
+    },
+    {
+      "hole": "b",
+      "ratesMmPerMyr": [
+        1.9913,
+        3.0489
+      ],
+      "samples": [
+        {
+          "depthMm": [
+            1.0,
+            2.0
+          ],
+          "youngerKyr": 502.178,
+          "olderKyr": 1004.355,
+          "relativeError": 0.010278
+        },
+        {
+          "depthMm": [
+            2.0,
+            3.0
+          ],
+          "youngerKyr": 1004.355,
+          "olderKyr": 1506.533,
+          "relativeError": 0.010163
+        },
+        {
+          "depthMm": [
+            3.0,
+            4.0
+          ],
+          "youngerKyr": 1506.533,
+          "olderKyr": 2008.711,
+          "relativeError": 0.010338
+        },
+        {
+          "depthMm": [
+            4.0,
+            5.0
+          ],
+          "youngerKyr": 2008.711,
+          "olderKyr": 2510.889,
+          "relativeError": 0.010233
+        },
+        {
+          "depthMm": [
+            5.0,
+            6.0
+          ],
+          "youngerKyr": 2510.889,
+          "olderKyr": 3013.066,
+          "relativeError": 0.010714
+        },
+        {
+          "depthMm": [
+            6.0,
+            7.0
+          ],
+          "youngerKyr": 3013.066,
+          "olderKyr": 3515.244,
+          "relativeError": 0.010249
+        },
+        {
+          "depthMm": [
+            7.0,
+            8.0
+          ],
+          "youngerKyr": 3515.244,
+          "olderKyr": 4017.422,
+          "relativeError": 0.010657
+        }
+      ]
+    }
+  ]
+}

@@ -1,4 +1,5 @@
 """Check the built artifact through the same URL prefix used by project Pages."""
+from datetime import date, timedelta
 from functools import partial
 from hashlib import sha256
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -6,6 +7,8 @@ from threading import Thread
 from urllib.parse import urljoin
 from urllib.request import urlopen
 import json
+from csv import DictReader
+from math import cos, sin, tau
 import sys
 
 from site_catalog import ROOT
@@ -17,6 +20,76 @@ def check_browser(base, snapshot):
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch()
         page = browser.new_page(viewport={"width": 390, "height": 844})
+        page.goto(urljoin(base, "stars.html"))
+        expect(page.locator("#stellar-status")).to_contain_text("0.678° (Dubhe and Mizar)")
+        expect(page.locator("#stellar-pairs tr")).to_have_count(21)
+        page.locator("#stellar-time").press("End")
+        expect(page.locator("#stellar-status")).to_contain_text("7.062° (Dubhe and Mizar)")
+        page.locator("#stellar-year").fill("0")
+        page.locator("#stellar-year").press("Tab")
+        expect(page.locator("#stellar-status")).to_contain_text("0.000°")
+        page.locator("#stellar-find").click()
+        expect(page.locator("#stellar-crossings li")).to_have_count(1)
+        page.locator("#stellar-crossings button").click()
+        expect(page.locator("#stellar-year")).to_have_value("9792")
+        expect(page.locator("#stellar-pairs tr").first).to_contain_text("20.000°")
+        page.locator("#stellar-angle").fill("180")
+        page.locator("#stellar-find").click()
+        expect(page.locator("#stellar-crossing-status")).to_contain_text("No crossing found")
+        expect(page.locator("#stellar-crossings li")).to_have_count(0)
+        page.goto(urljoin(base, "pole.html#observed-polar-motion"))
+        expect(page.locator("#polar-motion-status")).to_contain_text("Load the IERS text file")
+        expect(page.locator("#polar-motion-spectrum")).to_be_visible()
+        start = date(2000, 1, 1)
+        observations = []
+        for offset in range(7305):
+            observed = start + timedelta(days=offset)
+            annual, chandler = tau * offset / 365, tau * offset / 433
+            x = 0.1 * cos(annual) + 0.2 * cos(chandler)
+            y = 0.1 * sin(annual) + 0.2 * sin(chandler)
+            observations.append(f"{observed:%Y %m %d} 0 {51544 + offset} {x} {y}")
+        page.locator("#polar-motion-file").set_input_files({
+            "name": "synthetic-c04.txt", "mimeType": "text/plain",
+            "buffer": "\n".join(observations).encode(),
+        })
+        page.locator("#polar-motion-rotation").select_option("1")
+        expect(page.locator("#polar-motion-beat")).to_contain_text("about every 6.5 years")
+        expect(page.locator("#polar-motion-path")).to_be_visible()
+        page.get_by_text("Compare fitting windows", exact=True).click()
+        fits = page.locator("#polar-motion-window-fits tr")
+        expect(fits).to_have_count(3)
+        expect(fits.nth(1)).to_contain_text("Last 10 years")
+        expect(fits.nth(1)).to_contain_text("2010-01-01")
+        slider = page.locator("#polar-motion-day")
+        expect(slider).to_have_attribute("aria-valuetext", "2019-12-31")
+        alignments = page.locator("#polar-motion-alignments")
+        latest = alignments.locator("option").nth(1).text_content()
+        alignments.select_option(index=1)
+        expect(slider).to_have_attribute("aria-valuetext", latest)
+        with page.expect_download() as alignment_download:
+            page.locator("#polar-motion-export").click()
+        with alignment_download.value.path().open(newline="", encoding="utf-8") as csv_file:
+            alignments_csv = list(DictReader(csv_file))
+        assert alignments_csv[-1]["alignment_date_utc"] == latest
+        assert alignments_csv[-1]["rotation_x_toward_y"] == "1"
+        assert float(alignments_csv[-1]["separation_mas"]) >= 0
+        slider.press("Home")
+        expect(slider).to_have_attribute("aria-valuetext", "2000-01-01")
+        expect(page.locator("#polar-motion-position")).to_contain_text("2000-01-01")
+        expect(page.locator("#polar-motion-position")).to_contain_text("fit separation")
+        expect(page.locator("#polar-motion-position")).to_contain_text("days in this interval")
+        expect(page.locator("#polar-motion-fit-summary")).to_contain_text("Across 7,305 days")
+        expect(page.locator("#polar-motion-alignment-summary")).to_contain_text("Median on all other days")
+        with page.expect_download() as event_download:
+            page.locator("#polar-motion-overlap-export").click()
+        page.goto(urljoin(base, "overlap.html#event-file"))
+        page.locator("#event-file").set_input_files(event_download.value.path())
+        expect(page.locator("#event-import")).to_contain_text(f"Added {len(alignments_csv)}")
+        page.goto(urljoin(base, "compare.html#termination-fit"))
+        expect(page.locator("#termination-fit")).to_contain_text("0.827")
+        expect(page.locator("#termination-fit")).to_contain_text("94%")
+        expect(page.locator("#severity-lows tbody tr")).to_have_count(6)
+        expect(page.locator("#severity-lows")).to_contain_text("-130.0")
         page.goto(urljoin(base, "overlap.html?catalog=old&before=2026-12-27"))
         expect(page.locator("#overlap-snapshot")).to_contain_text("different dataset snapshot")
         share = page.locator("#overlap-share").get_attribute("href")
@@ -57,6 +130,20 @@ def check_browser(base, snapshot):
             "(slider) => { slider.value = 100; slider.dispatchEvent(new Event('input')); }"
         )
         expect(page.locator("#potential-position")).to_contain_text("100 Ma")
+        page.goto(urljoin(base, "deep-time.html"))
+        page.locator("#deep-cloud").click()
+        expect(page.locator("#deep-result")).to_contain_text("2.7")
+        expect(page.locator("#deep-sources")).to_contain_text("Local Lynx")
+        expect(page.locator("#deep-sources")).to_contain_text("iron-60")
+        page.locator("#deep-cloud-mpt").click()
+        expect(page.locator("#deep-result")).to_contain_text("No joint match")
+        dilution = page.locator("#cloud-dilution tr").filter(has_text="300 kyr")
+        expect(dilution).to_contain_text("13.3%–26.7%")
+        page.locator("#cloud-duration").fill("600")
+        expect(dilution).to_contain_text("800%")
+        page.locator("#cloud-duration").fill("10")
+        expect(page.locator("#cloud-crust-results tr")).to_have_count(2)
+        expect(page.locator("#cloud-crust-results tr").last).to_contain_text("8.02%–18%")
         browser.close()
 
 

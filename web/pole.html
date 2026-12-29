@@ -52,6 +52,41 @@
 </section>
 <p>Inclination is the angle between the two planes. The ascending node marks where the orbit crosses the invariant plane going north. As inclination approaches zero, the orbital pole stays well defined while the node direction becomes sensitive to small changes.</p>
 <p><a href="https://ssp.imcce.fr/insola/earth/online/earth/La2010/README.TXT">IMCCE data format and frame</a> · <a href="https://doi.org/10.1051/0004-6361/201116836">Laskar et al. (2011)</a></p>
+<section class="comparison" id="observed-polar-motion">
+<h2>Observed polar motion and the Chandler wobble</h2>
+<p>Compare the annual motion and the Chandler wobble in measurements of Earth’s rotation pole relative to its crust. <a href="https://hpiers.obspm.fr/iers/eop/eopc04/eopc04.1962-now">Open the IERS 20 C04 text file</a>, save it, and load it locally.</p>
+<div class="controls">
+<label>IERS C04 text file <input id="polar-motion-file" type="file"></label>
+<label>Record interval <select id="polar-motion-span"><option value="all">Uploaded record</option><option value="early">Before 2000</option><option value="modern">2000 onward</option></select></label>
+</div>
+<canvas id="polar-motion-spectrum" width="880" height="300" role="img" aria-label="Relative strength of measured polar motion from 330 to 480 days"></canvas>
+<p id="polar-motion-status" role="status">Load the IERS text file to check both peaks.</p>
+<p id="polar-motion-beat"></p>
+<p>The plot compares power in the two terrestrial pole coordinates. The window changes the measured peak positions and strength. <a href="guides/precessions.html#measuring-polar-motion-with-iers-data">Method and benchmark</a></p>
+<div id="polar-motion-track" hidden>
+<h3>Measured pole path</h3>
+<label>Circular fit direction <select id="polar-motion-rotation"><option value="-1">Positive x toward negative y</option><option value="1">Positive x toward positive y</option></select></label>
+<label>Fitted annual–Chandler alignments <select id="polar-motion-alignments"></select></label>
+<button type="button" id="polar-motion-export" disabled>Download alignment CSV</button>
+<button type="button" id="polar-motion-overlap-export" disabled>Download event dates (TSV)</button>
+<p>Load the TSV in the <a href="overlap.html#event-file">overlap explorer</a> to compare these fitted dates with other cadences.</p>
+<p>Dates mark when the fitted circular components point in the same direction. Select a date to inspect the measured path.</p>
+<details>
+<summary>Compare fitting windows</summary>
+<p>All fits use the two periods found above and end on the last observation. Only the amount of data used to estimate the phases changes.</p>
+<table><thead><tr><th scope="col">Fit window</th><th scope="col">First observation</th><th scope="col">Latest fitted alignment</th><th scope="col">Annual radius (mas)</th><th scope="col">Chandler radius (mas)</th></tr></thead><tbody id="polar-motion-window-fits"></tbody></table>
+<p>Radii describe the fitted circular components in milliarcseconds (mas). Each fit uses one radius per component across its whole window.</p>
+</details>
+<label for="polar-motion-day">End of 365-day trail</label>
+<input id="polar-motion-day" type="range" min="0" value="0">
+<p id="polar-motion-position"></p>
+<p id="polar-motion-fit-summary"></p>
+<p id="polar-motion-alignment-summary"></p>
+<canvas id="polar-motion-path" width="560" height="560" role="img" aria-label="Measured pole path and fitted position in Earth-fixed x and y coordinates"></canvas>
+<p>The trail shows up to 365 observations. The filled dot is the measured position and the outlined circle is the fitted position. The fit combines both circular directions, the mean and linear drift. Both axes use the same scale in arcseconds.</p>
+</div>
+</section>
 </main>
 <script type="module" src="pole.js"></script>
+<script type="module" src="polar-motion.js"></script>
 </html>

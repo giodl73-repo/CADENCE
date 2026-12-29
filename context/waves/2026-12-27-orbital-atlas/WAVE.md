@@ -41,3 +41,37 @@ Build a common research reference and a portable browser explorer.
 | [35](pulses/pulse-35.md) | Saros family maps and same-site eclipse comparisons |
 | [36](pulses/pulse-36.md) | Glacial phase replication, Galactic potentials, OMNI overlap series, and dataset snapshots |
 | [37](pulses/pulse-37.md) | Replayable overlap bundles, glacial significance, OMNI cross-checks, and orbital sensitivity |
+| [38](pulses/pulse-38.md) | Ice-age phase-fit summary and live La2004 comparison |
+| [39](pulses/pulse-39.md) | Testing glacial severity against northern summer sunlight |
+| [40](pulses/pulse-40.md) | Summer-energy sensitivity and historical Saros benchmark |
+| [41](pulses/pulse-41.md) | Local interstellar cloud structure and entry scenarios |
+| [42](pulses/pulse-42.md) | Deep-time cloud, iron-60 and ice-age comparisons |
+| [43](pulses/pulse-43.md) | Beryllium-10 archive averaging and evidence inventory |
+| [44](pulses/pulse-44.md) | Real Pacific isotope sample geometry and pulse sensitivity |
+| [45](pulses/pulse-45.md) | Injection recovery with measured Pacific crust background |
+| [46](pulses/pulse-46.md) | Eltanin sediment sampling under two age models |
+| [47](pulses/pulse-47.md) | Eltanin isotope figure extraction and pulse recovery |
+| [48](pulses/pulse-48.md) | Sediment mixing and age-offset sensitivity sweep |
+| [49](pulses/pulse-49.md) | Magnetic-reversal masking in sediment pulse recovery |
+| [50](pulses/pulse-50.md) | Testing magnetic predictors against held-out isotope controls |
+| [51](pulses/pulse-51.md) | Measured reversal signal as an archive-averaging benchmark |
+| [52](pulses/pulse-52.md) | Pulse recovery using the measured reversal shape |
+| [53](pulses/pulse-53.md) | Annual and Chandler peaks in measured Earth polar motion |
+| [54](pulses/pulse-54.md) | Interactive polar path and annual–Chandler beat estimate |
+| [55](pulses/pulse-55.md) | Fitted annual–Chandler phase alignments and window sensitivity |
+| [56](pulses/pulse-56.md) | Annual–Chandler alignment sensitivity with fixed periods |
+| [57](pulses/pulse-57.md) | Circular direction and fitted polar-motion radii |
+| [58](pulses/pulse-58.md) | Measured and fitted pole positions on alignment dates |
+| [59](pulses/pulse-59.md) | Alignment-day residuals compared with the fitting interval |
+| [60](pulses/pulse-60.md) | Median residual across every fitted alignment date |
+| [61](pulses/pulse-61.md) | Polar-alignment exports for reuse and overlap searches |
+| [62](pulses/pulse-62.md) | Worked three-way overlap with lunar phase and perihelion |
+| [63](pulses/pulse-63.md) | Exhaustive shifted-date baseline for the three-way overlap |
+| [64](pulses/pulse-64.md) | Overlap tolerance sweep from 7 to 60 days |
+| [65](pulses/pulse-65.md) | Lunar-phase and annual-event substitutions at 28 days |
+| [66](pulses/pulse-66.md) | How much lunar phase narrows the calendar search |
+| [67](pulses/pulse-67.md) | Tight three-way overlaps with lunar perigee |
+| [68](pulses/pulse-68.md) | Six-choice lunar baseline and next cadence candidates |
+| [69](pulses/pulse-69.md) | XHIP stellar motion and Big Dipper pattern changes |
+| [70](pulses/pulse-70.md) | Search for star-pair separation crossings |
+| [71](pulses/pulse-71.md) | Reader quick start and portfolio handoff |

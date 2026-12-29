@@ -1,8 +1,25 @@
 # CADENCE
 
-CADENCE is a research atlas for astronomical rhythms and their possible connections with Earth history. Explore how motions work, then ask when two or more dated events last lined up, how often the alignment recurs, and how sensitive the result is to the dates, reference frame, or model.
+CADENCE is an interactive research atlas for recurring patterns in the sky, oceans, and Earth history. Follow a motion, compare event dates, or test whether a match depends on a particular model or timing tolerance.
 
-The atlas spans Earth and the Moon, other planetary systems, the Sun’s Galactic motion, and historical ways of keeping time. [Field guides](guides/index.md) explain the evidence and methods behind each explorer.
+## Quick start
+
+From this checkout, install the Rust WebAssembly target and Python dependencies, then build and serve the atlas.
+
+~~~sh
+rustup target add wasm32-unknown-unknown
+python -m pip install -r scripts/requirements.txt
+python scripts/build.py
+python -m http.server 8000 --directory dist
+~~~
+
+Open the [Earth explorer](http://localhost:8000/) or try a worked comparison in [Find overlaps](http://localhost:8000/overlap.html).
+
+1. Load **planetary, lunar and seasonal dates (1900–2100)**.
+2. Select **Earth perihelion (ephemeris)** and **December solstice (ephemeris)**. Search through `2026-12-31` with a tolerance of `20` calendar days.
+3. Inspect the latest matching window and the dates that support it. Change the tolerance, step to an earlier match, or download the research bundle to replay the search.
+
+Try [Moving stars](http://localhost:8000/stars.html) for a visual example. Pick Dubhe and Mizar and search for a 20° separation to jump to the modeled crossing. For the methods behind each explorer, see the [field guides](guides/index.md).
 
 ## Start with a research question
 
@@ -10,8 +27,10 @@ The atlas spans Earth and the Moon, other planetary systems, the Sun’s Galacti
 |---|---|---|
 | When did these events last happen together? | **Find overlaps** · `overlap.html` | Select dated series, a cutoff, and a tolerance. View matches, test a circular-shift baseline, or download a research bundle that replays the selected records and saves imported TSVs. |
 | Were the bodies close together in the sky? | **Sky conjunctions** · `conjunctions.html` | Search two or three bodies from a named site or coordinates. Inspect all pairwise angles, altitude and twilight at the modeled approach, then send its UTC date to Find overlaps. |
+| How has a familiar star pattern changed? | **Moving stars** · `stars.html` | Compare the Big Dipper with its Hipparcos reference shape and inspect changes in all 21 star-pair angles. |
 | Does an alignment persist across deep-time models? | **Deep Time Overlaps** · `deep-time.html` | Combine dated Earth-history records with 27 variants of a Galactic teaching model. Inspect supporting age ranges, phase maps and shifted comparisons. |
 | When was Earth closest to the Sun, relative to the seasons? | **Earth explorer**, **Climate comparison**, **Orbital pole** · `index.html`, `compare.html`, `pole.html` | Animate Earth’s axis, orbit, and seasonal perihelion. Use the annual event archive for calendar-date comparisons, or load the linked IMCCE orbital solutions to explore paleoclimate timing. |
+| How do the annual pole motion and Chandler wobble show up in observations? | **Observed polar motion** · `pole.html#observed-polar-motion` | Load the daily IERS Earth-orientation record and compare the two peaks across time windows. |
 
 ## Explore the rest of the atlas
 
@@ -20,6 +39,7 @@ The atlas spans Earth and the Moon, other planetary systems, the Sun’s Galacti
 - **Exoplanet transit clocks.** Compare TRAPPIST-1 and HD 110067 by transit midpoint or shared time in transit. Inspect 159 observed Spitzer timings, period fits, observing-window effects, and prediction and shuffle checks. [Transit comparisons](guides/exoplanet-transits.md) · [Timing periods](guides/transit-periods.md)
 - **The Sun and other galaxies.** Explore Sun–barycenter motion, 2023–2025 near-Earth magnetic sector shifts, the Sun’s orbit in two published Galactic potentials, observed galaxy rotation curves, S2 precession, stellar flybys, and Local Group trajectory examples. [Solar and magnetic boundaries](guides/solar-galactic.md) · [Galactic motions](guides/galactic-cadences.md)
 - **Taurids and historical timekeeping.** Compare Taurid geometry with selected survey records. Explore the Antikythera mechanism, Maya Calendar Round and Venus arithmetic, Chinese solar terms, Hebrew intercalation, and calculated Islamic month starts alongside local observance reports. [Taurids](guides/taurids.md) · [Historical inventory](guides/history.md) · [Calendar cadences](guides/calendar-cadences.md)
+- **Ocean cadences.** Compare seasonal current reversals and monthly current profiles, then explore tides and ocean–atmosphere indices. [Ocean guide](guides/ocean-cadences.md)
 
 ## Coverage and evidence
 
@@ -36,18 +56,9 @@ The atlas spans Earth and the Moon, other planetary systems, the Sun’s Galacti
 
 The [research roadmap](PRODUCT_PLAN.md) expands these priorities. The [wave record](context/waves/2026-12-27-orbital-atlas/WAVE.md) links to implementation and verification notes.
 
-## Run locally
+## Validate a build
 
-Requires Rust with the WebAssembly target and Python 3. Node.js 22 or newer runs the JavaScript checks.
-
-~~~sh
-rustup target add wasm32-unknown-unknown
-python -m pip install -r scripts/requirements.txt
-python scripts/build.py
-python -m http.server 8000 --directory dist
-~~~
-
-Open <http://localhost:8000/>. The build creates a static site in `dist/` and supports a GitHub Pages project prefix. The [Pages workflow](.github/workflows/pages.yml) builds and packages the site and permits manual deployment from `main`.
+The build creates a static site in `dist/`. Node.js 22 or newer runs the JavaScript checks. The [Pages workflow](.github/workflows/pages.yml) also checks the site under a project URL prefix.
 
 ~~~sh
 cargo fmt --check
