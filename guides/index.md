@@ -13,6 +13,7 @@ Start with [Find overlaps](../overlap.html) if you have dates to compare. Use th
 | Annual polar motion and Chandler wobble | [Observed polar motion](../pole.html#observed-polar-motion) | [Measure with the IERS record](precessions.md#measuring-polar-motion-with-iers-data) |
 | Fortnightly and monthly changes in Earth’s rotation | [Length-of-day spectrum](../pole.html#length-of-day) | [Measure length of day with IERS](precessions.md#measuring-length-of-day) |
 | Ocean currents, tides, and climate indices | [M6 mooring example](ocean-cadences.md#m6-westward-flow-and-the-june-solstice) | [Ocean cadences](ocean-cadences.md) |
+| Harbor tides and the Moon | [Boston and San Francisco tides](../tides.html) | [How to compare tidal range and lunar phase](ocean-cadences.md#harbor-tides-and-the-moon) |
 | Earth history on million-year timescales | [Deep Time Overlaps](../deep-time.html) | [Age ranges and model comparisons](deep-time.md) |
 
 ## Moon, planets, and observing

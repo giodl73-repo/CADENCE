@@ -34,7 +34,7 @@ In Moving Stars, pick Dubhe and Mizar and search for a 20° separation to jump t
 - **Exoplanet transit clocks.** Compare TRAPPIST-1 and HD 110067 by transit midpoint or shared time in transit. Inspect 159 observed Spitzer timings, period fits, observing-window effects, and prediction and shuffle checks. [Transit comparisons](guides/exoplanet-transits.md) · [Timing periods](guides/transit-periods.md)
 - **The Sun and other galaxies.** Explore Sun–barycenter motion, 2023–2025 near-Earth magnetic sector shifts, the Sun’s orbit in two published Galactic potentials, observed galaxy rotation curves, S2 precession, stellar flybys, and Local Group trajectory examples. [Solar and magnetic boundaries](guides/solar-galactic.md) · [Galactic motions](guides/galactic-cadences.md)
 - **Taurids and historical timekeeping.** Compare Taurid geometry with selected survey records. Explore the Antikythera mechanism, Maya Calendar Round and Venus arithmetic, Chinese solar terms, Hebrew intercalation, and calculated Islamic month starts alongside local observance reports. [Taurids](guides/taurids.md) · [Historical inventory](guides/history.md) · [Calendar cadences](guides/calendar-cadences.md)
-- **Ocean cadences.** Compare seasonal current profiles and run a strong-flow and solstice comparison using the M6 mooring record. [Ocean guide](guides/ocean-cadences.md#m6-westward-flow-and-the-june-solstice)
+- **Ocean cadences.** Compare seasonal current profiles, run the M6 mooring and solstice example, or compare measured and predicted harbor tides around a lunar phase. [Ocean guide](guides/ocean-cadences.md)
 
 ## Coverage and evidence
 

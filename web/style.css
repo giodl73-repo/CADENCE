@@ -32,6 +32,10 @@ th, td { text-align: left; padding: .5rem; border-bottom: 1px solid #394a59; }
 .lunar-gold { color: #f5cc91; }
 .libration-longitude { color: #93e4d2; }
 .libration-latitude { color: #f5cc91; }
+.harbor-boston { color: #93e4d2; }
+.harbor-san-francisco { color: #f5cc91; }
+.harbor-boston { color: #93e4d2; }
+.harbor-san-francisco { color: #f5cc91; }
 
 .event-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: .45rem 1rem; margin-bottom: 1rem; }
 .overlap-visual { margin: 1rem 0; padding: clamp(.65rem, 2vw, 1.2rem); border: 1px solid #506476; border-radius: .6rem; background: #0d1b27; }

@@ -21,6 +21,13 @@ def check_browser(base, snapshot):
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch()
         page = browser.new_page(viewport={"width": 390, "height": 844})
+        page.goto(urljoin(base, "tides.html?phase=2025-01-29"))
+        expect(page.locator("#tides-status")).to_contain_text("New Moon · 2025-01-29 12:36 UTC")
+        expect(page.locator("#tides-phase option")).to_have_count(24)
+        expect(page.locator("#tides-peaks tr").filter(has_text="Boston")).to_contain_text("65.4 h after")
+        expect(page.locator("#tides-peaks tr").filter(has_text="San Francisco")).to_contain_text("1.4 h after")
+        page.locator("#tides-phase").select_option(index=0)
+        expect(page.locator("#tides-peaks tr").filter(has_text="Boston")).to_contain_text("12.5 h before")
         page.goto(base)
         expect(page.get_by_role("navigation", name="Main navigation").get_by_role("link")).to_have_count(3)
         page.get_by_role("link", name="Explorers and guides").click()

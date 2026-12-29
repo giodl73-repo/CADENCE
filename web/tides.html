@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CADENCE | Harbor tides and lunar phases</title>
+<link rel="stylesheet" href="style.css">
+<header><strong>CADENCE</strong><nav><a href="./">Quick search</a><a href="guides/">Explorers and guides</a><a href="guides/ocean-cadences.html#harbor-tides-and-the-moon">Tide guide</a></nav></header>
+<main>
+<h1>When is the tidal range widest?</h1>
+<p>Compare Boston and San Francisco around each New Moon or Full Moon in 2025 using verified NOAA water levels and NOAA tide predictions.</p>
+<section class="comparison">
+<div class="controls">
+<label>Lunar phase <select id="tides-phase" disabled></select></label>
+</div>
+<p id="tides-status" role="status">Loading harbor records…</p>
+<canvas id="tides-chart" width="780" height="380" role="img" aria-label="Observed and predicted rolling water-level range versus days from lunar phase"></canvas>
+<p>Solid lines show observations. Dashed lines show predictions. <span class="harbor-boston">Teal is Boston</span> and <span class="harbor-san-francisco">gold is San Francisco</span>.</p>
+<div class="table-scroll">
+<table><thead><tr><th scope="col">Gauge</th><th scope="col">Observed span and time from phase</th><th scope="col">Predicted span and time from phase</th></tr></thead><tbody id="tides-peaks"></tbody></table>
+</div>
+<p>Each point is the highest water level minus the lowest in a centered 24-hour span of hourly readings. Peaks come from within five days of the selected phase. Dots mark the centers of the observed peak spans.</p>
+</section>
+<p><a href="data/harbor-tides-2025.json" download>Download the hourly series</a> · <a href="guides/ocean-cadences.html#harbor-tides-and-the-moon">Method and sources</a></p>
+</main>
+<script type="module" src="harbor-tides.js"></script>
+</html>
