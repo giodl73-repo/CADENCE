@@ -14,7 +14,7 @@ Start with [Find overlaps](../overlap.html) if you have dates to compare. Use th
 | Fortnightly and monthly changes in Earth’s rotation | [Length-of-day spectrum](../pole.html#length-of-day) | [Measure length of day with IERS](precessions.md#measuring-length-of-day) |
 | Ocean currents, tides, and climate indices | [M6 mooring example](ocean-cadences.md#m6-westward-flow-and-the-june-solstice) | [Ocean cadences](ocean-cadences.md) |
 | Harbor tides and the Moon | [Boston and San Francisco tides](../tides.html) | [How to compare tidal range and lunar phase](ocean-cadences.md#harbor-tides-and-the-moon) |
-| Earth history on million-year timescales | [Deep Time Overlaps](../deep-time.html) | [Age ranges and model comparisons](deep-time.md) |
+| Impacts, cloud encounters, and extinctions | [Deep Time Overlaps](../deep-time.html) | [Age ranges and model comparisons](deep-time.md) |
 
 ## Moon, planets, and observing
 
@@ -33,7 +33,7 @@ Start with [Find overlaps](../overlap.html) if you have dates to compare. Use th
 
 | Topic | Open an explorer | Read the guide |
 | --- | --- | --- |
-| Constellation shapes, pole stars, and astrological ages | [Moving Stars](../stars.html) · [Pole stars](../axis.html) | [Tracking pattern shape](planetary.md#tracking-pattern-shape) · [Pole stars and astrological ages](planetary.md#pole-stars-and-astrological-ages) |
+| Big Dipper, pole stars, and astrological ages | [Moving Stars](../stars.html) · [Pole stars](../axis.html) | [How constellation shapes change](planetary.md#tracking-pattern-shape) · [Pole stars and astrological ages](planetary.md#pole-stars-and-astrological-ages) |
 | The Sun’s motion and magnetic boundaries | [Solar motion](../solar-motion.html) | [Solar and Galactic magnetic boundaries](solar-galactic.md) |
 | Galactic orbits, stellar encounters, and galaxy rotation | [Galactic orbit](../galactic.html) | [Galactic cadences](galactic-cadences.md) |
 | Exoplanet transit dates and repeating timing patterns | [Exoplanet transits](../exoplanet-transits.html) · [Transit periods](../transit-periods.html) | [Transit overlaps](exoplanet-transits.md) · [Timing residuals](transit-periods.md) |

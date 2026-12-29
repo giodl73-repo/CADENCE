@@ -64,6 +64,20 @@ def check_browser(base, snapshot):
         expect(page.locator("#event-result")).to_contain_text("2019-06-21")
         page.locator("#event-certainty").select_option("guaranteed")
         expect(page.locator("#event-result")).to_contain_text("2018-06-30")
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 2")
+        held = []
+        archive_url = "**/data/modeled-events.tsv"
+        page.route(archive_url, lambda route: held.append(route))
+        with page.expect_request(archive_url):
+            page.goto(urljoin(base, "overlap.html?modeled=1&after=2000-01-01&before=2026-12-31"
+                             "&days=20&event=Earth+perihelion+%28ephemeris%29&event=December+solstice+%28ephemeris%29"),
+                      wait_until="domcontentloaded")
+        expect(page.locator("#overlap-baseline")).to_be_disabled()
+        expect(page.locator("#event-result")).to_have_text("Loading this comparison…")
+        held[0].continue_()
+        page.unroute(archive_url)
+        page.locator("#overlap-baseline").click()
+        expect(page.locator("#baseline-result")).to_contain_text("23 of 199")
         page.goto(urljoin(base, "stars.html"))
         expect(page.locator("#stellar-status")).to_contain_text("0.678° (Dubhe and Mizar)")
         expect(page.locator("#stellar-pairs tr")).to_have_count(21)
@@ -189,6 +203,7 @@ def check_browser(base, snapshot):
         page.goto(urljoin(base, "deep-time.html"))
         page.locator("#deep-cloud").click()
         expect(page.locator("#deep-result")).to_contain_text("2.7")
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 2")
         expect(page.locator("#deep-sources")).to_contain_text("Local Lynx")
         expect(page.locator("#deep-sources")).to_contain_text("iron-60")
         page.locator("#deep-cloud-mpt").click()

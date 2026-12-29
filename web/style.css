@@ -13,6 +13,7 @@ section { padding: 1rem; background: #122331; border: 1px solid #394a59; border-
 canvas { display: block; width: 100%; height: auto; background: #0d1b27; }
 canvas[hidden] { display: none; }
 .controls { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem; margin-bottom: .5rem; }
+.controls > label, .controls select { max-width: 100%; min-width: 0; }
 input[type=range] { flex: 1 1 150px; accent-color: #a1ded7; }
 button, select { font: inherit; padding: .3rem .55rem; }
 .ice-key { color: #82aaff; }
@@ -34,6 +35,7 @@ th, td { text-align: left; padding: .5rem; border-bottom: 1px solid #394a59; }
 .libration-latitude { color: #f5cc91; }
 .harbor-boston { color: #93e4d2; }
 .harbor-san-francisco { color: #f5cc91; }
+#event-match { overflow-wrap: anywhere; }
 
 .event-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: .45rem 1rem; margin-bottom: 1rem; }
 .overlap-visual { margin: 1rem 0; padding: clamp(.65rem, 2vw, 1.2rem); border: 1px solid #506476; border-radius: .6rem; background: #0d1b27; }

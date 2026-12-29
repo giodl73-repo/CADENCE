@@ -10,10 +10,10 @@
 <p>Find when two or more events could fit in the same window, measured in millions of years before present.</p>
 <section>
 <h2>Choose a comparison</h2>
-<div class="controls"><button type="button" id="deep-earth">Impact, boundary and volcanism</button><button type="button" id="deep-galactic">Two Galactic motions and an extinction</button></div>
+<div class="controls"><button type="button" id="deep-earth" disabled>Impact, boundary and volcanism</button><button type="button" id="deep-galactic" disabled>Two Galactic motions and an extinction</button></div>
 <div class="controls">
-<button type="button" id="deep-cloud">Cloud encounter, iron-60 and glaciation</button>
-<button type="button" id="deep-cloud-mpt">Cloud encounter and the shift to longer ice ages</button>
+<button type="button" id="deep-cloud" disabled>Cloud encounter, iron-60 and glaciation</button>
+<button type="button" id="deep-cloud-mpt" disabled>Cloud encounter and the shift to longer ice ages</button>
 </div>
 <p>The cloud comparisons use modeled encounter ages, measured deposition intervals and published climate markers. <a href="#cloud-detectability">Test what a short exposure would leave in an archive</a> · <a href="guides/solar-galactic.html#testing-cloud-encounters-against-ice-age-records">Study assumptions and limits</a></p>
 <div id="deep-options" class="event-options" role="group" aria-label="Deep-time event series"></div>
@@ -38,7 +38,7 @@
 </section>
 <section class="comparison">
 <h2>Matching windows</h2>
-<p id="deep-result" role="status"></p>
+<p id="deep-result" role="status">Loading the deep-time comparison…</p>
 <canvas id="deep-chart" width="1100" height="220" aria-label="Selected deep-time events and support for simultaneous time windows"></canvas>
 <p class="timeline-key"><span>┃ Age marker</span><span>━ Published age band</span><span>▰ Matching end ages, brighter where more models agree</span></p>
 <div class="table-scroll"><table>

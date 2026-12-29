@@ -251,3 +251,4 @@ get("deep-import").addEventListener("change", async event => {
 
 renderOptions();
 render();
+for (const id of ["deep-earth", "deep-galactic", "deep-cloud", "deep-cloud-mpt"]) get(id).disabled = false;

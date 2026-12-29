@@ -80,3 +80,4 @@ Build a common research reference and a portable browser explorer.
 | [74](pulses/pulse-74.md) | Fortnightly and monthly signals in measured length of day |
 | [75](pulses/pulse-75.md) | Compare lunar libration at modeled Full Moons |
 | [76](pulses/pulse-76.md) | Measured harbor tide ranges around lunar phases |
+| [77](pulses/pulse-77.md) | First-visit timing and responsive fixes from synthetic sessions |

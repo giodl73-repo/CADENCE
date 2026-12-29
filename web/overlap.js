@@ -22,6 +22,7 @@ let snapshot;
 let replaySnapshot;
 let replaying = false;
 let customInputs = [];
+let initializing = true;
 const selectedReport = reports.find(report => report.id === query.get("report"));
 const savedChoices = query.getAll("event");
 let deepLoaded = false;
@@ -60,6 +61,7 @@ function findLatestRange(records, selected, cutoffDay, window, guaranteed) {
 const lowerDay = () => lowerDate.value.trim() ? parseDay(lowerDate.value.trim()) : -Infinity;
 
 function render() {
+  if (initializing) return;
   matches.replaceChildren();
   previous.disabled = true;
   const saved = new URLSearchParams(query);
@@ -199,6 +201,7 @@ function renderCoverage() {
 }
 
 function renderOptions() {
+  if (initializing) return;
   const labels = [...new Set(events.map(item => item.event))].sort((a, b) => a.localeCompare(b));
   const words = filter.value.trim().toLowerCase().split(/\s+/);
   const visible = labels.filter(event => chosen.has(event) || words.every(word => event.toLowerCase().includes(word)));
@@ -556,8 +559,10 @@ if (query.has("before")) cutoff.value = query.get("before");
 if (query.has("after")) lowerDate.value = query.get("after");
 if (query.has("days")) tolerance.value = query.get("days");
 if (query.get("certainty") === "guaranteed") certainty.value = "guaranteed";
+initializing = false;
 renderOptions();
 render();
+get("overlap-baseline").disabled = false;
 
 const bundleStatus = get("overlap-bundle-status");
 get("download-overlap-bundle").addEventListener("click", () => {
