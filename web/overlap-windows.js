@@ -1,6 +1,6 @@
 // Each series contributes the union of calendar days on which a comparison
-// window can end. Intersect those unions with the days witnessed by a record.
-export function matchingEnds(series, width, guaranteed, first, last) {
+// window can end. For timeline matches, also require a record at the end date.
+export function matchingEnds(series, width, guaranteed, first, last, witnessed = true) {
   if (series.length < 2 || first > last) return [];
   const changes = new Map();
   const witnesses = [];
@@ -30,12 +30,12 @@ export function matchingEnds(series, width, guaranteed, first, last) {
       if (left > right) continue;
       eligible.push([left, right]);
       const witnessEnd = Math.min(last, day);
-      if (left <= witnessEnd) witnesses.push([left, witnessEnd]);
+      if (witnessed && left <= witnessEnd) witnesses.push([left, witnessEnd]);
     }
     contribute(eligible);
   }
-  contribute(witnesses);
-  const complete = series.length + 1;
+  if (witnessed) contribute(witnesses);
+  const complete = series.length + Number(witnessed);
   const result = [];
   let active = 0;
   let start;

@@ -14,7 +14,7 @@ def write_catalog(output):
         record["sha256"] = sha256((output / "data" / record["file"]).read_bytes()).hexdigest()
     overlap_inputs = {}
     for name in ["sky-events.js", "eclipse-observations.js", "maya-calendar.js",
-                 "overlap.js", "overlap-windows.js", "ephemeris.js", "cadence.wasm",
+                 "overlap.js", "overlap-events.js", "overlap-windows.js", "ephemeris.js", "cadence.wasm",
                  "vendor/astronomy-engine-2.1.19.js"]:
         overlap_inputs[name] = sha256((output / name).read_bytes()).hexdigest()
     manifest = {"schema": 1, "datasets": records, "overlapInputs": overlap_inputs}

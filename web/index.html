@@ -7,7 +7,28 @@
 <header><strong>CADENCE</strong><nav><a href="spin-poles.html">Planetary spin poles</a><a href="planet-precessions.html">Planetary precessions</a><a href="axis.html">Pole stars</a><a href="deep-time.html">Deep time</a><a href="galactic.html">Galactic orbit</a><a href="solar-motion.html">Solar motion</a><a href="calendars.html">Calendar cadences</a><a href="maya.html">Maya cycles</a><a href="observations.html">Historical reports</a><a href="conjunctions.html">Sky conjunctions</a><a href="antikythera.html">Antikythera</a><a href="overlap.html">Find overlaps</a><a href="taurids.html">Taurids</a><a href="pole.html">Orbital pole</a><a href="exoplanet-transits.html">Exoplanet transits</a><a href="galilean.html">Galilean moons</a><a href="observing-cadences.html">Observing cadences</a><a href="saros-map.html">Saros map</a><a href="eclipse-geometry.html">Eclipse geometry</a><a href="lunar.html">Lunar standstills</a><a href="compare.html">Climate comparison</a><a href="guides/">Field guides</a><a href="model.rs" download>Rust source</a><a href="cadence.wasm" download>WASM</a></nav></header>
 <main>
 <h1>Earth in motion</h1>
-<p>Follow Earth's changing axis, orbit and seasons across an ice-age timeline.</p>
+<p>Compare recurring events in the sky, then explore the motions behind them.</p>
+<section class="comparison" aria-labelledby="quick-title">
+<h2 id="quick-title">When did these events last line up?</h2>
+<form id="quick-overlap">
+<fieldset id="quick-inputs" disabled>
+<legend>Search the 1900–2100 ephemeris</legend>
+<div class="quick-grid">
+<label>First event <select id="quick-first"></select></label>
+<label>Second event <select id="quick-second"></select></label>
+<label>Third event <select id="quick-third"><option value="">None</option></select></label>
+<label>From <input id="quick-from" type="date" min="1900-01-01" max="2100-12-31" value="2000-01-01" required></label>
+<label>Through <input id="quick-through" type="date" min="1900-01-01" max="2100-12-31" value="2026-12-31" required></label>
+<label>Maximum span (days) <input id="quick-days" type="number" min="0" step="1" value="20" required></label>
+</div>
+<button>Find latest match</button>
+</fieldset>
+</form>
+<p id="quick-result" role="status">Loading the modeled event dates…</p>
+<ul id="quick-witnesses" hidden></ul>
+<p id="quick-constraint" hidden></p>
+<a id="quick-open" href="overlap.html">Open the full overlap explorer</a>
+</section>
 <p><a href="stars.html">Track the changing shape of the Big Dipper</a></p>
 <section aria-labelledby="controls-title">
 <h2 id="controls-title">Explore the model</h2>
@@ -39,4 +60,5 @@
 <p>The values and geometry are schematic. The shaded interval uses a published age range. The model uses a modern reference epoch and treats it as equivalent to 0 ka at this display scale.</p>
 </main>
 <script type="module" src="app.js"></script>
+<script type="module" src="quick-overlap.js"></script>
 </html>

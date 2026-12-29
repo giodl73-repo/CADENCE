@@ -3,6 +3,7 @@ import { reports, reportName } from "./eclipse-observations.js";
 import { dayToIso, mayaSource, roundDays, roundPattern } from "./maya-calendar.js";
 import { updateTimeline } from "./overlap-timeline.js";
 import { loadEphemeris } from "./ephemeris.js";
+import { findLatest, formatDay, parseDay, readEvents } from "./overlap-events.js";
 
 const get = id => document.getElementById(id);
 const dayMs = 86400000;
@@ -11,6 +12,7 @@ const matches = get("event-match");
 const options = get("event-options");
 const filter = get("event-filter");
 const cutoff = get("event-before");
+const lowerDate = get("event-after");
 const tolerance = get("event-window");
 const certainty = get("event-certainty");
 const previous = get("previous-overlap");
@@ -29,44 +31,10 @@ let events = skyEvents.map(record => {
   return { ...record, day, startDay: day, startDate: record.date };
 });
 
-function parseDay(date) {
-  if (!/^(?:\d{4}|[+-]\d{6})-\d{2}-\d{2}$/.test(date)) return NaN;
-  const day = Date.parse(date + "T00:00:00Z");
-  if (!Number.isFinite(day) || new Date(day).toISOString().split("T")[0] !== date) return NaN;
-  return day / dayMs;
-}
-
-function findLatest(selected, end, window) {
-  const candidates = events.filter(item => selected.has(item.event) && item.day <= end)
-    .sort((a, b) => b.day - a.day);
-  // Scan newest first. For each candidate end, the newest occurrence of
-  // each event inside the window gives the shortest span ending there.
-  const counts = new Map();
-  let last = 0;
-  for (let first = 0; first < candidates.length; first++) {
-    while (last < candidates.length && candidates[first].day - candidates[last].day <= window) {
-      const key = candidates[last++].event;
-      counts.set(key, (counts.get(key) ?? 0) + 1);
-    }
-    if (counts.size === selected.size) {
-      const unique = new Map();
-      for (let i = first; i < last && unique.size < selected.size; i++) {
-        const item = candidates[i];
-        if (!unique.has(item.event)) unique.set(item.event, item);
-      }
-      return [...unique.values()].reverse();
-    }
-    const key = candidates[first].event;
-    if (counts.get(key) === 1) counts.delete(key);
-    else counts.set(key, counts.get(key) - 1);
-  }
-  return [];
-}
-
-function findLatestRange(selected, cutoffDay, window, guaranteed) {
+function findLatestRange(records, selected, cutoffDay, window, guaranteed) {
   const byType = new Map([...selected].map(name => [name, []]));
   const endDates = new Set([cutoffDay]);
-  for (const item of events) {
+  for (const item of records) {
     if (!byType.has(item.event) || item.startDay > cutoffDay ||
         (guaranteed && item.day > cutoffDay)) continue;
     byType.get(item.event).push(item);
@@ -89,7 +57,7 @@ function findLatestRange(selected, cutoffDay, window, guaranteed) {
   return null;
 }
 
-const formatDay = day => new Date(day * dayMs).toISOString().split("T")[0];
+const lowerDay = () => lowerDate.value.trim() ? parseDay(lowerDate.value.trim()) : -Infinity;
 
 function render() {
   matches.replaceChildren();
@@ -98,6 +66,8 @@ function render() {
   saved.delete("event");
   for (const event of chosen) saved.append("event", event);
   saved.set("before", cutoff.value);
+  saved.delete("after");
+  if (lowerDate.value.trim()) saved.set("after", lowerDate.value.trim());
   saved.set("days", tolerance.value);
   saved.set("certainty", certainty.value);
   if (deepLoaded) saved.set("deep", "1");
@@ -108,24 +78,31 @@ function render() {
   get("baseline-result").textContent = "";
   renderCoverage();
   const end = parseDay(cutoff.value.trim());
+  const start = lowerDay();
   const window = tolerance.valueAsNumber;
   if (chosen.size < 2) {
     updateTimeline(null);
     result.textContent = "Choose at least two event types.";
     return;
   }
-  if (!Number.isFinite(end) || !Number.isSafeInteger(window) || window < 0) {
+  if (!Number.isFinite(end) || !(start <= end) || !Number.isSafeInteger(window) || window < 0) {
     updateTimeline(null);
-    result.textContent = "Enter a valid ISO cutoff date and a nonnegative whole number of days.";
+    result.textContent = "Enter a valid UTC date range and a nonnegative whole number of days.";
     return;
   }
   const names = [...chosen];
   const byName = new Map(names.map(name => [name, []]));
-  for (const item of events) byName.get(item.event)?.push(item);
+  const guaranteed = certainty.value === "guaranteed";
+  for (const item of events) {
+    if (item.day < start || (guaranteed && item.startDay < start)) continue;
+    byName.get(item.event)?.push(item.startDay < start
+      ? { ...item, startDay: start, startDate: formatDay(start) } : item);
+  }
   const series = [...byName.values()];
   const uncertain = series.some(records => records.some(item => item.startDay !== item.day));
-  const range = uncertain ? findLatestRange(chosen, end, window, certainty.value === "guaranteed") : null;
-  const group = uncertain ? range?.group ?? [] : findLatest(chosen, end, window);
+  const scoped = series.flat();
+  const range = uncertain ? findLatestRange(scoped, chosen, end, window, guaranteed) : null;
+  const group = uncertain ? range?.group ?? [] : findLatest(scoped, chosen, end, window);
   const first = range?.first ?? group[0]?.day;
   const last = range?.last ?? group.at(-1)?.day;
   updateTimeline({
@@ -139,7 +116,7 @@ function render() {
   }
   const prefix = uncertain ? (certainty.value === "guaranteed" ? "Guaranteed: " : "Possible: ") : "";
   result.textContent = `${prefix}${formatDay(first)} to ${formatDay(last)} · ${last - first} calendar days`;
-  previous.disabled = last <= -100000000;
+  previous.disabled = last <= Math.max(-100000000, start);
   if (!previous.disabled) previous.dataset.cutoff = formatDay(last - 1);
   for (const item of group) {
     const li = document.createElement("li");
@@ -178,12 +155,12 @@ get("overlap-baseline").addEventListener("click", () => {
   const output = get("baseline-result");
   const end = parseDay(cutoff.value.trim());
   const width = tolerance.valueAsNumber;
-  const days = 1826;
-  if (!Number.isFinite(end) || !Number.isSafeInteger(width) || width < 0 || width >= days || chosen.size < 2) {
-    output.textContent = "Select two or more series and a window shorter than five years.";
+  const start = Math.max(lowerDay(), end - 1825);
+  const days = end - start + 1;
+  if (!Number.isFinite(end) || !Number.isSafeInteger(width) || width < 0 || !(width < days) || chosen.size < 2) {
+    output.textContent = "Select two or more series and a window shorter than the baseline interval (up to five years).";
     return;
   }
-  const start = end - days + 1;
   const records = events.filter(item => chosen.has(item.event) && item.startDay <= end && item.day >= start);
   const series = [...chosen].map(name => [...new Set(records.filter(item => item.event === name)
     .map(item => item.day - start))]);
@@ -252,26 +229,6 @@ get("clear-events").addEventListener("click", () => {
   render();
 });
 
-function readEvents(text) {
-  const [header, ...lines] = text.trim().split(/\r?\n/);
-  const ranges = header === "event\tstart\tend\tsource";
-  if ((!ranges && header !== "event\tdate\tsource") || !lines.length) {
-    throw new Error("Use the exact-date or date-range TSV header and at least one event row.");
-  }
-  return lines.map((line, i) => {
-    const columns = line.split("\t").map(value => value.trim());
-    const [event, startDate] = columns;
-    const date = ranges ? columns[2] : startDate;
-    const source = columns[ranges ? 3 : 2];
-    const day = parseDay(date ?? "");
-    const startDay = parseDay(startDate ?? "");
-    if (!event || !source || columns.length !== (ranges ? 4 : 3) || !(startDay <= day)) {
-      throw new Error("Invalid event, date or source on TSV line " + (i + 2) + ".");
-    }
-    return { event, date, startDate, source, day, startDay };
-  });
-}
-
 get("event-file").addEventListener("change", async event => {
   const file = event.currentTarget.files[0];
   if (!file) return;
@@ -289,6 +246,7 @@ get("event-file").addEventListener("change", async event => {
   }
 });
 cutoff.addEventListener("input", render);
+lowerDate.addEventListener("input", render);
 tolerance.addEventListener("input", render);
 certainty.addEventListener("change", render);
 previous.addEventListener("click", () => {
@@ -565,12 +523,37 @@ async function loadModeledEvents() {
 }
 loadModeled.addEventListener("click", loadModeledEvents);
 if (query.get("modeled") === "1") await loadModeledEvents();
+if (query.get("ocean") === "m6") {
+  try {
+    const response = await fetch("data/m6-westward-months.tsv");
+    if (!response.ok) throw new Error("Ocean archive unavailable.");
+    const rows = readEvents(await response.text());
+    events.push(...rows);
+    get("event-import").textContent = `Added ${rows.length} strong westward months from the M6 mooring example.`;
+  } catch {
+    get("event-import").textContent = "The M6 mooring example could not load.";
+  }
+}
+if (query.get("transfer") === "polar") {
+  try {
+    const name = "cadence-polar-events.tsv";
+    const content = sessionStorage.getItem(name);
+    if (!content) throw new Error("These local polar dates are not available in this tab. Import the TSV or open the saved research bundle.");
+    const rows = readEvents(content);
+    customInputs.push({ name, content });
+    events.push(...rows);
+    get("event-import").textContent = `Added ${rows.length} fitted polar dates from this tab. Download a research bundle to share the data.`;
+  } catch (error) {
+    get("event-import").textContent = error.message;
+  }
+}
 
 if (savedChoices.length) {
   chosen.clear();
   for (const name of savedChoices) chosen.add(name);
 }
 if (query.has("before")) cutoff.value = query.get("before");
+if (query.has("after")) lowerDate.value = query.get("after");
 if (query.has("days")) tolerance.value = query.get("days");
 if (query.get("certainty") === "guaranteed") certainty.value = "guaranteed";
 renderOptions();
@@ -578,7 +561,7 @@ render();
 
 const bundleStatus = get("overlap-bundle-status");
 get("download-overlap-bundle").addEventListener("click", () => {
-  if (chosen.size < 2 || !Number.isFinite(parseDay(cutoff.value.trim())) ||
+  if (chosen.size < 2 || !Number.isFinite(parseDay(cutoff.value.trim())) || !(lowerDay() <= parseDay(cutoff.value.trim())) ||
       !Number.isSafeInteger(tolerance.valueAsNumber) || tolerance.valueAsNumber < 0) {
     bundleStatus.textContent = "Choose at least two events and enter a valid cutoff and span.";
     return;
@@ -588,6 +571,7 @@ get("download-overlap-bundle").addEventListener("click", () => {
     snapshot: (replaying ? replaySnapshot : snapshot) ?? null,
     selection: [...chosen],
     cutoff: cutoff.value.trim(),
+    ...(lowerDate.value.trim() && { after: lowerDate.value.trim() }),
     days: tolerance.valueAsNumber,
     certainty: certainty.value,
     eventTable: ["event\tstart\tend\tsource", ...events.filter(record => chosen.has(record.event))
@@ -613,6 +597,7 @@ get("open-overlap-bundle").addEventListener("change", async event => {
         !bundle.selection.every(name => typeof name === "string" && name.trim()) ||
         new Set(bundle.selection).size !== bundle.selection.length ||
         typeof bundle.cutoff !== "string" || !Number.isFinite(parseDay(bundle.cutoff)) ||
+        (bundle.after !== undefined && (typeof bundle.after !== "string" || !(parseDay(bundle.after) <= parseDay(bundle.cutoff)))) ||
         !Number.isSafeInteger(bundle.days) || bundle.days < 0 ||
         !["possible", "guaranteed"].includes(bundle.certainty) ||
         typeof bundle.eventTable !== "string" ||
@@ -632,6 +617,7 @@ get("open-overlap-bundle").addEventListener("change", async event => {
     chosen.clear();
     for (const name of bundle.selection) chosen.add(name);
     cutoff.value = bundle.cutoff;
+    lowerDate.value = bundle.after ?? "";
     tolerance.value = bundle.days;
     certainty.value = bundle.certainty;
     filter.value = "";

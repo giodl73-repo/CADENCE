@@ -28,3 +28,9 @@ test("coalesces adjacent end days and requires each series", () => {
   assert.deepEqual(matchingEnds(series, 1, false, -10, -3), [[-7, -5]]);
   assert.deepEqual(matchingEnds([...series, []], 1, false, -10, -3), []);
 });
+
+test("counts eligible window ends even when no event falls on the end date", () => {
+  const pair = [[at(1)], [at(3)]];
+  assert.deepEqual(matchingEnds(pair, 4, true, 0, 8, false), [[3, 5]]);
+  assert.deepEqual(matchingEnds([...pair, [at(4)]], 4, true, 0, 8, false), [[4, 5]]);
+});

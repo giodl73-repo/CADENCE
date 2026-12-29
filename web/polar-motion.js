@@ -131,6 +131,8 @@ if (file) {
   const alignments = document.getElementById("polar-motion-alignments");
   const exportButton = document.getElementById("polar-motion-export");
   const overlapButton = document.getElementById("polar-motion-overlap-export");
+  const compareButton = document.getElementById("polar-motion-compare");
+  const transferStatus = document.getElementById("polar-motion-transfer-status");
   const rotation = document.getElementById("polar-motion-rotation");
   const windowFits = document.getElementById("polar-motion-window-fits");
   const fitSummary = document.getElementById("polar-motion-fit-summary");
@@ -143,6 +145,7 @@ if (file) {
   let residuals = [];
   let alignmentCsv = "";
   let overlapTsv = "";
+  let overlapQuery;
 
   function drawPath() {
     const end = Number(day.value);
@@ -199,6 +202,8 @@ if (file) {
     alignments.replaceChildren();
     exportButton.disabled = true;
     overlapButton.disabled = true;
+    compareButton.disabled = true;
+    transferStatus.textContent = "";
     if (!records.length) return;
     const rows = records.filter(([age]) => span.value === "all" ||
       (span.value === "early" ? age < mjd2000 : age >= mjd2000));
@@ -265,8 +270,13 @@ if (file) {
         const event = `Fitted annual–Chandler alignment (${directionLabel}; ${date(firstDay)} to ${date(lastDay)})`;
         const source = `IERS 20 C04 fit at ${annual} and ${chandler} days; rounded to nearest UTC day`;
         overlapTsv = ["event\tdate\tsource", ...dates.map(mjd => [event, date(mjd), source].join("\t")), ""].join("\n");
+        overlapQuery = new URLSearchParams({ transfer: "polar", modeled: "1", after: date(firstDay),
+          before: date(lastDay), days: "7" });
+        overlapQuery.append("event", event);
+        overlapQuery.append("event", "New Moon (ephemeris)");
         exportButton.disabled = false;
         overlapButton.disabled = false;
+        compareButton.disabled = false;
       }
       extent = rows.reduce((max, [, px, py], i) => {
         const [fx, fy] = fittedPositions[i];
@@ -318,6 +328,14 @@ if (file) {
     "cadence-polar-alignments.csv", "text/csv;charset=utf-8"));
   overlapButton.addEventListener("click", () => download(overlapTsv,
     "cadence-polar-events.tsv", "text/tab-separated-values;charset=utf-8"));
+  compareButton.addEventListener("click", () => {
+    try {
+      sessionStorage.setItem("cadence-polar-events.tsv", overlapTsv);
+      location.href = `overlap.html?${overlapQuery}#event-result-title`;
+    } catch {
+      transferStatus.textContent = "This browser blocked local transfer. Download and import the TSV instead.";
+    }
+  });
   day.addEventListener("input", () => {
     alignments.value = "";
     drawPath();

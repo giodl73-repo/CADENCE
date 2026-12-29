@@ -6,7 +6,9 @@ CADENCE is an interactive research atlas for recurring patterns in the sky, ocea
 
 **[Open CADENCE in your browser](https://giodl73-repo.github.io/CADENCE/)**. Try [Find overlaps](https://giodl73-repo.github.io/CADENCE/overlap.html) for a dated comparison or [Moving stars](https://giodl73-repo.github.io/CADENCE/stars.html) for an interactive view of the Big Dipper.
 
-In Find overlaps, try this seasonal comparison.
+The homepage starts with an editable perihelion and December-solstice comparison. Try a third event to see how many eligible window ends remain. Open the current search in the full explorer to inspect the timeline and save a research bundle.
+
+To recreate the example directly in Find overlaps:
 
 1. Load **planetary, lunar and seasonal dates (1900–2100)**.
 2. Select **Earth perihelion (ephemeris)** and **December solstice (ephemeris)**. Search through `2026-12-31` with a tolerance of `20` calendar days.
@@ -32,7 +34,7 @@ In Moving stars, pick Dubhe and Mizar and search for a 20° separation to jump t
 - **Exoplanet transit clocks.** Compare TRAPPIST-1 and HD 110067 by transit midpoint or shared time in transit. Inspect 159 observed Spitzer timings, period fits, observing-window effects, and prediction and shuffle checks. [Transit comparisons](guides/exoplanet-transits.md) · [Timing periods](guides/transit-periods.md)
 - **The Sun and other galaxies.** Explore Sun–barycenter motion, 2023–2025 near-Earth magnetic sector shifts, the Sun’s orbit in two published Galactic potentials, observed galaxy rotation curves, S2 precession, stellar flybys, and Local Group trajectory examples. [Solar and magnetic boundaries](guides/solar-galactic.md) · [Galactic motions](guides/galactic-cadences.md)
 - **Taurids and historical timekeeping.** Compare Taurid geometry with selected survey records. Explore the Antikythera mechanism, Maya Calendar Round and Venus arithmetic, Chinese solar terms, Hebrew intercalation, and calculated Islamic month starts alongside local observance reports. [Taurids](guides/taurids.md) · [Historical inventory](guides/history.md) · [Calendar cadences](guides/calendar-cadences.md)
-- **Ocean cadences.** Compare seasonal current reversals and monthly current profiles, then explore tides and ocean–atmosphere indices. [Ocean guide](guides/ocean-cadences.md)
+- **Ocean cadences.** Compare seasonal current profiles and run a strong-flow and solstice comparison using the M6 mooring record. [Ocean guide](guides/ocean-cadences.md#m6-westward-flow-and-the-june-solstice)
 
 ## Coverage and evidence
 

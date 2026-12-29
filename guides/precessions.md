@@ -52,6 +52,8 @@ For the dominant direction, the median separation across all ten rounded fitted 
 
 Download the alignment CSV for the fitting interval, periods, radii, coordinates and separations on each listed date. The direction column is `-1` for positive x toward negative y and `1` for positive x toward positive y. The event TSV imports directly into CADENCE’s overlap explorer. Its event name and source retain the fit interval, direction and periods. Choose any overlap tolerance with the window sensitivity above in mind. The exported day is a rounded model estimate.
 
+**Compare with other cadences** opens a search for the selected polar fit and modeled New Moon dates at a seven-day starting tolerance. The polar dates stay local to the tab. Download a research bundle to replay the search elsewhere with those fitted dates embedded.
+
 ### Worked overlap with New Moon and perihelion
 
 Load the IERS snapshot in **Observed polar motion**, keep **Positive x toward negative y**, and export the event TSV. In **Overlap explorer**, import it and load the planetary, lunar and seasonal dates. Select the imported alignment series, **New Moon (ephemeris)**, and **Earth perihelion (ephemeris)**. Search through 2026-11-28. The tolerance is the maximum span between the earliest and latest of the three events in a match.

@@ -75,3 +75,4 @@ Build a common research reference and a portable browser explorer.
 | [69](pulses/pulse-69.md) | XHIP stellar motion and Big Dipper pattern changes |
 | [70](pulses/pulse-70.md) | Search for star-pair separation crossings |
 | [71](pulses/pulse-71.md) | Reader quick start and portfolio handoff |
+| [72](pulses/pulse-72.md) | Homepage overlap search, polar handoff, and measured ocean example |
