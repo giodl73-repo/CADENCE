@@ -1,3 +1,3 @@
 # Pulse 71 — Atlas handoff
 
-The README starts with the local site, a reproducible seasonal overlap and a stellar crossing example. CADENCE has a private GitHub remote and is registered as a Knowledge & Evidence research atlas for the portfolio handoff. Public release and license decisions remain tracked in the project context.
+The README starts with the browser atlas, a reproducible seasonal overlap and a stellar crossing example. CADENCE is registered as a Knowledge & Evidence research atlas. The repository and Pages deployment were made public at the owner’s request. Reuse terms are tracked separately in the project context and license notice.

@@ -4,22 +4,15 @@ CADENCE is an interactive research atlas for recurring patterns in the sky, ocea
 
 ## Quick start
 
-From this checkout, install the Rust WebAssembly target and Python dependencies, then build and serve the atlas.
+**[Open CADENCE in your browser](https://giodl73-repo.github.io/CADENCE/)**. Try [Find overlaps](https://giodl73-repo.github.io/CADENCE/overlap.html) for a dated comparison or [Moving stars](https://giodl73-repo.github.io/CADENCE/stars.html) for an interactive view of the Big Dipper.
 
-~~~sh
-rustup target add wasm32-unknown-unknown
-python -m pip install -r scripts/requirements.txt
-python scripts/build.py
-python -m http.server 8000 --directory dist
-~~~
-
-Open the [Earth explorer](http://localhost:8000/) or try a worked comparison in [Find overlaps](http://localhost:8000/overlap.html).
+In Find overlaps, try this seasonal comparison.
 
 1. Load **planetary, lunar and seasonal dates (1900–2100)**.
 2. Select **Earth perihelion (ephemeris)** and **December solstice (ephemeris)**. Search through `2026-12-31` with a tolerance of `20` calendar days.
 3. Inspect the latest matching window and the dates that support it. Change the tolerance, step to an earlier match, or download the research bundle to replay the search.
 
-Try [Moving stars](http://localhost:8000/stars.html) for a visual example. Pick Dubhe and Mizar and search for a 20° separation to jump to the modeled crossing. For the methods behind each explorer, see the [field guides](guides/index.md).
+In Moving stars, pick Dubhe and Mizar and search for a 20° separation to jump to the modeled crossing. For the methods behind each explorer, see the [field guides](guides/index.md).
 
 ## Start with a research question
 
@@ -55,6 +48,17 @@ Try [Moving stars](http://localhost:8000/stars.html) for a visual example. Pick 
 - **Cross-catalog research and release.** Find overlaps links identify the built dataset snapshot, and downloaded bundles embed the records used in a comparison. The generated `data/catalog.json` lists bundled data, guide links, clocks, reuse status and hashes. Publication, portfolio registration, and license decisions are tracked in the [project context](CONTEXT.md) and [licensing status](LICENSE.md).
 
 The [research roadmap](PRODUCT_PLAN.md) expands these priorities. The [wave record](context/waves/2026-12-27-orbital-atlas/WAVE.md) links to implementation and verification notes.
+
+## Run locally
+
+~~~sh
+rustup target add wasm32-unknown-unknown
+python -m pip install -r scripts/requirements.txt
+python scripts/build.py
+python -m http.server 8000 --directory dist
+~~~
+
+Open <http://localhost:8000/>.
 
 ## Validate a build
 
