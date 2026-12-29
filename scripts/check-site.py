@@ -69,19 +69,22 @@ def check_browser(base, snapshot):
         expect(page.locator("#polar-motion-status")).to_contain_text("Load the IERS text file")
         expect(page.locator("#polar-motion-spectrum")).to_be_visible()
         start = date(2000, 1, 1)
-        observations = []
+        observations = ["# YR MM DD HH MJD x y UT1-UTC dX dY xrt yrt LOD(s)"]
         for offset in range(7305):
             observed = start + timedelta(days=offset)
             annual, chandler = tau * offset / 365, tau * offset / 433
             x = 0.1 * cos(annual) + 0.2 * cos(chandler)
             y = 0.1 * sin(annual) + 0.2 * sin(chandler)
-            observations.append(f"{observed:%Y %m %d} 0 {51544 + offset} {x} {y}")
+            lod = 0.001 + 0.0002 * cos(tau * offset / 13.66) + 0.0001 * sin(tau * offset / 27.55)
+            observations.append(f"{observed:%Y %m %d} 0 {51544 + offset} {x} {y} 0 0 0 0 0 {lod}")
         page.locator("#polar-motion-file").set_input_files({
             "name": "synthetic-c04.txt", "mimeType": "text/plain",
             "buffer": "\n".join(observations).encode(),
         })
         page.locator("#polar-motion-rotation").select_option("1")
         expect(page.locator("#polar-motion-beat")).to_contain_text("about every 6.5 years")
+        expect(page.locator("#lod-status")).to_have_text("Fortnightly peak 13.66 days. Monthly peak 27.55 days.")
+        expect(page.locator("#lod-spectrum")).to_be_visible()
         expect(page.locator("#polar-motion-path")).to_be_visible()
         page.get_by_text("Compare fitting windows", exact=True).click()
         fits = page.locator("#polar-motion-window-fits tr")

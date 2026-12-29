@@ -1,13 +1,17 @@
+import { renderLengthOfDay } from "./length-of-day.js";
+
 const mjd2000 = 51544;
 const date = day => new Date((day - 40587) * 86400000).toISOString().slice(0, 10);
 
-export function readC04(text) {
+export function readC04(text, includeLod = false) {
+  const hasLod = includeLod && /^#.*\bxrt\b.*\byrt\b.*\bLOD\(s\)/m.test(text);
   const records = text.split(/\r?\n/).filter(line => /^\s*\d{4}\s+\d/.test(line)).map(line => {
-    const [, , , hour, day, x, y] = line.trim().split(/\s+/).map(Number);
+    const values = line.trim().split(/\s+/).map(Number);
+    const [, , , hour, day, x, y] = values;
     if (hour !== 0 || !Number.isInteger(day) || !Number.isFinite(x) || !Number.isFinite(y)) {
       throw new Error("Use a daily 0h UTC C04 release with MJD, x and y columns.");
     }
-    return [day, x, y];
+    return hasLod ? [day, x, y, values[12]] : [day, x, y];
   });
   if (records.length < 2 || records.some(([day], i) => i && day !== records[i - 1][0] + 1)) {
     throw new Error("Expected a contiguous daily IERS C04 series.");
@@ -146,6 +150,8 @@ if (file) {
   let alignmentCsv = "";
   let overlapTsv = "";
   let overlapQuery;
+  let lastLodRecords;
+  let lastLodSpan;
 
   function drawPath() {
     const end = Number(day.value);
@@ -204,9 +210,14 @@ if (file) {
     overlapButton.disabled = true;
     compareButton.disabled = true;
     transferStatus.textContent = "";
-    if (!records.length) return;
     const rows = records.filter(([age]) => span.value === "all" ||
       (span.value === "early" ? age < mjd2000 : age >= mjd2000));
+    if (lastLodRecords !== records || lastLodSpan !== span.value) {
+      renderLengthOfDay(rows);
+      lastLodRecords = records;
+      lastLodSpan = span.value;
+    }
+    if (!records.length) return;
     try {
       if (!rows.length) throw new Error("No uploaded data in this interval.");
       const spectrum = polarSpectrum(rows);
@@ -306,7 +317,7 @@ if (file) {
   file.addEventListener("change", async () => {
     if (!file.files.length) return;
     try {
-      records = readC04(await file.files[0].text());
+      records = readC04(await file.files[0].text(), true);
       render();
     } catch (error) {
       records = [];

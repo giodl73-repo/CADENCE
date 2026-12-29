@@ -87,6 +87,13 @@
 <p>The trail shows up to 365 observations. The filled dot is the measured position and the outlined circle is the fitted position. The fit combines both circular directions, the mean and linear drift. Both axes use the same scale in arcseconds.</p>
 </div>
 </section>
+<section class="comparison" id="length-of-day">
+<h2>Fortnightly and monthly changes in Earth’s rotation</h2>
+<p>Use the <a href="#polar-motion-file">same IERS file and interval selector</a> to examine how the length of day varies around 86,400 seconds.</p>
+<p id="lod-status" role="status">Load the daily IERS 20 C04 text file above.</p>
+<canvas id="lod-spectrum" width="880" height="290" role="img" aria-label="Fortnightly and monthly length-of-day spectra on the same power scale" hidden></canvas>
+<p>The two panels use a common power scale. <a href="guides/precessions.html#measuring-length-of-day">Method and benchmark</a></p>
+</section>
 </main>
 <script type="module" src="pole.js"></script>
 <script type="module" src="polar-motion.js"></script>

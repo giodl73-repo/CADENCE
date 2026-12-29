@@ -1,6 +1,22 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { fitPolarPhase, polarPeaks, polarSpectrum, readC04, summarizeResiduals } from '../web/polar-motion.js';
+import { lengthOfDaySpectrum } from '../web/length-of-day.js';
+
+test('reads the C04 length of day column and resolves both tidal bands', () => {
+  const header = '# YR MM DD HH MJD x y UT1-UTC dX dY xrt yrt LOD(s)';
+  const rows = Array.from({ length: 1096 }, (_, i) => {
+    const lod = 0.001 + i * 1e-7 + 0.0002 * Math.cos(2 * Math.PI * i / 13.66) +
+      0.0001 * Math.sin(2 * Math.PI * i / 27.55);
+    return `2000 1 1 0 ${51544 + i} 0 0 4 5 6 7 8 ${lod}`;
+  });
+  const records = readC04([header, ...rows].join('\n'), true);
+  assert.ok(Math.abs(records[0][3] - 0.0012) < 1e-12);
+  const [fortnightly, monthly] = lengthOfDaySpectrum(records);
+  assert.ok(Math.abs(fortnightly.peak.period - 13.66) <= 0.01);
+  assert.ok(Math.abs(monthly.peak.period - 27.55) <= 0.02);
+  assert.ok(fortnightly.peak.power > monthly.peak.power);
+});
 
 test('summarizes separation magnitudes over the full interval', () => {
   assert.deepEqual(summarizeResiduals([4, 1, 2, 0.5]),

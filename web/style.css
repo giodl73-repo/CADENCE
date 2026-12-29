@@ -11,6 +11,7 @@ section { padding: 1rem; background: #122331; border: 1px solid #394a59; border-
 .panels { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 5fr); gap: 1rem; margin-top: 1rem; }
 .panels[hidden] { display: none; }
 canvas { display: block; width: 100%; height: auto; background: #0d1b27; }
+canvas[hidden] { display: none; }
 .controls { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem; margin-bottom: .5rem; }
 input[type=range] { flex: 1 1 150px; accent-color: #a1ded7; }
 button, select { font: inherit; padding: .3rem .55rem; }

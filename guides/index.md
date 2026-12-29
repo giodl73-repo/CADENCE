@@ -9,6 +9,7 @@ Start with [Find overlaps](../overlap.html) if you have dates to compare. Use th
 | Earth’s axis, tilt, orbit, and perihelion | [Earth model](../#controls-title) | [Earth’s orbital and rotational cadences](orbits.md) |
 | Orbital plane and glaciations | [Orbital pole](../pole.html) · [Climate comparison](../compare.html) | [Precessions](precessions.md) · [Comparing cadences with ice ages](ice-ages.md) |
 | Annual polar motion and Chandler wobble | [Observed polar motion](../pole.html#observed-polar-motion) | [Measure with the IERS record](precessions.md#measuring-polar-motion-with-iers-data) |
+| Fortnightly and monthly changes in Earth’s rotation | [Length-of-day spectrum](../pole.html#length-of-day) | [Measure length of day with IERS](precessions.md#measuring-length-of-day) |
 | Ocean currents, tides, and climate indices | [M6 mooring example](ocean-cadences.md#m6-westward-flow-and-the-june-solstice) | [Ocean cadences](ocean-cadences.md) |
 | Earth history on million-year timescales | [Deep Time Overlaps](../deep-time.html) | [Age ranges and model comparisons](deep-time.md) |
 
@@ -41,4 +42,4 @@ Start with [Find overlaps](../overlap.html) if you have dates to compare. Use th
 | Maya Calendar Round and Venus | [Maya cycles](../maya.html) | [Calendar and Venus arithmetic](maya.md) |
 | Solar terms, leap months, and lunar observance | [Calendar cadences](../calendars.html) | [Calendar systems](calendar-cadences.md) |
 
-The guides also cover topics awaiting a dedicated model or event series, including [lunar libration, length-of-day tides and free core nutation](precessions.md#cadences-to-add-from-earth-orientation-and-lunar-geometry). Use [Cataloging a cadence](catalog-records.md) to add a source, an observable, and a reproducible comparison.
+The guides also cover topics awaiting a dedicated model or event series, including [lunar libration and free core nutation](precessions.md#cadences-to-add-from-earth-orientation-and-lunar-geometry). Use [Cataloging a cadence](catalog-records.md) to add a source, an observable, and a reproducible comparison.
