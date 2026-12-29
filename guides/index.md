@@ -2,6 +2,8 @@
 
 Start with [Find overlaps](../overlap.html) if you have dates to compare. Use the [overlap walkthrough](overlap.md) to see what counts as a match and how to save a search. For a specific motion, choose a topic below.
 
+[Earth and oceans](#earth-climate-and-oceans) · [Moon and planets](#moon-planets-and-observing) · [Stars and galaxies](#stars-the-sun-and-galaxies) · [Calendars and instruments](#calendars-and-instruments)
+
 ## Earth, climate, and oceans
 
 | Topic | Open an explorer | Read the guide |
@@ -19,6 +21,7 @@ Start with [Find overlaps](../overlap.html) if you have dates to compare. Use th
 | --- | --- | --- |
 | Planetary returns, lunar phases, and seasonal dates | [Find overlaps](../overlap.html?modeled=1) | [Planetary and lunar returns](planetary.md#modeled-event-archive) |
 | Lunar nodes, apsides, and standstills | [Lunar standstills](../lunar.html) | [Moon’s orbital cadences](lunar.md) |
+| Lunar libration and Full Moon comparisons | [Lunar libration](../libration.html) | [Why the Moon seems to rock](lunar.md#lunar-libration) |
 | Eclipse geometry and repeating eclipse tracks | [Eclipse geometry](../eclipse-geometry.html) · [Saros map](../saros-map.html) | [Eclipse geometry](eclipse-geometry.md) · [Saros returns](saros-map.md) |
 | Local eclipses, meteor showers, and the Taurids | [Observing cadences](../observing-cadences.html) · [Taurids](../taurids.html) | [Observing windows](observing-cadences.md) · [Taurid research](taurids.md) |
 | Angular conjunctions and recorded observations | [Sky conjunctions](../conjunctions.html) · [Historical reports](../observations.html) | [Historical conjunctions](conjunctions.md) · [History of tracked cadences](history.md) |
@@ -42,4 +45,4 @@ Start with [Find overlaps](../overlap.html) if you have dates to compare. Use th
 | Maya Calendar Round and Venus | [Maya cycles](../maya.html) | [Calendar and Venus arithmetic](maya.md) |
 | Solar terms, leap months, and lunar observance | [Calendar cadences](../calendars.html) | [Calendar systems](calendar-cadences.md) |
 
-The guides also cover topics awaiting a dedicated model or event series, including [lunar libration and free core nutation](precessions.md#cadences-to-add-from-earth-orientation-and-lunar-geometry). Use [Cataloging a cadence](catalog-records.md) to add a source, an observable, and a reproducible comparison.
+The guides also cover topics awaiting a dedicated model or event series, including [free core nutation](precessions.md#cadences-to-add-from-earth-orientation-and-lunar-geometry). Use [Cataloging a cadence](catalog-records.md) to add a source, an observable, and a reproducible comparison.

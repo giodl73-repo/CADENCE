@@ -131,7 +131,7 @@ For a comparison across all six choices, rank each shift under each phase and to
 | Cadence | Observable to add | First comparison |
 | --- | --- | --- |
 | Tidal changes in Earth’s rotation rate | [Measured length-of-day spectrum](../pole.html#length-of-day) | Recover the fortnightly and monthly terms from one daily file. A tide-corrected comparison would require the IERS zonal tide model. [IERS C04](https://hpiers.obspm.fr/eop-pc/products/combined/C04.html) · [IERS tidal rotation conventions](https://iers-conventions.obspm.fr/content/chapter8/icc8.pdf) |
-| Lunar libration | Sub-Earth longitude and latitude, with characteristic periods of about 27.55 and 27.12 days | Find the last time a named lunar limb was tilted toward Earth near Full Moon. [NASA longitude visualization](https://science.nasa.gov/svs/moon-essentials-libration-in-longitude/) · [NASA latitude visualization](https://science.nasa.gov/svs/moon-essentials-libration-in-latitude/) |
+| Lunar libration | [Libration longitude and latitude](../libration.html), with characteristic periods of about 27.55 and 27.12 days | Compare the exposed lunar edges at modeled Full Moons. [NASA longitude visualization](https://science.nasa.gov/svs/moon-essentials-libration-in-longitude/) · [NASA latitude visualization](https://science.nasa.gov/svs/moon-essentials-libration-in-latitude/) |
 | Free core nutation | Celestial pole offsets relative to the conventional precession–nutation model | Compare the celestial-frame signal with the terrestrial-frame Chandler spectrum. [IERS Earth orientation conventions](https://iers-conventions.obspm.fr/content/chapter5/icc5.pdf) |
 
 ## Measuring length of day

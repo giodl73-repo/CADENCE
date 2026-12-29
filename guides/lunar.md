@@ -17,3 +17,11 @@ The animation fixes the two inclinations at 23.44 and 5.145 degrees and starts a
 The explorer now shows the prograde lunar apsis alongside the retrograde node. Its Earth-orientation view uses the leading lunar-node term in nutation, about 17.2 arcseconds in longitude and 9.2 arcseconds in obliquity. These are coordinate amplitudes evaluated at the schematic node phase. [USNO nutation series](https://aa.usno.navy.mil/downloads/Circular_163.pdf)
 
 Eclipse seasons recur about 173 days apart. The Saros is a near match between 223 synodic months, 242 draconic months and 239 anomalistic months. Those periods track lunar phase, node passage and return to perigee, respectively. Four selected Saros 139 members show how the longitude of greatest eclipse changes with each recurrence. A three-Saros return to roughly the same longitude is called an Exeligmos. [NASA periodicity](https://eclipse.gsfc.nasa.gov/SEsaros/SEperiodicity.html), [Saros 139 catalog](https://eclipse.gsfc.nasa.gov/SEsaros/SEsaros139.html)
+
+## Lunar libration
+
+Open [Lunar libration](../libration.html), then choose two dates in **Jump to Full Moon**. The Moon keeps roughly the same face toward us, but the perspective rocks east–west and north–south. The east–west component is tied mainly to orbital speed and the anomalistic month, about 27.55 days. The north–south component is tied mainly to the Moon's tilt relative to its orbit and the draconic month, about 27.12 days. [NASA longitude guide](https://science.nasa.gov/svs/moon-essentials-libration-in-longitude/) · [NASA latitude guide](https://science.nasa.gov/svs/moon-essentials-libration-in-latitude/)
+
+CADENCE evaluates geocentric libration longitude and latitude with Astronomy Engine 2.1.19. It samples the 60-day plot daily about the selected instant, and uses the modeled instant of opposition in ecliptic longitude for Full Moon selections. The day slider alone samples 00:00 UTC. A local view also depends on the observer’s position. [Astronomy Engine reference](https://github.com/cosinekitty/astronomy/blob/master/source/js/README.md#Libration)
+
+For example, the Full Moons of January 3 and March 3, 2026 have modeled libration latitudes of **−5.55°** and **+0.53°**. The longitude and apparent size also change, so the Full Moon label alone leaves room for different views of its surface.

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CADENCE | Lunar libration</title>
+<link rel="stylesheet" href="style.css">
+<header><strong>CADENCE</strong><nav><a href="./">Quick search</a><a href="guides/">Explorers and guides</a><a href="guides/lunar.html#lunar-libration">Libration guide</a></nav></header>
+<main>
+<h1>How the Moon rocks in our view</h1>
+<p>Libration changes which parts of the Moon’s edge we can see. Compare the east–west and north–south tilt from Earth’s center, including at different Full Moons.</p>
+<section class="comparison">
+<form id="libration-form" class="controls">
+<label>Year <input id="libration-year" type="number" min="1900" max="2100" value="2026" required></label>
+<button id="libration-load" disabled>Show year</button>
+</form>
+<div class="controls">
+<label for="libration-day">Day of year</label>
+<input id="libration-day" type="range" min="0" max="364" value="0" disabled>
+<label>Jump to Full Moon <select id="libration-full" disabled></select></label>
+</div>
+<p id="libration-status" role="status">Loading the lunar ephemeris…</p>
+<canvas id="libration-chart" width="740" height="320" role="img" aria-label="Longitude and latitude of lunar libration in a 60-day window"></canvas>
+<p><span class="libration-longitude">Teal shows longitude</span> · <span class="libration-latitude">Gold shows latitude</span> · White marks the selected time.</p>
+<p><a href="https://svs.gsfc.nasa.gov/5587/">See NASA’s simulated view of the Moon</a></p>
+</section>
+</main>
+<script type="module" src="libration.js"></script>
+</html>
