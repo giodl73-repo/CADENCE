@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CADENCE | Reading two million years of climate</title>
+<link rel="stylesheet" href="style.css">
+<header><a href="index.html">CADENCE</a><nav><a href="compare.html">Ice ages</a><a href="climate-lab.html">Climate mechanisms</a><a href="guides/climate-records.html">Methods and sources</a><a href="guides/">All guides</a></nav></header>
+<main class="observatory">
+<h1>Reading two million years of climate</h1>
+<p>Choose a time window, compare an ice-volume proxy with Earth’s orbit, and inspect what changes when the data are averaged over centuries.</p>
+<p><a href="#timeline">Two million years</a> · <a href="#temperature">Glacial temperature</a> · <a href="#rates">Warming rates</a> · <a href="#sunlight">Annual sunlight</a> · <a href="#carbon">Mauna Loa CO₂</a></p>
+<section id="timeline" class="comparison">
+<h2>An ice record beside Earth’s orbit</h2>
+<p>The LR04 oxygen-isotope stack reflects both land ice and deep-water temperature. Its chronology includes orbital tuning. Treat agreement with the orbit as descriptive. <a href="?near=1200&amp;far=2000#timeline">Earlier 800 kyr</a> · <a href="?near=0&amp;far=800#timeline">Latest 800 kyr</a></p>
+<form id="timeline-form" aria-controls="timeline-results">
+<div class="quick-grid">
+<label>Younger limit (ka BP) <input type="number" name="near" value="0" min="0" max="1950" step="any" required></label>
+<label>Older limit (ka BP) <input type="number" name="far" value="2000" min="50" max="2000" step="any" required></label>
+<label>Orbital comparison <select name="field"><option value="tilt">Obliquity</option><option value="e">Eccentricity</option><option value="precession">Climatic precession</option><option value="june">June solstice flux at 65° N</option></select></label>
+</div>
+<button>Compare records</button> <span role="status">Loading…</span>
+</form>
+<div id="timeline-results" hidden>
+<p id="timeline-summary"></p>
+<h3>LR04 benthic δ¹⁸O (‰)</h3>
+<canvas id="isotope" width="900" height="340" aria-label="Benthic oxygen isotope stack, higher values upward. Age decreases toward the present."></canvas>
+<h3 id="orbit-title">Orbital solution</h3>
+<canvas id="orbit" width="900" height="340" aria-label="La2004 orbital variable on the same time axis"></canvas>
+<p>Tap either plot to inspect the nearest age. The slider moves one sample at a time. Spacing varies from 1 to 2.5 kyr.</p>
+<div class="controls"><label for="time-point">Move through the dated samples</label><input id="time-point" type="range" min="0" step="1" aria-describedby="inspection"></div>
+<p id="inspection" role="status"></p>
+<h3>How closely does a single rhythm fit?</h3>
+<p>Each row fits a separate sine and cosine after a linear trend. Percentages show variation accounted for beyond that trend. They cannot be added. A dash means fewer than two complete cycles fit the window.</p>
+<div class="table-scroll result-rows" tabindex="0" aria-label="Calculation results"><table><thead><tr><th>Trial period</th><th>LR04</th><th>Orbital variable</th></tr></thead><tbody id="fits"></tbody></table></div>
+<p><a id="climate-csv" download>Download the aligned records</a></p>
+</div>
+<p>One ka BP means a thousand years before 1950. The paths run from older to younger. <a href="compare.html">Inspect glacial terminations</a></p>
+<p><a href="guides/climate-records.html#q148">Can I follow the changing climate rhythms of the last two million years on one timeline?</a> · <a href="guides/climate-records.html#q141">What does the signed precession parameter in a Milankovitch plot measure?</a></p>
+</section>
+<section id="temperature" class="comparison">
+<h2>How cold, and where?</h2>
+<p>Separate a global reconstruction from a single Greenland ice core. Both dates below use thousands of years before 2000. The records have different reference temperatures. <a href="?record=greenland&amp;younger=12&amp;older=115#temperature">View the Greenland glacial interval</a></p>
+<form id="temperature-form" aria-controls="temperature-results">
+<div class="quick-grid">
+<label>Reconstruction <select name="record"><option value="global">Global · past 24 ka</option><option value="greenland">North Greenland · 10–120 ka</option></select></label>
+<label>Younger limit (ka before 2000) <input type="number" name="younger" value="0" min="0" max="119.9" step="any" required></label>
+<label>Older limit (ka before 2000) <input type="number" name="older" value="24" min="0.1" max="120" step="any" required></label>
+</div>
+<button>Compare temperatures</button> <span role="status">Loading…</span>
+</form>
+<div id="temperature-results" hidden>
+<p id="temperature-summary"></p>
+<canvas id="temperature-plot" width="900" height="340" aria-label="Temperature relative to the selected reconstruction’s reference interval in degrees Celsius"></canvas>
+<p id="temperature-rule"></p>
+<p><a id="temperature-csv" download>Download the displayed bins</a></p>
+</div>
+<p><a href="guides/climate-records.html#q145">How much did temperature fluctuate within the last glacial interval?</a></p>
+</section>
+<section id="rates" class="comparison">
+<h2>A fairer comparison of warming rates</h2>
+<p>Compare two adjacent, equal-width means in each global reconstruction. Move the younger edge of the deglacial pair. The Common Era pair always ends in 2000 CE.</p>
+<form id="rates-form" aria-controls="rates-results">
+<div class="quick-grid">
+<label>Width of each mean <select name="window"><option value="200">200 years</option><option value="400">400 years</option><option value="800">800 years</option></select></label>
+<label>Younger edge (years BP) <input type="number" name="edge" value="11600" min="10000" max="20000" step="200" required></label>
+<label>Instrumental fit length (years) <input type="number" name="length" value="50" min="20" max="146" required></label>
+</div>
+<button>Compare rates</button> <span role="status">Loading…</span>
+</form>
+<div id="rates-results" hidden>
+<p id="rate-rule"></p>
+<div class="table-scroll result-rows" tabindex="0" aria-label="Calculation results"><table><thead><tr><th>Record</th><th>Older mean</th><th>Younger mean</th><th>Median °C/century</th><th>Ensemble 2.5–97.5%</th></tr></thead><tbody id="rate-rows"></tbody></table></div>
+<canvas id="rate-plot" width="900" height="340" aria-label="Deglacial rate by younger edge. Gold point marks chosen window and horizontal line marks Common Era rate."></canvas>
+<p>Teal shows the median deglacial rate at each possible edge on this grid. Gold marks your choice. The dashed line is the Common Era median. Negative means cooling.</p>
+<p><a id="rates-csv" download>Download matched rates and ensemble limits</a></p>
+<h3>Recent thermometer and sea-surface record</h3>
+<p id="recent-summary"></p>
+<canvas id="giss-plot" width="900" height="340" aria-label="Annual GISTEMP temperature anomalies and fitted straight line"></canvas>
+<p>Gold is a line fitted to annual values. This record is too short for even one pair of 200-year means. Use it to examine the recent trend separately.</p>
+</div>
+<p><a href="guides/climate-records.html#q146">How does recent warming compare with the warming at the end of the last glaciation?</a></p>
+</section>
+<section id="sunlight" class="comparison">
+<h2>One or two sunlight peaks?</h2>
+<p>Count local maxima of daily mean top-of-atmosphere sunlight over a full orbit. Compare the same latitude and tilt with and without eccentricity.</p>
+<form id="sunlight-form" aria-controls="sunlight-results">
+<div class="quick-grid">
+<label>Latitude (° north) <input type="number" name="latitude" value="10" min="-40" max="40" step="0.1" required></label>
+<label>Tilt (°) <input type="number" name="tilt" value="23.44" min="15" max="35" step="any" required></label>
+<label>Eccentricity <input type="number" name="ecc" value="0.0167" min="0" max="0.1" step="any" required></label>
+<label>Earth perihelion longitude (°) <input type="number" name="peri" value="102.9" min="0" max="360" step="any" required></label>
+</div>
+<button>Scan latitudes</button> <span role="status">Loading…</span>
+</form>
+<div id="sunlight-results" hidden>
+<p id="sun-summary"></p>
+<canvas id="annual-flux" width="900" height="340" aria-label="Daily mean incoming sunlight versus solar longitude at the selected latitude"></canvas>
+<p>Teal is the chosen orbit and dashed gold the circular control. Circles mark peaks. Scan spacing is 0.1° latitude and 0.25° solar longitude. A weak second peak still counts.</p>
+<div class="table-scroll result-rows" tabindex="0" aria-label="Calculation results"><table><thead><tr><th>Orbit</th><th>Latitude band (° north)</th><th>Local maxima</th></tr></thead><tbody id="latitude-bands"></tbody></table></div>
+<p><a id="sun-csv" download>Download both sunlight curves</a></p>
+</div>
+<p>At solar longitude 0° the Sun crosses the March equinox. This model excludes clouds, albedo and heat storage.</p>
+<p><a href="guides/climate-records.html#q142">At which latitude does the annual sunlight curve change from two maxima to one?</a> · <a href="guides/climate-records.html#q143">Why does the distribution of continents between hemispheres matter for ice-sheet growth?</a></p>
+</section>
+<section id="carbon" class="comparison">
+<h2>The seasonal zigzag in atmospheric CO₂</h2>
+<p>Compare monthly means with NOAA’s seasonally adjusted series, then isolate their difference. One ppm is one part per million of dry air.</p>
+<form id="carbon-form" aria-controls="carbon-results">
+<div class="quick-grid">
+<label>First year <input type="number" name="first" value="2015" min="1958" max="2025" required></label>
+<label>Last year <input type="number" name="last" value="2025" min="1958" max="2025" required></label>
+</div>
+<button>Show CO₂ components</button> <span role="status">Loading…</span>
+</form>
+<div id="carbon-results" hidden>
+<p id="carbon-summary"></p>
+<canvas id="co2" width="900" height="340" aria-label="Atmospheric CO₂ monthly averages and deseasonalized series in parts per million"></canvas>
+<p>Monthly means are teal. Gold is the seasonally adjusted series. Below is monthly minus adjusted.</p>
+<canvas id="seasonal" width="900" height="340" aria-label="Seasonal CO₂ estimate in parts per million"></canvas>
+<p><a id="co2-csv" download>Download monthly values and differences</a></p>
+</div>
+<p>NOAA’s Mauna Loa series begins in March 1958. Measurements from Maunakea fill the interval from December 2022 through July 4, 2023 during the eruption interruption.</p>
+<p><a href="guides/climate-records.html#q150">Why does atmospheric carbon dioxide oscillate within the long-term Keeling curve?</a></p>
+</section>
+</main>
+<script type="module" src="climate-records.js"></script>
+</html>

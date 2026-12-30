@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CADENCE | Climate records on one clock</title>
+<link rel="stylesheet" href="style.css">
+<header><a href="index.html">CADENCE</a><nav><a href="deep-time.html">Deep Time Overlaps</a><a href="guides/climate-timeline.html">Methods and sources</a><a href="guides/">All guides</a></nav></header>
+<main class="observatory">
+<h1>Climate records on one clock</h1>
+<p>Compare observations from different papers in calendar years before 1950. Each series keeps its own vertical scale, location and dates. Local entries stay in this browser tab.</p>
+<p><a href="#records">Build a cited timeline</a></p>
+<section id="records" class="comparison">
+<h2>Build a cited timeline</h2>
+<p>Start with the seven illustrative rows or load the published example. Paste tab-separated rows from a spreadsheet or import a saved file. Download your work before leaving.</p>
+<div class="controls"><button type="button" id="use-caves">Load caves and glacial onsets</button><button type="button" id="use-demo">Restore illustration</button><label>Open TSV <input id="open-records" type="file" accept=".tsv,.txt"></label></div>
+<p role="status" id="open-status"></p>
+<form id="records-form" aria-controls="records-results">
+<label for="observations">Timeline TSV</label><textarea id="observations" class="record-input" rows="7" wrap="off" spellcheck="false" maxlength="2000000" required></textarea>
+<details><summary>Columns and age rules</summary><p>One series per name, proxy, region, scale (local, regional, global), unit and chronology. Use calendar years BP, younger first. Enter <b>range</b> for intervals or <b>year</b>, <b>DJF</b>, <b>MAM</b>, <b>JJA</b> or <b>SON</b> for equal bounds. Preserve the source’s season-year convention in chronology. Use NA for an event without a measured value. Cite each row.</p></details>
+<div class="quick-grid">
+<label>Connect points up to (years) <input name="gap" type="number" value="35" min="0" max="550000000" step="1" required></label>
+<label>Include within (years) <input name="margin" type="number" value="0" min="0" max="550000000" step="1" required></label>
+</div>
+<button>Plot records</button> <span role="status">Loading…</span>
+</form>
+<div id="records-results" hidden>
+<p id="records-summary"></p>
+<div id="closest-windows">
+<h3>How close can all the series get?</h3>
+<p>Choose one record per series. The first test allows any date inside each range. The second needs to cover the complete ranges. A short span alone cannot tell us why the events happened.</p>
+<p id="meet-summary"></p>
+<div class="controls"><button type="button" id="inspect-meet">Inspect closest dates</button><a id="meet-tsv">Save one row per series</a></div>
+<p id="cover-summary"></p>
+<div class="controls"><button type="button" id="inspect-cover">Inspect whole ranges</button><a id="cover-tsv">Save rows for whole ranges</a></div>
+<details><summary>How the windows work</summary><p>Span is older age minus younger age. A tie selects the most recent window and the first qualifying input row per series. Each download keeps these rows in the full editor format. Inspect sets the cursor and margin, rounding the margin up for odd spans. The table below shows every row intersecting that band. Age ranges from different studies may have different meanings.</p></details>
+</div>
+<div class="controls"><label for="focus">Age cursor</label><input type="range" id="focus" min="0" max="1" step="1" value="0"><button type="button" id="focus-play">Play</button></div><p id="focus-age" role="status"></p>
+<div id="profiles"></div><p>Older to younger, left to right. Bars show the stated age range. Diamonds show events without a value. The dashed line marks the selected age. Select any chart to move the cursor.</p>
+<h3>At this age</h3>
+<div class="table-scroll result-rows reader-results" tabindex="0" aria-label="Calculation results"><table><thead><tr><th>Series</th><th>Proxy</th><th>Area</th><th>Ages BP</th><th>Precision</th><th>Value</th><th>Chronology</th><th>Source</th></tr></thead><tbody id="selected-records"></tbody></table></div>
+<p><a id="timeline-tsv">Save full timeline TSV</a> · <a id="transfer-tsv">Save Deep Time TSV</a> · <a href="plot_cadence.m" download>MATLAB plotting function</a></p>
+<p>For a joint search, load the Deep Time TSV under custom records in <a href="deep-time.html">Deep Time Overlaps</a>. Seasons travel in the source column at whole-year precision. Use the full timeline TSV to reopen the editor.</p>
+</div>
+<p>A shared link saves the gap and margin. For built-in examples it also saves the example and age cursor. Save edited or imported rows as a TSV to keep them. The published example uses <a href="guides/deep-time.html#cave-records">cave extrema</a> and <a href="guides/deep-time.html#glacial-termination-onsets">termination onsets</a>.</p>
+<p><a href="guides/climate-timeline.html#q249">How can I plot several paleoclimate series on a shared time axis with alternating vertical scales in MATLAB?</a> · <a href="guides/climate-timeline.html#q280">Can I build a cited timeline from papers that give individual years, seasons and broad age ranges for different regions?</a></p>
+</section>
+</main>
+<script type="module" src="climate-timeline.js"></script>
+</html>

@@ -1,7 +1,9 @@
 // Each series contributes the union of calendar days on which a comparison
 // window can end. For timeline matches, also require a record at the end date.
 export function matchingEnds(series, width, guaranteed, first, last, witnessed = true) {
-  if (series.length < 2 || first > last) return [];
+  // A single fixed series can constrain a second series whose time offset
+  // is being tested separately. Ordinary searches still require two.
+  if (!series.length || (witnessed && series.length < 2) || first > last) return [];
   const changes = new Map();
   const witnesses = [];
   function contribute(intervals) {
@@ -45,4 +47,25 @@ export function matchingEnds(series, width, guaranteed, first, last, witnessed =
     active += change;
   }
   return result;
+}
+
+// Reuse the timeline's interval sweep. A month or an uncertain historical
+// date can share a window with thousands of exact dates. Searching the whole
+// archive again for each possible end would be quadratic for a missing match.
+export function latestRange(series, cutoff, width, guaranteed) {
+  if (series.some(records => !records.length)) return null;
+  const end = matchingEnds(series, width, guaranteed, -Infinity, cutoff).at(-1)?.[1];
+  if (end === undefined) return null;
+  const start = end - width;
+  const group = series.map(records => {
+    let best;
+    for (const item of records) {
+      const eligible = guaranteed ? item.startDay >= start && item.day <= end
+        : item.startDay <= end && item.day >= start;
+      if (eligible && (!best || item.day > best.day)) best = item;
+    }
+    return best;
+  });
+  const first = Math.min(...group.map(item => guaranteed ? item.startDay : Math.min(end, item.day)));
+  return { group, first, last: end };
 }

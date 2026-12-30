@@ -4,6 +4,8 @@ import { dayToIso, mayaSource, roundDays, roundPattern } from "./maya-calendar.j
 import { updateTimeline } from "./overlap-timeline.js";
 import { loadEphemeris } from "./ephemeris.js";
 import { findLatest, formatDay, parseDay, readEvents } from "./overlap-events.js";
+import { archiveEvents, restoreCredits, selectedCredits } from "./overlap-credits.js";
+import { latestRange } from "./overlap-windows.js";
 
 const get = id => document.getElementById(id);
 const dayMs = 86400000;
@@ -19,12 +21,43 @@ const previous = get("previous-overlap");
 const chosen = new Set(["New Moon", "Earth perihelion", "Jupiter opposition"]);
 const query = new URLSearchParams(globalThis.location?.search);
 let snapshot;
+let liveCatalog;
+let replayCredits;
 let replaySnapshot;
 let replaying = false;
 let customInputs = [];
 let initializing = true;
 const selectedReport = reports.find(report => report.id === query.get("report"));
 const savedChoices = query.getAll("event");
+// Start independent downloads together, then merge them in the original order.
+// Optional archives are requested only for links that actually use them.
+const pending = new Map();
+const initialFiles = ["data/catalog.json", "data/sky-history.tsv", "data/cadence-history.tsv",
+  "data/omni-sector-shifts.tsv", "cadence.wasm"];
+if (query.get("modeled") === "1") initialFiles.push("data/modeled-events.tsv");
+if (query.get("ocean") === "m6") initialFiles.push("data/m6-westward-months.tsv");
+if (query.has("marsUse")) initialFiles.push("data/mars-crossings.json");
+if (selectedReport || query.get("deep") === "1") initialFiles.push("data/eclipses-five-millennia.tsv");
+for (const path of initialFiles) pending.set(path, fetch(path).catch(() => null));
+
+async function sourceFile(path) {
+  const request = pending.get(path) ?? fetch(path);
+  pending.delete(path); // A retry after failure must make a fresh request.
+  const response = await request;
+  if (!response?.ok) throw new Error("Could not load " + path);
+  return response;
+}
+
+async function loadArchive(file) {
+  const response = await sourceFile("data/" + file);
+  try {
+    return await archiveEvents(file, response, liveCatalog);
+  } catch (error) {
+    get("archive-warning").textContent = "Could not verify or read " + file + ". Reload this page before using that archive.";
+    throw error;
+  }
+}
+
 let deepLoaded = false;
 let modeledLoaded = false;
 let events = skyEvents.map(record => {
@@ -32,33 +65,13 @@ let events = skyEvents.map(record => {
   return { ...record, day, startDay: day, startDate: record.date };
 });
 
-function findLatestRange(records, selected, cutoffDay, window, guaranteed) {
-  const byType = new Map([...selected].map(name => [name, []]));
-  const endDates = new Set([cutoffDay]);
-  for (const item of records) {
-    if (!byType.has(item.event) || item.startDay > cutoffDay ||
-        (guaranteed && item.day > cutoffDay)) continue;
-    byType.get(item.event).push(item);
-    endDates.add(Math.min(cutoffDay, item.day));
-    if (!guaranteed) endDates.add(Math.min(cutoffDay, item.day + window));
-  }
-  const series = [...byType.values()];
-  for (const entries of series) entries.sort((a, b) => b.day - a.day);
-  for (const end of [...endDates].sort((a, b) => b - a)) {
-    const start = end - window;
-    const group = series.map(entries => entries.find(item => guaranteed
-      ? item.startDay >= start && item.day <= end
-      : item.startDay <= end && item.day >= start));
-    if (group.some(item => !item)) continue;
-    if (!guaranteed && !group.some(item => item.startDay <= end && item.day >= end)) continue;
-    const first = Math.min(...group.map(item => guaranteed ? item.startDay : Math.min(end, item.day)));
-    const last = guaranteed ? Math.max(...group.map(item => item.day)) : end;
-    return { group, first, last };
-  }
-  return null;
-}
-
 const lowerDay = () => lowerDate.value.trim() ? parseDay(lowerDate.value.trim()) : -Infinity;
+
+function resultPart(text) {
+  const span = document.createElement("span");
+  span.textContent = text;
+  return span;
+}
 
 function render() {
   if (initializing) return;
@@ -78,7 +91,7 @@ function render() {
   if (!replaying && snapshot) saved.set("catalog", snapshot);
   get("overlap-share").href = "overlap.html?" + saved;
   get("baseline-result").textContent = "";
-  renderCoverage();
+  const missing = renderCoverage();
   const end = parseDay(cutoff.value.trim());
   const start = lowerDay();
   const window = tolerance.valueAsNumber;
@@ -89,35 +102,40 @@ function render() {
   }
   if (!Number.isFinite(end) || !(start <= end) || !Number.isSafeInteger(window) || window < 0) {
     updateTimeline(null);
-    result.textContent = "Enter a valid UTC date range and a nonnegative whole number of days.";
+    result.textContent = "Enter a valid calendar date range and a nonnegative whole number of days.";
     return;
   }
   const names = [...chosen];
   const byName = new Map(names.map(name => [name, []]));
   const guaranteed = certainty.value === "guaranteed";
   for (const item of events) {
-    if (item.day < start || (guaranteed && item.startDay < start)) continue;
+    if (item.day < start || item.startDay > end || (guaranteed && item.startDay < start)) continue;
+    // Clip the search geometry only. A monthly average stays a range even
+    // when only its final day falls within the user's search bounds.
     byName.get(item.event)?.push(item.startDay < start
-      ? { ...item, startDay: start, startDate: formatDay(start) } : item);
+      ? { ...item, startDay: start } : item);
   }
   const series = [...byName.values()];
-  const uncertain = series.some(records => records.some(item => item.startDay !== item.day));
-  const scoped = series.flat();
-  const range = uncertain ? findLatestRange(scoped, chosen, end, window, guaranteed) : null;
-  const group = uncertain ? range?.group ?? [] : findLatest(scoped, chosen, end, window);
+  const uncertain = series.some(records => records.some(item => item.startDate !== item.date));
+  const range = uncertain ? latestRange(series, end, window, guaranteed) : null;
+  const group = uncertain ? range?.group ?? [] : findLatest(series.flat(), chosen, end, window);
   const first = range?.first ?? group[0]?.day;
   const last = range?.last ?? group.at(-1)?.day;
   updateTimeline({
-    series: series.map(records => records.filter(item => item.startDay <= end)),
+    series,
     names, cutoff: end, tolerance: window, guaranteed: certainty.value === "guaranteed",
     latest: group.length ? { first, last } : null, formatDay,
   });
   if (!group.length) {
-    result.textContent = "No matching window in the loaded dates. Try a wider window or add records.";
+    result.textContent = missing.length
+      ? "No records loaded for " + missing.join(", ") + ". Check the archives or import those dates."
+      : "No matching window in the loaded dates. Try a wider window or add records.";
     return;
   }
   const prefix = uncertain ? (certainty.value === "guaranteed" ? "Guaranteed: " : "Possible: ") : "";
-  result.textContent = `${prefix}${formatDay(first)} to ${formatDay(last)} · ${last - first} calendar days`;
+  const unit = last - first === 1 ? "day" : "days";
+  result.replaceChildren(prefix, resultPart(formatDay(first)), " to ", resultPart(formatDay(last)),
+    " · ", resultPart(`${last - first} calendar ${unit}`));
   previous.disabled = last <= Math.max(-100000000, start);
   if (!previous.disabled) previous.dataset.cutoff = formatDay(last - 1);
   for (const item of group) {
@@ -198,6 +216,38 @@ function renderCoverage() {
     return row;
   });
   get("event-coverage").replaceChildren(...rows);
+  const sameEvent = liveCatalog?.calendarChecks?.some(check =>
+    chosen.has(check.reference) && check.alternatives.some(event => chosen.has(event))) ||
+    (chosen.has("Solar eclipse (five-millennium model)") && reports.some(row => chosen.has(row.event)));
+  get("event-counterparts").hidden = replaying || !sameEvent;
+  const credits = selectedCredits(replaying ? replayCredits : liveCatalog, [...dates.values()].flat());
+  const notes = get("selection-credits");
+  notes.replaceChildren();
+  let counted = 0;
+  for (const dataset of credits?.datasets ?? []) {
+    const item = document.createElement("li");
+    const count = dataset.rows.reduce((n, [start, end]) => n + end - start + 1, 0);
+    counted += count;
+    const label = document.createElement(replaying ? "span" : "a");
+    label.textContent = dataset.file;
+    if (!replaying) label.href = "sources/?" + new URLSearchParams({ q: dataset.file });
+    const providers = new Set(credits.series.filter(row => row.file === dataset.file)
+      .flatMap(row => [row.origin, ...(row.additionalOrigins ?? [])]));
+    item.append(label, " · " + count.toLocaleString("en-US") + (count === 1 ? " row" : " rows"));
+    for (const key of providers) {
+      const source = credits.origins[key];
+      const text = document.createElement("div");
+      text.textContent = source.credit + " · " + source.basis;
+      item.append(text);
+    }
+    notes.append(item);
+  }
+  const other = [...dates.values()].reduce((n, entries) => n + entries.length, 0) - counted;
+  get("other-sources").textContent = other
+    ? `${other.toLocaleString("en-US")} selected ${other === 1 ? "row has" : "rows have"} individual source labels only. Check imports, calculations and starter dates separately.`
+    : "";
+  get("credit-details").hidden = !counted && !other;
+  return [...dates.keys()].filter(name => !dates.get(name).length);
 }
 
 function renderOptions() {
@@ -260,11 +310,11 @@ renderOptions();
 render();
 
 try {
-  const response = await fetch("data/catalog.json");
-  if (!response.ok) throw new Error();
+  const response = await sourceFile("data/catalog.json");
   const catalog = await response.json();
   if (!/^[a-f0-9]{64}$/.test(catalog.snapshot)) throw new Error();
   snapshot = catalog.snapshot;
+  if (catalog.schema === 2) liveCatalog = catalog;
   const savedSnapshot = query.get("catalog");
   get("overlap-snapshot").textContent = savedSnapshot && savedSnapshot !== snapshot
     ? "This link used a different dataset snapshot. Results use the current data."
@@ -276,15 +326,13 @@ try {
 
 async function loadHistory() {
   try {
-    const response = await fetch("data/sky-history.tsv");
-    if (!response.ok) throw new Error();
-    const history = readEvents(await response.text());
+    const history = await loadArchive("sky-history.tsv");
     const archiveKeys = new Set(history.map(item => item.event + "\t" + item.date));
     const local = events.filter(item => !archiveKeys.has(item.event + "\t" + item.date));
     events = [...history, ...local];
     renderOptions();
     render();
-    get("event-history").textContent = "History loaded. USNO Moon phases and seasons cover 2001–2026. NASA eclipse dates cover 2001–2100, including predictions.";
+    get("event-history").textContent = "History loaded. USNO Moon phases and seasons cover 2001–2026. NASA eclipse dates cover 2001–2100, including predictions. NAOJ supplies nine planetary dates in 2026.";
   } catch {
     get("event-history").textContent = "The history archive could not load. The 2026 starter dates and local imports are available.";
   }
@@ -297,9 +345,7 @@ await Promise.all([
   ["omni-sector-shifts.tsv", "2023–2025 OMNI sector shift"],
 ].map(async ([file, label]) => {
   try {
-    const response = await fetch("data/" + file);
-    if (!response.ok) throw new Error();
-    events.push(...readEvents(await response.text()));
+    events.push(...await loadArchive(file));
     get("event-history").textContent += ` ${label} dates loaded.`;
   } catch {
     get("event-history").textContent += ` ${label} dates could not load.`;
@@ -323,9 +369,7 @@ async function loadAncientEclipses() {
   loadAncient.disabled = true;
   status.textContent = "Loading NASA’s calculated eclipse dates…";
   try {
-    const response = await fetch("data/eclipses-five-millennia.tsv");
-    if (!response.ok) throw new Error();
-    const archive = readEvents(await response.text());
+    const archive = await loadArchive("eclipses-five-millennia.tsv");
     if (replaying) return;
     events.push(...archive);
     deepLoaded = true;
@@ -364,8 +408,7 @@ if (skyLabel && skyLabel.length <= 100) {
 }
 
 try {
-  const response = await fetch("cadence.wasm");
-  if (!response.ok) throw new Error();
+  const response = await sourceFile("cadence.wasm");
   const { instance } = await WebAssembly.instantiate(await response.arrayBuffer());
   if (query.get("maya") === "round") {
     try {
@@ -510,9 +553,7 @@ async function loadModeledEvents() {
   loadModeled.disabled = true;
   status.textContent = "Loading the modeled event archive…";
   try {
-    const response = await fetch("data/modeled-events.tsv");
-    if (!response.ok) throw new Error();
-    const records = readEvents(await response.text());
+    const records = await loadArchive("modeled-events.tsv");
     if (replaying) return;
     events.push(...records);
     modeledLoaded = true;
@@ -528,13 +569,28 @@ loadModeled.addEventListener("click", loadModeledEvents);
 if (query.get("modeled") === "1") await loadModeledEvents();
 if (query.get("ocean") === "m6") {
   try {
-    const response = await fetch("data/m6-westward-months.tsv");
-    if (!response.ok) throw new Error("Ocean archive unavailable.");
-    const rows = readEvents(await response.text());
+    const rows = await loadArchive("m6-westward-months.tsv");
     events.push(...rows);
     get("event-import").textContent = `Added ${rows.length} strong westward months from the M6 mooring example.`;
   } catch {
     get("event-import").textContent = "The M6 mooring example could not load.";
+  }
+}
+if (query.has("marsUse")) {
+  const file = "mars-crossings.json";
+  try {
+    const { crossingSelection } = await import("./mars-crossings-model.js");
+    const input = liveCatalog?.datasets?.find(row => row.file === file);
+    if (!input) throw Error("The Mars crossing catalog is unavailable.");
+    const response = await sourceFile("data/" + file);
+    const rows = await archiveEvents(file, response, liveCatalog, text => crossingSelection(JSON.parse(text), query));
+    const [origin, ...additionalOrigins] = input.origins;
+    liveCatalog.series.push({ event: rows[0].event, file, clock: input.clock, kind: input.kind, origin, additionalOrigins });
+    events.push(...rows);
+    get("event-import").textContent = "Loaded " + rows.length + " Mars crossing dates on the TDB clock. " +
+      "Near midnight the calendar day can differ from Universal Time.";
+  } catch (error) {
+    get("archive-warning").textContent = "Mars crossing dates unavailable. " + error.message;
   }
 }
 if (query.get("transfer") === "polar") {
@@ -563,6 +619,7 @@ initializing = false;
 renderOptions();
 render();
 get("overlap-baseline").disabled = false;
+if (query.has("marsUse") && location.hash === "#event-result") result.scrollIntoView();
 
 const bundleStatus = get("overlap-bundle-status");
 get("download-overlap-bundle").addEventListener("click", () => {
@@ -571,6 +628,7 @@ get("download-overlap-bundle").addEventListener("click", () => {
     bundleStatus.textContent = "Choose at least two events and enter a valid cutoff and span.";
     return;
   }
+  const selected = events.filter(record => chosen.has(record.event));
   const bundle = {
     schema: 1,
     snapshot: (replaying ? replaySnapshot : snapshot) ?? null,
@@ -579,7 +637,8 @@ get("download-overlap-bundle").addEventListener("click", () => {
     ...(lowerDate.value.trim() && { after: lowerDate.value.trim() }),
     days: tolerance.valueAsNumber,
     certainty: certainty.value,
-    eventTable: ["event\tstart\tend\tsource", ...events.filter(record => chosen.has(record.event))
+    credits: selectedCredits(replaying ? replayCredits : liveCatalog, selected),
+    eventTable: ["event\tstart\tend\tsource", ...selected
       .map(record => [record.event, record.startDate, record.date, record.source].join("\t"))].join("\n"),
     customInputs,
   };
@@ -615,6 +674,8 @@ get("open-overlap-bundle").addEventListener("change", async event => {
     if (records.some(record => !bundle.selection.includes(record.event))) {
       throw new Error("Bundle includes records outside its event selection.");
     }
+    restoreCredits(bundle.credits, records);
+    replayCredits = bundle.credits;
     events = records;
     customInputs = bundle.customInputs;
     replaySnapshot = bundle.snapshot;
@@ -627,6 +688,10 @@ get("open-overlap-bundle").addEventListener("change", async event => {
     certainty.value = bundle.certainty;
     filter.value = "";
     get("overlap-share").hidden = true;
+    get("archive-warning").textContent = "";
+    get("overlap-snapshot").textContent = bundle.credits
+      ? "Credits are from the imported bundle and have not been independently verified."
+      : "This bundle has no archive credits. View the source labels on its records.";
     for (const id of ["event-file", "load-ancient-eclipses", "load-modeled-events"]) get(id).disabled = true;
     bundleStatus.textContent = `Replaying ${records.length} embedded records from ${bundle.snapshot?.slice(0, 12) ?? "an unidentified snapshot"}. Reload the page to return to the live catalog.`;
     renderOptions();

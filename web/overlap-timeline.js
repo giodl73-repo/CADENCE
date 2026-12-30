@@ -44,7 +44,14 @@ function plot() {
   const first = scale.value === "all" ? firstLoaded : Math.max(firstIsoDay, last - span + 1);
   const width = canvas.clientWidth;
   if (width <= 0) return;
-  const height = 64 + series.length * 44;
+  // Measure the same rows the reader sees. Narrow displays and long names
+  // need several lines, so a fixed row height puts dates beside the wrong name.
+  const top = labels.getBoundingClientRect().top;
+  const tracks = Array.from(labels.children, element => {
+    const rect = element.getBoundingClientRect();
+    return { top: rect.top - top, height: rect.height };
+  });
+  const height = Math.ceil(labels.getBoundingClientRect().height) + 16;
   const dpr = Math.min(2, window.devicePixelRatio || 1);
   canvas.style.height = height + "px";
   canvas.width = Math.round(width * dpr);
@@ -55,13 +62,13 @@ function plot() {
   const x = day => left + (day - first) / (last - first + 1) * (right - left);
   const matching = matchingEnds(series, tolerance, guaranteed, first, last);
   const preferred = Math.min(last, Math.max(first, latest?.last ?? last));
-  view = { first, last, x, left, right, height, matching };
+  view = { first, last, x, left, right, height, matching, tracks };
   cursor.min = String(first);
   cursor.max = String(last);
   cursor.value = String(preferred);
   earlier.disabled = scale.value === "all" || last <= minimumEnd;
   later.disabled = scale.value === "all" || last >= cutoff;
-  get("timeline-dates").textContent = formatDay(first) + " to " + formatDay(last) + " · UTC calendar dates";
+  get("timeline-dates").textContent = formatDay(first) + " to " + formatDay(last) + " · Calendar dates";
   const count = matching.reduce((sum, [a, b]) => sum + b - a + 1, 0);
   get("timeline-count").textContent = count.toLocaleString() + (count === 1 ? " matching end date" : " matching end dates") + " in view. Nearby matches can share events.";
   draw();
@@ -69,7 +76,7 @@ function plot() {
 
 function draw() {
   const { series, latest, names, formatDay } = data;
-  const { first, last, x, left, right, height, matching } = view;
+  const { first, last, x, left, right, height, matching, tracks } = view;
   const selected = cursor.valueAsNumber;
   const mid = day => (x(day) + x(day + 1)) / 2;
   const width = right + left;
@@ -82,7 +89,7 @@ function draw() {
   context.clip();
   for (let index = 0; index < series.length; index++) {
     context.fillStyle = index % 2 ? "#112432" : "#162b3c";
-    context.fillRect(left, 48 + index * 44, right - left, 42);
+    context.fillRect(left, tracks[index].top, right - left, tracks[index].height - 2);
   }
   for (const [start, end] of matching) {
     const pixels = Math.max(1, x(end + 1) - x(start));
@@ -99,16 +106,15 @@ function draw() {
   }
   const found = new Map();
   for (const [index, records] of series.entries()) {
-    const y = 70 + index * 44;
+    const y = tracks[index].top + tracks[index].height / 2;
     context.fillStyle = colors[index % colors.length];
-    for (const { startDay, day } of records) {
+    for (const { startDay, day, startDate, date } of records) {
       if (startDay > last || day < first) continue;
       if (startDay <= selected && selected <= day) {
-        const date = startDay === day ? formatDay(day) : formatDay(startDay) + " to " + formatDay(day);
         if (!found.has(index)) found.set(index, new Set());
-        found.get(index).add(date);
+        found.get(index).add(startDate === date ? date : startDate + " to " + date);
       }
-      if (startDay === day) {
+      if (startDate === date) {
         const pixel = mid(day);
         context.fillRect(pixel - 1.25, y - 5, 2.5, 10);
       } else {
@@ -123,11 +129,12 @@ function draw() {
   context.fillRect(mid(selected), 24, 1, bottom - 24);
   context.restore();
   context.fillStyle = "#aabecb";
-  const ticks = Math.min(last - first, Math.max(1, Math.floor(width / 120)));
+  const labelSpace = context.measureText(formatDay(first)).width + context.measureText(formatDay(last)).width;
+  const ticks = labelSpace + 8 > right - left ? 0 : Math.min(last - first, Math.max(1, Math.floor(width / 120)));
   for (let index = 0; index <= ticks; index++) {
     const day = ticks ? first + Math.round((last - first) * index / ticks) : first;
-    context.textAlign = index === 0 ? "left" : index === ticks ? "right" : "center";
-    context.fillText(formatDay(day), mid(day), 19);
+    context.textAlign = !ticks ? "center" : index === 0 ? "left" : index === ticks ? "right" : "center";
+    context.fillText(formatDay(day), !ticks ? width / 2 : index === 0 ? left : index === ticks ? right : mid(day), 19);
   }
   const match = matching.some(([start, end]) => selected >= start && selected <= end);
   const details = [...found].map(([index, dates]) => names[index] + " (" + [...dates].join(", ") + ")");
@@ -164,4 +171,6 @@ get("timeline-use-date").addEventListener("click", () => {
   cutoff.value = data.formatDay(cursor.valueAsNumber);
   cutoff.dispatchEvent(new Event("input"));
 });
-new ResizeObserver(plot).observe(canvas);
+const bounds = new ResizeObserver(plot);
+bounds.observe(canvas);
+bounds.observe(labels);

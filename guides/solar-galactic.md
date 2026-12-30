@@ -1,5 +1,7 @@
 # Solar motion and Galactic magnetic boundaries
 
+[Count how often the barycenter lies outside the visible Sun](../solar-motion.html#radius), compare [two projections of the Sun’s velocity](../solar-motion.html#doppler) or read the [reference-frame guide](star-questions.md#q88).
+
 | Topic | What to track | Evidence and CADENCE coverage |
 |---|---|---|
 | Solar barycentric motion | Sun-center position relative to the Solar System barycenter | The trajectory view animates monthly JPL Horizons vectors from January 1750 through January 2030. |

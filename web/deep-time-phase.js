@@ -6,7 +6,7 @@ const gridSelect = get("deep-phase-grid");
 const input = get("deep-phase-age");
 const chart = get("deep-phase-chart").getContext("2d");
 const status = get("deep-phase-info");
-const format = new Intl.NumberFormat("en", { maximumFractionDigits: 3 });
+const format = new Intl.NumberFormat("en", { maximumFractionDigits: 6 });
 let entries = [];
 let variants = [];
 

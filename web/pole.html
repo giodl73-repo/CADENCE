@@ -7,6 +7,7 @@
 <header><strong>CADENCE</strong><nav><a href="./">Earth explorer</a><a href="guides/precessions.html">Precession guide</a></nav></header>
 <main>
 <h1>Earth's orbital pole</h1>
+<p>For changes in Earth’s magnetic field, see the separate <a href="#reversals">polarity timeline</a>.</p>
 <p>Follow the changing orientation of the Earth–Moon barycenter's orbit in La2010a, relative to the Solar System's invariant plane.</p>
 <section>
 <h2>Explore La2010a</h2>
@@ -94,7 +95,25 @@
 <canvas id="lod-spectrum" width="880" height="290" role="img" aria-label="Fortnightly and monthly length-of-day spectra on the same power scale" hidden></canvas>
 <p>The two panels use a common power scale. <a href="guides/precessions.html#measuring-length-of-day">Method and benchmark</a></p>
 </section>
+<section id="reversals" class="comparison">
+<h2>Do magnetic reversals follow a regular interval?</h2>
+<p>These bands represent the inferred polarity of Earth’s magnetic field. The magnetic and orbital poles describe different phenomena. Teal shows normal polarity, gold reversed. Time increases into the past.</p>
+<form class="controls" id="polarity" aria-controls="polarity-results">
+<label>Look back <select name="lookback" required><option value="3000">3 million years</option><option value="5000">5 million years</option><option value="10000" selected>10 million years</option></select></label>
+<button>Measure gaps</button> <span role="status"></span>
+</form>
+<div id="polarity-results" hidden>
+<p id="gap-stats" role="status"></p>
+<canvas width="900" height="158" id="polarity-strip" aria-label="Duration of normal and reversed polarity intervals in millions of years"></canvas>
+<details><summary>Polarity ages and durations</summary>
+<div class="table-scroll result-rows" tabindex="0" aria-label="Magnetic polarity intervals">
+<table><thead><tr><th>Polarity</th><th>Younger edge (kyr)</th><th>Older edge (kyr)</th><th>Visible duration (kyr)</th></tr></thead><tbody id="polarity-rows"></tbody></table>
+</div></details>
+</div>
+<p>Illustration using the 1995 Cande and Kent chronology. Gaps exclude the two incomplete edge intervals and omit cryptochrons. Ages are rounded and chronology dependent. <a href="guides/sky-history.html#q62">Reversal data and orbital hypotheses</a>.</p>
+</section>
 </main>
+<script type="module" src="polarity.js"></script>
 <script type="module" src="pole.js"></script>
 <script type="module" src="polar-motion.js"></script>
 </html>

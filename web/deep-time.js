@@ -1,248 +1,367 @@
-import { geology } from "./deep-time-data.js";
-import { galacticEventLabels as modelTypes } from "./galactic-events.js";
-import { formatAge, modelEvents, modelGrid, shiftedBaseline, supportBands, survey, tick } from "./deep-time-search.js";
-import { setPhaseMap } from "./deep-time-phase.js";
+import { ageQuery, alternativeBounds, alternativeChronology, defaults, loadAgeSources, presetSelection, presets, readAges, sunlightMeasures, validateOptions } from "./deep-time-data.js";
+import { ageCredits, makeBundle, restoreBundle } from "./deep-time-bundle.js";
+import { compareAges, matchingRecords, minimumSpan, shiftedBaseline } from "./deep-time-search.js";
+import { clearResults, showDirections, showGlacialStudy, showOffsets, showResults, sourceList } from "./deep-time-view.js";
+import { glacialCsv, glacialStudy, isOnset, lagCsv } from "./glacial-chronology.js";
+import { directionCsv, directionFields, directionStudy } from "./deep-time-directions.js";
+import { trialPanel } from "./glacial-trials-view.js";
+import { omissionPanel } from "./deep-time-omission-view.js";
 
 const get = id => document.getElementById(id);
-const context = get("deep-chart").getContext("2d");
-const query = new URLSearchParams(location.search);
-const fields = ["younger", "older", "width", "rule", "radial", "vertical", "phase"];
-const selected = new Set(query.has("event") ? query.getAll("event").filter(Boolean) : ["chicxulub", "kpg", "deccan"]);
-const catalogue = new Map(Object.entries(geology));
-const palette = ["#9be0d6", "#a6bfff", "#edbdf2", "#b7d89a", "#f4b989"];
-const label = id => modelTypes[id] ?? catalogue.get(id)?.label ?? id;
-const read = name => get("deep-" + name).valueAsNumber;
-let lastComparison;
-
-for (const name of fields) {
-  const field = get("deep-" + name);
-  if (query.has(name)) field.value = query.get(name);
-  field.addEventListener("input", render);
+const params = new URLSearchParams(location.search);
+const showOmissions = omissionPanel(params, download, ids => {
+  if (!ids.includes(movingSeries)) movingSeries = undefined;
+  setSelected(ids);
+  get("deep-result").focus();
+});
+const live = await loadAgeSources();
+const { catalog } = live;
+const fields = Object.keys(defaults);
+const example = params.get("example");
+const initial = presetSelection(Object.hasOwn(presets, example) ? example : "earth", params);
+const selected = new Set(params.has("event") ? params.getAll("event").filter(Boolean) :
+  example && !Object.hasOwn(presets, example) ? [] : initial.ids);
+let comparison;
+let credits;
+let baseline;
+let offsets;
+let movingSeries = params.get("move");
+let savedMovingSeries;
+let replay;
+let savedLive;
+let previousSources;
+const directions = get("deep-directions");
+let study;
+let glacial;
+function inspectOffset(kyr) {
+  const slider = get("deep-lag");
+  if (!Number.isInteger(kyr) || kyr < Number(slider.min) || kyr > Number(slider.max) ||
+      get("deep-onsets").hidden || get("deep-lag-controls").hidden) return;
+  get("deep-lags").open = true;
+  slider.value = kyr;
+  slider.dispatchEvent(new Event("input"));
 }
 
-function ageRecord([name, younger, older, source]) {
-  return { name, startDay: tick(older), day: tick(younger), source };
+const updateTrials = trialPanel(live, (ids, stay, lag) => {
+  movingSeries = ids.at(-1);
+  setSelected(ids);
+  if (!stay) inspectOffset(lag);
+  const target = get(stay ? "deep-trials" : "deep-lags");
+  target.scrollIntoView({ block: "start" });
+  if (stay) get("deep-trials").querySelector("summary").focus({ preventScroll: true });
+  else get("deep-lag").focus({ preventScroll: true });
+}, download);
+
+function inputValues() {
+  return Object.fromEntries(fields.map(key => [key, get("deep-" + key).value]));
 }
 
-function renderOptions() {
-  const options = [...catalogue.keys(), ...Object.keys(modelTypes)];
-  for (const id of selected) if (!options.includes(id)) options.push(id);
-  get("deep-options").replaceChildren(...options.map(id => {
-    const text = document.createElement("label");
-    const control = document.createElement("input");
-    control.type = "checkbox";
-    control.checked = selected.has(id);
-    control.addEventListener("change", () => {
-      if (control.checked) selected.add(id);
-      else selected.delete(id);
-      render();
-    });
-    text.append(control, " " + label(id));
-    return text;
-  }));
+function setFields(values) {
+  for (const key of fields) get("deep-" + key).value = values[key] ?? defaults[key];
 }
 
-function preset(ids, younger, older, width) {
+function selection() {
+  return replay ? replay.comparison.series : Array.from(selected, id => live.groups.get(id)).filter(Boolean);
+}
+
+function setSelected(ids) {
   selected.clear();
   for (const id of ids) selected.add(id);
-  for (const [name, value] of Object.entries({ younger, older, width, rule: "possible" })) get("deep-" + name).value = value;
   renderOptions();
   render();
 }
 
-get("deep-earth").addEventListener("click", () => preset(["chicxulub", "kpg", "deccan"], 65, 67, 0.02));
-get("deep-galactic").addEventListener("click", () => preset(["plane", "inner", "extinction"], 220, 280, 10));
-get("deep-cloud").addEventListener("click", () => preset(["lynx", "iron60", "northernIce"], 0.5, 3.5, 0));
-get("deep-cloud-mpt").addEventListener("click", () => preset(["lynx", "mpt"], 0.5, 3.5, 0));
+function switchSeries(ids) {
+  const index = [...selected].indexOf(movingSeries);
+  if (index !== -1) movingSeries = ids[index];
+  setSelected(ids);
+  get("deep-result").focus();
+}
 
-const bandText = (first, last) => first === last ? formatAge(first) : formatAge(first) + "–" + formatAge(last);
+function solarChoices(onset) {
+  const choices = get("deep-solar-choices");
+  const select = get("deep-solar-measure");
+  choices.hidden = true;
+  if (replay) return;
+  const measures = [
+    ["Precession low and tilt high", presets.terminations[0].slice(0, 2)],
+    ...sunlightMeasures.map(([id, label]) => [label + " · high", [id + "High"]]),
+    ...sunlightMeasures.map(([id, label]) => [label + " · low", [id + "Low"]]),
+  ].filter(([, ids]) => ids.every(id => live.groups.has(id)));
+  const active = measures.findIndex(([, ids]) => ids.length + 1 === selected.size && ids.every(id => selected.has(id)));
+  if (active === -1) return;
+  select.replaceChildren(...measures.map(([label, ids]) => new Option(label, ids[0])));
+  select.selectedIndex = active;
+  select.onchange = () => {
+    const ids = measures[select.selectedIndex][1];
+    if (movingSeries !== onset) movingSeries = ids[0];
+    setSelected([...ids, onset]);
+    select.focus();
+  };
+  choices.hidden = false;
+}
 
-function sourceList(ids) {
-  get("deep-sources").replaceChildren(...ids.flatMap(id => {
-    if (Object.hasOwn(modelTypes, id)) {
-      return [sourceItem(label(id) + " · teaching model", "guides/galactic-cadences.html")];
+function renderOptions() {
+  const sections = new Map();
+  const list = get("deep-options");
+  list.replaceChildren();
+  for (const { id, label, topic } of live.groups.values()) {
+    if (!sections.has(topic)) {
+      const heading = document.createElement("h3");
+      heading.textContent = topic;
+      const controls = document.createElement("div");
+      controls.className = "event-options";
+      list.append(heading, controls);
+      sections.set(topic, controls);
     }
-    return (catalogue.get(id)?.entries ?? []).map(([name, younger, older, source]) =>
-      sourceItem(name + " · " + bandText(tick(older), tick(younger)) + " Ma", source));
-  }));
+    const row = document.createElement("label");
+    const input = document.createElement("input");
+    input.type = "checkbox";
+    input.value = id;
+    input.checked = selected.has(id);
+    input.addEventListener("change", () => {
+      if (input.checked) selected.add(id);
+      else selected.delete(id);
+      render();
+    });
+    row.append(input, " " + label);
+    sections.get(topic).append(row);
+  }
 }
 
-function sourceItem(text, url) {
-  const item = document.createElement("li");
-  if (url.startsWith("guides/") || /^https?:\/\//i.test(url)) {
-    const link = document.createElement("a");
-    link.href = url;
-    link.textContent = text;
-    item.append(link);
-  } else {
-    item.textContent = text + " · " + url;
+function renderSources(groups) {
+  const ids = replay ? groups.map(row => row.id) : [...selected];
+  const summary = get("deep-selected");
+  summary.replaceChildren(...ids.map(id => {
+    const control = document.createElement(replay ? "span" : "button");
+    const label = groups.find(row => row.id === id)?.label ?? id;
+    control.textContent = label;
+    if (!replay) {
+      control.type = "button";
+      control.textContent += " ×";
+      control.setAttribute("aria-label", "Remove " + label);
+      control.addEventListener("click", () => {
+        setSelected(ids.filter(item => item !== id));
+        (summary.firstElementChild ?? get("deep-picker").querySelector("summary")).focus();
+      });
+    }
+    return control;
+  }));
+  credits = replay ? replay.credits : ageCredits(catalog, groups);
+  if (!previousSources || previousSources.length !== groups.length || groups.some((row, i) => row !== previousSources[i])) {
+    sourceList(groups, credits, Boolean(replay));
+    previousSources = groups;
   }
-  return item;
+  const share = get("deep-share");
+  share.hidden = Boolean(replay) || ids.some(id => id.startsWith("custom:"));
+  if (share.hidden) share.removeAttribute("href");
+  else {
+    const query = ageQuery(ids, inputValues(), catalog?.snapshot);
+    if (movingSeries && ids.includes(movingSeries)) query.set("move", movingSeries);
+    share.href = "deep-time.html?" + query + "#deep-findings";
+  }
 }
+
+function showAlternative(other, nevada) {
+  if (!other || other.some(id => !live.groups.has(id))) return;
+  const alternate = compareAges(other.map(id => live.groups.get(id)), comparison.options, comparison.variants);
+  const target = nevada ?
+    (other.some(id => id.startsWith("dh2") && id.endsWith("Bounds")) ? "2σ dating bounds" : "sample brackets") :
+    (other.some(id => id.startsWith("lr04") && id.endsWith("Untuned")) ? "sedimentation ages" : "orbitally tuned ages");
+  const minimum = minimumSpan(alternate);
+  const counts = matchingRecords(alternate, alternate.settings.width)
+    .filter(row => row.id.startsWith(nevada ? "dh2" : "lr04"))
+    .map(row => row.matched + " of " + row.eligible + " " + (row.id.includes("High") ? "highs" : "lows"));
+  get(nevada ? "deep-other-bounds" : "deep-alternate").textContent = "Using the " + target + " gives a match for " + counts.join(" and ") +
+    ". " + (minimum === null ? "No complete comparison fits these bounds." :
+      "Smallest span · " + minimum.toLocaleString("en-US") + (minimum === 1 ? " year." : " years."));
+  const swap = get(nevada ? "deep-swap-bounds" : "deep-swap-ages");
+  swap.textContent = "Use " + target;
+  swap.onclick = () => switchSeries(other);
+  get(nevada ? "deep-dating" : "deep-chronology").hidden = false;
+}
+
+function renderDirections() {
+  if (directions.hidden || !directions.open || study) return;
+  study = directionStudy(comparison, live.groups);
+  showDirections(study, ids => {
+    directions.open = false;
+    switchSeries(ids);
+  });
+}
+
+directions.addEventListener("toggle", renderDirections);
+get("deep-lag-download").addEventListener("click", () => {
+  if (glacial?.scanSize) download(
+    new Blob([lagCsv(comparison, glacial, credits?.snapshot)], { type: "text/csv;charset=utf-8" }),
+    "cadence-glacial-lags.csv");
+});
+get("deep-onset-download").addEventListener("click", () => {
+  if (comparison && !get("deep-onsets").hidden) download(
+    new Blob([glacialCsv(comparison)], { type: "text/csv;charset=utf-8" }), "cadence-glacial-histories.csv");
+});
+get("deep-direction-download").addEventListener("click", () => {
+  if (study) download(new Blob([directionCsv(study, catalog?.snapshot)], { type: "text/csv;charset=utf-8" }),
+    "cadence-highs-and-lows.csv");
+});
 
 function render() {
-  const canvas = context.canvas;
-  context.clearRect(0, 0, canvas.width, canvas.height);
-  get("deep-matches").replaceChildren();
-  get("deep-evidence").textContent = "";
+  study = undefined;
+  glacial = undefined;
+  directions.hidden = true;
+  get("deep-onsets").hidden = true;
+  baseline = comparison = offsets = undefined;
+  get("deep-shift").disabled = get("download-deep-bundle").disabled = true;
   get("deep-baseline").textContent = "";
-  get("deep-shift").disabled = true;
-  lastComparison = undefined;
-  const ids = [...selected];
-  get("deep-cloud-scope").hidden = !selected.has("lynx");
-  const saved = new URLSearchParams();
-  for (const name of fields) saved.set(name, get("deep-" + name).value);
-  for (const id of ids) saved.append("event", id);
-  if (!ids.length) saved.append("event", "");
-  get("deep-share").href = "deep-time.html?" + saved;
-  sourceList(ids);
-  const status = get("deep-result");
-  if (ids.length < 2) {
-    setPhaseMap([], []);
-    status.textContent = "Choose at least two series.";
-    return;
-  }
-  if (ids.some(id => !Object.hasOwn(modelTypes, id) && !catalogue.has(id))) {
-    setPhaseMap([], []);
-    status.textContent = "A selected series is missing. Import the source TSV or remove the selection.";
-    return;
-  }
-  const first = tick(read("older"));
-  const last = tick(read("younger"));
-  const width = -tick(read("width"));
-  if (fields.some(name => !get("deep-" + name).checkValidity()) ||
-      ![first, last, width, read("radial"), read("vertical"), read("phase")].every(Number.isFinite) || last < first) {
-    setPhaseMap([], []);
-    status.textContent = "Enter valid numbers and keep the older bound at or above the younger bound.";
-    return;
-  }
-  const guaranteed = get("deep-rule").value === "guaranteed";
-  const usesModel = ids.some(id => Object.hasOwn(modelTypes, id));
-  const grid = modelGrid(read("radial"), read("vertical"), read("phase"));
-  const models = usesModel ? grid : [null];
-  setPhaseMap(ids.flatMap(id => (catalogue.get(id)?.entries ?? [])
-    .filter(([, younger, older]) => tick(older) <= last && tick(younger) >= first)), grid);
-  const scenarios = models.map(model => ids.map(id => {
-    const records = Object.hasOwn(modelTypes, id) ? modelEvents(id, model) : catalogue.get(id).entries.map(ageRecord);
-    return records.filter(record => guaranteed ? record.startDay >= first && record.day <= last :
-      record.startDay <= last && record.day >= first).map(record => ({
-      ...record, startDay: Math.max(first, record.startDay), day: Math.min(last, record.day),
+  get("deep-chronology").hidden = get("deep-dating").hidden = true;
+  const groups = selection();
+  renderSources(groups);
+  try {
+    if (!replay && groups.length !== selected.size) throw new Error("A selected series is missing. Import the source TSV or remove the selection.");
+    if (groups.length < 2) throw new Error("Choose at least two series.");
+    const values = Object.fromEntries(fields.map(key => {
+      const field = get("deep-" + key);
+      return [key, key === "rule" ? field.value : field.valueAsNumber];
     }));
-  }));
-  const settings = { first, last, width, guaranteed };
-  const results = survey(scenarios, settings);
-  const bands = supportBands(results).reverse();
-  const supporting = results.filter(ranges => ranges.length).length;
-  if (bands.length) {
-    const newest = bands[0];
-    status.textContent = "Latest matching end age " + formatAge(newest.last) + " Ma · " + (usesModel
-      ? supporting + " of " + models.length + " teaching variants match somewhere in this span."
-      : ids.length + " catalog series support a common window.");
+    const options = validateOptions(values);
+    comparison = compareAges(groups, options, replay?.comparison.variants);
+  } catch (error) {
+    updateTrials();
+    showOmissions();
+    clearResults();
+    get("deep-result").textContent = error.message;
+    return;
+  }
+  showResults(comparison);
+  showOmissions(comparison, credits?.snapshot, Boolean(replay));
+  glacial = glacialStudy(comparison);
+  updateTrials(comparison, replay ? undefined : glacial);
+  if (glacial) {
+    const other = glacial.id === "terminationFull" ? "terminationAll" : "terminationFull";
+    const swap = !replay && live.groups.has(other) ?
+      () => switchSeries([...selected].map(id => isOnset(id) ? other : id)) : null;
+    showGlacialStudy(comparison, glacial, swap);
+    solarChoices(glacial.id);
+  }
+  if (!replay) {
+    showAlternative(alternativeChronology([...selected]), false);
+    showAlternative(alternativeBounds([...selected]), true);
+    const fields = directionFields([...selected], live.groups);
+    if (fields.length) {
+      directions.hidden = false;
+      get("deep-direction-title").textContent = "Compare all " + 2 ** fields.length + " choices of highs and lows";
+      renderDirections();
+    }
+  }
+  get("deep-bounds-link").hidden = get("deep-dating").hidden;
+  get("deep-clock-link").hidden = get("deep-chronology").hidden;
+  offsets = showOffsets(comparison, movingSeries);
+  get("download-deep-bundle").disabled = false;
+  const { scenarios, settings } = comparison;
+  get("deep-shift").disabled = settings.last - settings.first < 2 || !scenarios.some(groups => groups.every(rows => rows.length));
+}
+
+function runBaseline() {
+  if (!comparison) return;
+  const { scenarios, settings } = comparison;
+  baseline = shiftedBaseline(scenarios, settings);
+  const { observed, accepted, atLeast } = baseline;
+  let text = observed + " of " + scenarios.length + " unshifted scenarios produce a joint match. ";
+  text += accepted ? atLeast + " of " + accepted + " accepted shifts match or exceed that support." :
+    "No shifts could preserve the complete ranges. Try broader age bounds.";
+  text += " Shifts that split an age range at the timeline boundary were skipped.";
+  if (replay?.baseline && JSON.stringify(comparison.options) === JSON.stringify(replay.comparison.options)) {
+    text += Object.keys(baseline).every(key => baseline[key] === replay.baseline[key])
+      ? " The saved timing-shift result agrees." : " The saved timing-shift result differs.";
+  }
+  get("deep-baseline").textContent = text;
+}
+
+function showSnapshot() {
+  const snapshot = catalog?.snapshot;
+  const changed = params.has("catalog") && params.get("catalog") !== snapshot;
+  const status = !snapshot ? "Catalog unavailable. Individual source labels remain available." :
+    (changed ? "This link used another snapshot. " : "") + "Live dataset snapshot " + snapshot.slice(0, 12) + ".";
+  get("deep-snapshot").textContent = [status, ...live.errors].join(" ");
+  get("deep-snapshot").hidden = Boolean(replay);
+}
+
+function switchMode(saved) {
+  if (!replay && saved) {
+    savedLive = inputValues();
+    savedMovingSeries = movingSeries;
+  }
+  replay = saved;
+  const active = Boolean(saved);
+  get("deep-presets").hidden = get("deep-picker").hidden = active;
+  get("deep-live").hidden = get("deep-replay-note").hidden = !active;
+  for (const key of ["import", "radial", "vertical", "phase"]) get("deep-" + key).disabled = active;
+  const note = get("deep-replay-note");
+  const status = get("deep-bundle-status");
+  if (active) {
+    const { credits, comparison, resultChanged, variantsChanged } = saved;
+    const messages = ["Replaying saved records. Adjust the age window or rule to test these same inputs."];
+    messages.push(resultChanged ? "The recomputed result differs from the saved result." :
+      "The original settings reproduce the saved windows.");
+    if (variantsChanged) messages.push("The current teaching model differs. Replay uses the saved variant ages.");
+    if (!credits) messages.push("This bundle has no archive credits.");
+    else if (credits.snapshot !== catalog?.snapshot) messages.push("This file uses a different or unavailable snapshot.");
+    if (saved.baseline) messages.push("Run timing shifts to compare the saved baseline.");
+    if (saved.offsetsChanged) messages.push("The saved offset counts differ from the recomputed counts.");
+    movingSeries = saved.offsets?.id;
+    note.textContent = status.textContent = messages.join(" ");
+    setFields(comparison.options);
   } else {
-    status.textContent = "No joint match in this age span" + (usesModel ? " across the 27 teaching variants." : ".");
+    setFields(savedLive);
+    movingSeries = savedMovingSeries;
+    note.textContent = "";
+    status.textContent = "Live selection restored.";
   }
-  lastComparison = { scenarios, settings };
-  get("deep-shift").disabled = last - first < 2 || !scenarios.some(series => series.every(records => records.length));
-  for (const band of bands) {
-    const row = get("deep-matches").insertRow();
-    row.insertCell().textContent = bandText(band.first, band.last);
-    row.insertCell().textContent = usesModel ? band.count + " / " + models.length + " variants" : "All selected series";
-    const button = document.createElement("button");
-    button.type = "button";
-    button.textContent = "Inspect " + formatAge(band.last) + " Ma";
-    button.addEventListener("click", () => {
-      const sample = results.findIndex(ranges => ranges.some(([a, b]) => a <= band.last && band.last <= b));
-      const from = band.last - width;
-      const text = scenarios[sample].map((records, index) => {
-        const entries = records.filter(record => guaranteed ? record.startDay >= from && record.day <= band.last :
-          record.startDay <= band.last && record.day >= from);
-        return label(ids[index]) + " · " + entries.map(record => (record.name ? record.name + ", " : "") +
-          bandText(record.startDay, record.day) + " Ma").join("; ");
-      });
-      const model = models[sample];
-      const parameters = model ? `Example variant · radial ${model.radial}, vertical ${model.vertical}, phase ${model.phase} Myr. ` : "";
-      get("deep-evidence").textContent = parameters + text.join(" | ");
-      draw(ids, scenarios, bands, settings, band.last);
-    });
-    row.insertCell().append(button);
-  }
-  draw(ids, scenarios, bands, settings);
+  showSnapshot();
+  previousSources = undefined;
+  render();
 }
 
-function draw(ids, scenarios, bands, { first, last }, marker) {
-  const canvas = context.canvas;
-  canvas.height = 76 + ids.length * 39;
-  const left = 265;
-  const right = 1080;
-  const x = time => left + (time - first + 0.5) / (last - first + 1) * (right - left);
-  context.font = "16px system-ui";
-  context.fillStyle = "#e7edee";
-  const tickCount = Math.min(5, last - first);
-  for (let i = 0; i <= tickCount; i++) {
-    const time = tickCount ? first + Math.round((last - first) * i / tickCount) : first;
-    context.textAlign = i === 0 ? "left" : i === tickCount ? "right" : "center";
-    context.fillText(formatAge(time) + " Ma", x(time), 23);
-  }
-  context.textAlign = "left";
-  for (const [index, id] of ids.entries()) {
-    const y = 52 + index * 39;
-    context.fillStyle = index % 2 ? "#112432" : "#162b3c";
-    context.fillRect(left, y, right - left, 37);
-    context.fillStyle = palette[index % palette.length];
-    context.fillText(label(id), 8, y + 23, left - 17);
-    const ages = new Map();
-    for (const series of scenarios) {
-      for (const record of series[index]) ages.set(record.startDay + ":" + record.day, record);
-    }
-    for (const record of ages.values()) {
-      const start = x(record.startDay);
-      context.globalAlpha = Object.hasOwn(modelTypes, id) ? 0.58 : 1;
-      context.fillRect(Math.max(left, start - 1), y + 12, Math.max(2, x(record.day) - start), 13);
-    }
-    context.globalAlpha = 1;
-  }
-  for (const band of bands) {
-    context.globalAlpha = 0.22 + 0.78 * band.count / scenarios.length;
-    context.fillStyle = "#f5cc91";
-    const start = x(band.first);
-    context.fillRect(Math.max(left, start - 1), 36, Math.max(3, x(band.last) - start), 7);
-  }
-  context.globalAlpha = 1;
-  if (marker !== undefined) {
-    context.fillStyle = "#f5cc91";
-    context.fillRect(x(marker), 35, 2, canvas.height - 49);
-  }
+function download(file, name) {
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(file);
+  link.download = name;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
 }
 
-get("deep-shift").addEventListener("click", () => {
-  if (!lastComparison) return;
-  const { accepted, atLeast, observed } = shiftedBaseline(lastComparison.scenarios, lastComparison.settings);
-  get("deep-baseline").textContent = `${observed} of ${lastComparison.scenarios.length} unshifted scenarios produce a joint match. ${atLeast} of ${accepted} accepted shifts match or exceed that support. Shifts that split an age range at the timeline boundary were skipped.`;
+get("download-deep-bundle").addEventListener("click", () => {
+  if (!comparison) return;
+  const payload = makeBundle(comparison, credits, baseline, offsets);
+  download(new Blob([JSON.stringify(payload, null, 2) + "\n"], { type: "application/json" }), "cadence-deep-time.json");
+});
+
+get("open-deep-bundle").addEventListener("change", async event => {
+  const input = event.currentTarget;
+  const file = input.files[0];
+  input.value = "";
+  if (!file) return;
+  try {
+    const saved = restoreBundle(JSON.parse(await file.text()));
+    switchMode(saved);
+  } catch (error) {
+    get("deep-bundle-status").textContent = error instanceof SyntaxError ? "This file is not valid JSON." : error.message;
+  }
 });
 
 get("deep-import").addEventListener("change", async event => {
-  const file = event.currentTarget.files[0];
+  const input = event.currentTarget;
+  const file = input.files[0];
+  input.value = "";
   if (!file) return;
   const status = get("deep-import-status");
   try {
-    const [header, ...rows] = (await file.text()).trim().split(/\r?\n/);
-    if (header !== "event\tyounger_ma\tolder_ma\tsource" || !rows.length) throw new Error("Use the four TSV columns shown above.");
-    const incoming = new Map();
-    for (const [index, row] of rows.entries()) {
-      const cells = row.split("\t").map(value => value.trim());
-      const [name, youngerText, olderText, source] = cells;
-      const younger = Number(youngerText);
-      const older = Number(olderText);
-      if (cells.length !== 4 || !name || !youngerText || !olderText || !source ||
-          !Number.isFinite(younger) || !Number.isFinite(older) || younger < 0 || older > 550 || older < younger) {
-        throw new Error("Invalid age, event or source on row " + (index + 2) + ".");
-      }
-      const id = "custom:" + name;
-      if (!incoming.has(id)) incoming.set(id, { label: name, entries: [] });
-      incoming.get(id).entries.push([name, younger, older, source]);
-    }
-    for (const [id, series] of incoming) catalogue.set(id, series);
-    status.textContent = `Loaded ${rows.length} age records. Recipients of a shared query need the same TSV.`;
+    const groups = readAges(await file.text());
+    if (replay) return;
+    for (const [id, group] of groups) live.groups.set(id, group);
+    const count = [...groups.values()].reduce((n, group) => n + group.entries.length, 0);
+    status.textContent = "Loaded " + count + " age records. Choose them under Your records. Save a bundle to include selected rows.";
+    get("deep-picker").open = true;
     renderOptions();
     render();
   } catch (error) {
@@ -250,6 +369,40 @@ get("deep-import").addEventListener("change", async event => {
   }
 });
 
+for (const name of Object.keys(presets)) {
+  const button = get("deep-" + name);
+  const { ids, options } = presetSelection(name);
+  button.disabled = ids.some(id => !live.groups.has(id));
+  button.addEventListener("click", () => {
+    movingSeries = undefined;
+    setFields(options);
+    setSelected(ids);
+  });
+}
+get("deep-clear").addEventListener("click", () => setSelected([]));
+get("deep-shift").addEventListener("click", runBaseline);
+get("deep-offset-series").addEventListener("change", event => {
+  if (!comparison) return;
+  movingSeries = event.target.value;
+  offsets = showOffsets(comparison, movingSeries);
+  renderSources(selection());
+});
+get("deep-live").addEventListener("click", () => switchMode(undefined));
+for (const name of fields) get("deep-" + name).addEventListener("input", render);
+setFields({ ...initial.options, ...Object.fromEntries(params) });
+showSnapshot();
 renderOptions();
 render();
-for (const id of ["deep-earth", "deep-galactic", "deep-cloud", "deep-cloud-mpt"]) get(id).disabled = false;
+if (params.has("lag")) inspectOffset(Number(params.get("lag")));
+// The browser can resolve a fragment before the age files arrive. Scroll
+// only after the chosen panel and chart have acquired their final height.
+if (location.hash.startsWith("#deep-")) {
+  const target = get(location.hash.slice(1));
+  if (target) {
+    for (let el = target; el; el = el.parentElement) if (el.tagName === "DETAILS") el.open = true;
+    renderDirections();
+    requestAnimationFrame(() => {
+      if (target.matches(":target") && !target.hidden) target.scrollIntoView({ block: "start" });
+    });
+  }
+}

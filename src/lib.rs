@@ -1,7 +1,80 @@
 use std::f64::consts::TAU;
 
+mod lunation;
+mod spin;
+mod spiral;
+pub use lunation::lunation_days;
+pub use spin::{season_angle, season_days, spin_precession};
+pub use spiral::{ascending_node_angle, spiral_angle};
+
 const AXIAL_KYR: f64 = 25.772;
 const APSIDAL_KYR: f64 = 112.0;
+
+/// Positive magnitude of westward solar precession in arcseconds per Julian year.
+/// Rigid axisymmetric Earth. The average is weighted by time around a Kepler ellipse.
+#[no_mangle]
+pub extern "C" fn solar_torque_rate(
+    longitude: f64,
+    tilt: f64,
+    eccentricity: f64,
+    perihelion: f64,
+    mean: bool,
+) -> f64 {
+    let spin_per_year = TAU * 365.25 * 86_400.0 / 86_164.09;
+    let mean_motion = TAU * 365.25 / 365.256;
+    let dynamical_ellipticity = 0.003_273_795;
+    let factor =
+        1.5 * mean_motion.powi(2) / spin_per_year * dynamical_ellipticity * tilt.to_radians().cos();
+    let p = 1.0 - eccentricity * eccentricity;
+    let weight = if mean {
+        p.powf(-1.5)
+    } else {
+        let inverse_r = (1.0 + eccentricity * (longitude - perihelion).to_radians().cos()) / p;
+        2.0 * longitude.to_radians().sin().powi(2) * inverse_r.powi(3)
+    };
+    factor.to_degrees() * 3600.0 * weight
+}
+
+/// Equilibrium lunar tide (m) on a rigid sphere covered by a static ocean.
+/// Angles are degrees and the geocentric lunar distance is in km.
+#[no_mangle]
+pub extern "C" fn equilibrium_tide(
+    latitude: f64,
+    declination: f64,
+    hour_angle: f64,
+    distance: f64,
+) -> f64 {
+    let phi = latitude.to_radians();
+    let dec = declination.to_radians();
+    let cos_z = phi.sin() * dec.sin() + phi.cos() * dec.cos() * hour_angle.to_radians().cos();
+    let scale = 4.9028e12 * 6_371_000_f64.powi(2) / (9.81 * (distance * 1000.0).powi(3));
+    scale * (3.0 * cos_z * cos_z - 1.0) / 2.0
+}
+
+/// USNO approximate Sun. Component 0 is apparent minus mean time in minutes,
+/// component 1 is declination in degrees. Switches expose projection and speed.
+#[no_mangle]
+pub extern "C" fn solar_clock(days: f64, tilted: bool, elliptical: bool, component: u32) -> f64 {
+    let mean = (280.459 + 0.98564736 * days).to_radians();
+    let anomaly = (357.529 + 0.98560028 * days).to_radians();
+    let correction = if elliptical {
+        (1.915 * anomaly.sin() + 0.020 * (2.0 * anomaly).sin()).to_radians()
+    } else {
+        0.0
+    };
+    let tilt = if tilted {
+        (23.439 - 0.00000036 * days).to_radians()
+    } else {
+        0.0
+    };
+    let longitude = mean + correction;
+    let ra = (tilt.cos() * longitude.sin()).atan2(longitude.cos());
+    match component {
+        0 => ((mean - ra + TAU / 2.0).rem_euclid(TAU) - TAU / 2.0).to_degrees() * 4.0,
+        1 => (tilt.sin() * longitude.sin()).asin().to_degrees(),
+        _ => f64::NAN,
+    }
+}
 
 /// Fraction of weighted variance explained by a floating-mean sinusoid.
 /// All six arguments are centered weighted products.
@@ -154,7 +227,7 @@ pub extern "C" fn lunation_dial_phase(month: u32, cycle_months: u32) -> f64 {
     f64::from(month % cycle_months.max(1)) / f64::from(cycle_months.max(1))
 }
 
-/// Mean return of relative longitude for two heliocentric orbital periods.
+/// Mean time for two prograde longitudes to return to the same relative angle.
 #[no_mangle]
 pub extern "C" fn synodic_days(earth_period: f64, planet_period: f64) -> f64 {
     (earth_period.recip() - planet_period.recip()).abs().recip()
@@ -202,6 +275,18 @@ pub extern "C" fn ascending_node(q: f64, p: f64) -> f64 {
 pub extern "C" fn orbital_pole_component(q: f64, p: f64, axis: u32) -> f64 {
     let scale = 2.0 * (1.0 - q * q - p * p).sqrt();
     scale * if axis == 0 { p } else { -q }
+}
+
+/// Approximate lunar sidereal month in 24-hour days from semimajor axis
+/// in km. Scale the modern mean by Kepler's third law, with masses fixed.
+/// This is a conversion for a specified axis, not an evolution model.
+#[no_mangle]
+pub extern "C" fn lunar_sidereal_days(axis_km: f64) -> f64 {
+    if !axis_km.is_finite() || axis_km <= 0.0 {
+        return f64::NAN;
+    }
+    let ratio = axis_km / 384_400.0;
+    27.32166 * ratio * ratio.sqrt()
 }
 
 /// Ecliptic longitude of the ascending node, relative to a schematic major standstill.
@@ -342,9 +427,288 @@ pub extern "C" fn northern_summer_energy(
         .sum()
 }
 
+/// Full energy (MJ/m²) and duration (days) during the parts of a year
+/// whose daily mean flux exceeds a threshold. Use the complete flux on
+/// qualifying days, including the portion below the threshold.
+pub fn qualifying_sunlight(
+    latitude: f64,
+    eccentricity: f64,
+    obliquity: f64,
+    perihelion_longitude: f64,
+    threshold: f64,
+) -> (f64, f64) {
+    use std::f64::consts::TAU;
+    // A smooth, continuous analogue of the daily sum. At 65° N and
+    // 275 W/m² there are two well-separated threshold crossings.
+    const STEPS: usize = 720;
+    let dlon = TAU / STEPS as f64;
+    let rate = 365.2422 / (TAU * (1.0 - eccentricity * eccentricity).sqrt());
+    let sample = |longitude| {
+        let q = daily_insolation(
+            latitude,
+            longitude,
+            eccentricity,
+            obliquity,
+            perihelion_longitude,
+        );
+        let inverse_r = inverse_solar_distance(longitude, eccentricity, perihelion_longitude);
+        (q, rate / inverse_r.powi(2))
+    };
+    let mut energy = 0.0;
+    let mut days = 0.0;
+    let mut start = sample(0.0);
+    for i in 0..STEPS {
+        let mut a = i as f64 * dlon;
+        let mut b = (i + 1) as f64 * dlon;
+        let end = sample(b);
+        let (mut left, mut right) = (start, end);
+        start = end;
+        let enter = left.0 <= threshold;
+        if enter && right.0 <= threshold {
+            continue;
+        }
+        // Resolve the crossing inside the step. Counting entire cells here
+        // creates spurious local extrema in the 1-kyr climate series.
+        if enter || right.0 <= threshold {
+            let (mut lo, mut hi) = (a, b);
+            for _ in 0..30 {
+                let mid = (lo + hi) * 0.5;
+                if (sample(mid).0 <= threshold) == enter {
+                    lo = mid;
+                } else {
+                    hi = mid;
+                }
+            }
+            if enter {
+                a = (lo + hi) * 0.5;
+                left = sample(a);
+            } else {
+                b = (lo + hi) * 0.5;
+                right = sample(b);
+            }
+        }
+        // Simpson quadrature on the qualifying part of the step.
+        let mid = sample((a + b) * 0.5);
+        let weight = (b - a) / 6.0;
+        energy += weight * (left.0 * left.1 + 4.0 * mid.0 * mid.1 + right.0 * right.1);
+        days += weight * (left.1 + 4.0 * mid.1 + right.1);
+    }
+    (energy * 86_400.0 / 1e6, days)
+}
+
+/// At 65° N, full MJ/m² on days above 275 W/m², or their duration in days.
+#[no_mangle]
+pub extern "C" fn summer_threshold_65(
+    eccentricity: f64,
+    obliquity: f64,
+    perihelion_longitude: f64,
+    duration: bool,
+) -> f64 {
+    let (energy, days) = qualifying_sunlight(
+        65.0_f64.to_radians(),
+        eccentricity,
+        obliquity,
+        perihelion_longitude,
+        275.0,
+    );
+    if duration {
+        days
+    } else {
+        energy
+    }
+}
+
+// Convert mean anomaly (proportional to elapsed time) into apparent solar
+// longitude. Only the small eccentricities of the La2004 Earth orbit enter.
+fn solar_at_time(mean: f64, e: f64, perihelion: f64) -> f64 {
+    let mut eccentric = mean;
+    for _ in 0..6 {
+        eccentric -= (eccentric - e * eccentric.sin() - mean) / (1.0 - e * eccentric.cos());
+    }
+    let true_anomaly = ((1.0 - e * e).sqrt() * eccentric.sin()).atan2(eccentric.cos() - e);
+    true_anomaly + perihelion + std::f64::consts::PI
+}
+
+/// Energy during the brightest half of a tropical year at 65° N, in GJ/m².
+/// The two ends of the optimal half-year have equal daily mean irradiance.
+/// At this latitude with Earth-like orbits they bracket the northern summer.
+#[no_mangle]
+pub extern "C" fn caloric_summer_65(e: f64, tilt: f64, perihelion: f64) -> f64 {
+    use std::f64::consts::{FRAC_PI_3, PI, TAU};
+    let lat = 65.0_f64.to_radians();
+    let momentum = (1.0 - e * e).sqrt();
+    let v = PI - perihelion;
+    let eccentric = (momentum * v.sin()).atan2(e + v.cos());
+    let march = eccentric - e * eccentric.sin();
+    let longitude = |m| solar_at_time(m, e, perihelion);
+    let flux = |m| daily_insolation(lat, longitude(m), e, tilt, perihelion);
+    // If the end is brighter than the start, a later window gains energy.
+    let (mut lo, mut hi) = (march - FRAC_PI_3, march + FRAC_PI_3);
+    for _ in 0..40 {
+        let mid = (lo + hi) * 0.5;
+        if flux(mid + PI) > flux(mid) {
+            lo = mid;
+        } else {
+            hi = mid;
+        }
+    }
+    let start = (lo + hi) * 0.5;
+    let a = longitude(start);
+    let arc = (longitude(start + PI) - a).rem_euclid(TAU);
+    // In longitude coordinates the inverse-square distance factor cancels
+    // against the orbital residence time. Integrate the remaining geometry.
+    const STEPS: usize = 720;
+    let step = arc / STEPS as f64;
+    let mut sum = 0.0;
+    for i in 0..=STEPS {
+        let weight = if i == 0 || i == STEPS {
+            1.0
+        } else if i % 2 == 1 {
+            4.0
+        } else {
+            2.0
+        };
+        sum += weight * daily_insolation(lat, a + i as f64 * step, 0.0, tilt, 0.0);
+    }
+    sum * step / 3.0 * (365.2422 * 86400.0) / (TAU * momentum) / 1e9
+}
+
+/// Diagnostic for the 2017 caloric peak table. Independent calculation of
+/// the pre-2021 palinsol index convention. See guides/ice-ages.md for the
+/// sources, matched constants and limitations. For the brightest half-year
+/// itself use caloric_summer_65 instead.
+#[no_mangle]
+pub extern "C" fn caloric_table_65(e: f64, tilt: f64, perihelion: f64) -> f64 {
+    let lat = 65.0_f64.to_radians();
+    let momentum = (1.0 - e * e).sqrt();
+    let mut sectors = [(0.0, 0.0); 360];
+    for (index, sector) in sectors.iter_mut().enumerate() {
+        let lon = ((index + 1) as f64).to_radians();
+        let rate = inverse_solar_distance(lon, e, perihelion);
+        let flux = daily_insolation(lat, lon, e, tilt, perihelion) * (1368.0 / 1361.0);
+        *sector = (flux, 1.0 / (momentum * rate * rate));
+    }
+    let mut by_flux = sectors;
+    by_flux.sort_unstable_by(|a, b| b.0.total_cmp(&a.0));
+    let mut duration = 0.0;
+    let mut count = 0;
+    for (_, time) in by_flux {
+        duration += time;
+        if duration > 180.0 {
+            break;
+        }
+        count += 1;
+    }
+    // Only the COUNT comes from sorting. Use the first sectors in longitude
+    // order, which is precisely the convention being audited here.
+    let sum: f64 = sectors[..count].iter().map(|(q, time)| q * time).sum();
+    sum * (365.25636 * 86_400.0 / 360.0) / 1e9
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn table_approximation_and_continuous_summer_differ_at_eccentric_orbits() {
+        let exact = |e| caloric_summer_65(e, 0.41, 1.7);
+        let historical =
+            |e| caloric_table_65(e, 0.41, 1.7) * 1361.0 / 1368.0 * 365.2422 / 365.25636;
+        assert!((historical(0.0) - exact(0.0)).abs() < 0.0002);
+        assert!((historical(0.04) - exact(0.04)).abs() > 0.001);
+    }
+
+    #[test]
+    fn brightest_half_year_on_a_circular_orbit_agrees_with_equinoxes() {
+        let lat = 65.0_f64.to_radians();
+        let tilt = 0.409;
+        let circle = northern_summer_energy(lat, 0.0, tilt, 0.0, 0.0) / 1000.0;
+        for p in [0.0, 0.2, 1.5, 3.2, 6.28] {
+            assert!((caloric_summer_65(0.0, tilt, p) - circle).abs() < 0.00001);
+            assert!(
+                (caloric_summer_65(0.06, tilt, p)
+                    - caloric_summer_65(0.06, tilt, p + std::f64::consts::TAU))
+                .abs()
+                    < 1e-10
+            );
+        }
+        let flat = caloric_summer_65(0.0, 0.0, 1.0);
+        let analytic = 1361.0 * lat.cos() / std::f64::consts::PI * 365.2422 * 43200.0 / 1e9;
+        assert!((flat - analytic).abs() < 1e-10);
+    }
+
+    #[test]
+    fn qualifying_year_matches_circular_equatorial_solution_and_kepler_duration() {
+        let (energy, days) = qualifying_sunlight(0.0, 0.0, 0.0, 0.0, 275.0);
+        let expected = (1361.0 / std::f64::consts::PI) * 365.2422 * 0.0864;
+        assert!((energy - expected).abs() < 1e-8);
+        assert!((days - 365.2422).abs() < 1e-8);
+        let (_, days) = qualifying_sunlight(0.0, 0.06, 0.41, 2.5, 0.0);
+        assert!((days - 365.2422).abs() < 1e-8);
+        assert_eq!(
+            qualifying_sunlight(0.0, 0.06, 0.41, 2.5, 1000.0),
+            (0.0, 0.0)
+        );
+    }
+
+    #[test]
+    fn threshold_days_include_both_base_and_excess_energy_at_65_north() {
+        let latitude = 65.0_f64.to_radians();
+        for e in [0.0, 0.02, 0.06] {
+            for p in [0.0, 1.57, 2.9, 4.71, 6.0] {
+                let energy = summer_threshold_65(e, 0.41, p, false);
+                let days = summer_threshold_65(e, 0.41, p, true);
+                assert!((100.0..170.0).contains(&days));
+                let excess = northern_summer_energy(latitude, e, 0.41, p, 275.0);
+                assert!((energy - days * 275.0 * 0.0864 - excess).abs() < 0.02);
+                let south =
+                    qualifying_sunlight(-latitude, e, 0.41, p + std::f64::consts::PI, 275.0);
+                assert!((south.0 - energy).abs() < 1e-6);
+                assert!((south.1 - days).abs() < 1e-7);
+            }
+        }
+    }
+
+    #[test]
+    fn equilibrium_tide_is_symmetric_and_obeys_inverse_cube_scaling() {
+        let h = |phi, dec, ha| equilibrium_tide(phi, dec, ha, 384_400.0);
+        let peak = h(0.0, 0.0, 0.0);
+        assert!((0.35..0.36).contains(&peak));
+        assert_eq!(peak, h(0.0, 0.0, 180.0));
+        assert!((peak + 2.0 * h(0.0, 0.0, 90.0)).abs() < 1e-12);
+        assert!((h(90.0, 20.0, 0.0) - h(90.0, 20.0, 180.0)).abs() < 1e-12);
+        assert!((peak - 8.0 * equilibrium_tide(0.0, 0.0, 0.0, 768_800.0)).abs() < 1e-12);
+    }
+
+    #[test]
+    fn solar_torque_matches_a_time_weighted_orbit() {
+        let rate = |l, e, mean| solar_torque_rate(l, 23.44, e, 282.9, mean);
+        assert_eq!(rate(0.0, 0.0, false), 0.0);
+        assert!((rate(90.0, 0.0, false) / rate(0.0, 0.0, true) - 2.0).abs() < 1e-12);
+        let e = 0.0167;
+        let mut weighted = 0.0;
+        let mut total = 0.0;
+        for i in 0..3600 {
+            let longitude = f64::from(i) / 10.0;
+            let weight = (1.0 + e * (longitude - 282.9).to_radians().cos()).powi(-2);
+            total += weight;
+            weighted += weight * rate(longitude, e, false);
+        }
+        assert!((weighted / total - rate(0.0, e, true)).abs() < 1e-10);
+        assert!((15.8..16.1).contains(&rate(0.0, e, true)));
+    }
+
+    #[test]
+    fn solar_clock_wraps_at_the_equinox_and_separates_tilt_from_speed() {
+        for day in 0..366 {
+            let offset = f64::from(day);
+            assert!(solar_clock(offset, false, false, 0).abs() < 1e-9);
+            assert_eq!(solar_clock(offset, false, true, 1), 0.0);
+            assert!(solar_clock(offset, true, true, 0).abs() < 17.0);
+        }
+        assert!(solar_clock(44.0, true, true, 0) < -14.0);
+        assert!(solar_clock(307.0, true, true, 0) > 16.0);
+    }
 
     #[test]
     fn summer_energy_accounts_for_brightness_and_season_length() {
@@ -458,6 +822,20 @@ mod tests {
         assert!((477.0..480.0).contains(&modern_june));
         let night = daily_insolation(-FRAC_PI_2, FRAC_PI_2, 0.0167, 0.40909, 1.79626);
         assert_eq!(night, 0.0);
+    }
+
+    #[test]
+    fn lunar_month_follows_the_provided_axis_and_the_phase_clock() {
+        let present = lunar_sidereal_days(384_400.0);
+        assert_eq!(present, 27.32166);
+        assert!((synodic_days(365.25, present) - SYNODIC_MONTH_DAYS).abs() < 0.00005);
+        let joffre = lunar_sidereal_days(321_800.0);
+        assert!((joffre - 20.9272).abs() < 1e-5);
+        assert!((synodic_days(365.25, joffre) - 22.1991).abs() < 1e-5);
+        assert!(((joffre / present).powi(2) - (321_800.0_f64 / 384_400.0).powi(3)).abs() < 1e-14);
+        for invalid in [0.0, -1.0, f64::INFINITY, f64::NAN] {
+            assert!(lunar_sidereal_days(invalid).is_nan());
+        }
     }
 
     #[test]

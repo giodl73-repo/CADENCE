@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CADENCE | How planets turn and tilt</title>
+<link rel="stylesheet" href="style.css">
+<header><a href="index.html">CADENCE</a><nav><a href="orientation.html">Pole stars</a><a href="guides/spin-lab.html">Methods and sources</a><a href="guides/">All guides</a></nav></header>
+<main class="observatory">
+<h1>How planets turn and tilt</h1>
+<p>Read a pole as a vector, change the torque acting on a tilted world, then watch a planet pass through four unequal seasons. The pole table uses an orientation model. The two animations use idealized orbits.</p>
+<p><a href="#vectors">Unit vectors</a> · <a href="#torque">Stellar torque</a> · <a href="#seasons">Season lengths</a> · <a href="#apsides">Apsidal rates</a></p>
+<section id="vectors" class="comparison">
+<h2>Planetary pole vectors</h2>
+<p>Select north as used in planetary maps, or the right-hand spin direction. For Venus and Uranus the two conventions point opposite ways. The axes are the mean equator and equinox of J2000 (EQJ).</p>
+<form id="vectors-form" aria-controls="vectors-results">
+<div class="quick-grid">
+<label>Epoch day <input name="poleDay" type="date" value="2000-01-01" min="1900-01-01" max="2100-12-31" step="1" required></label>
+<label>UT hour (decimal) <input name="utHour" type="number" value="12" min="0" max="23.999" step="any" required></label>
+<label>Pole convention <select name="poleSign"><option value="North">Cartographic north</option><option value="Spin">Positive spin</option></select></label>
+</div>
+<button>Calculate all eight</button> <span role="status">Loading…</span>
+</form>
+<div id="vectors-results" hidden>
+<p id="vectors-summary"></p>
+<div class="table-scroll result-rows reader-results" tabindex="0" aria-label="Calculation results"><table><thead><tr><th>Body</th><th>X</th><th>Y</th><th>Z</th><th>RA (°)</th><th>Dec (°)</th><th>Rotation</th></tr></thead><tbody id="axes"></tbody></table></div>
+<a id="axis-csv" download>Save vectors, convention and epoch</a>
+</div>
+<p>Use 1900–2100 for this comparison. The formulas have different precision and reference epochs by body. A constant pole in this model cannot be used to infer zero physical precession.</p>
+<p><a href="guides/spin-lab.html#q208">Where can I get a unit vector for each planet’s rotation axis at a chosen epoch?</a> · <a href="guides/spin-lab.html#q220">Why does Venus take longer to turn once relative to the stars than to orbit the Sun?</a></p>
+</section>
+<section id="torque" class="comparison">
+<h2>A tilted planet without a moon</h2>
+<p>Keep the planet’s orbit fixed and compare two assumptions about its shape. Supply H = (C − A)/C directly or scale it as spin rate squared from a 23.93447-hour reference. A synchronous planet makes one turn per orbit.</p>
+<form id="torque-form" aria-controls="torque-results">
+<div class="quick-grid">
+<label>Star mass (Suns) <input name="stellar" type="number" value="1" min="0.08" max="10" step="any" required></label>
+<label>Orbital distance (AU) <input name="au" type="number" value="1" min="0.02" max="40" step="any" required></label>
+<label>Eccentricity <input name="e" type="number" value="0.0167" min="0" max="0.8" step="any" required></label>
+<label>Obliquity (°) <input name="tilt" type="number" value="23.44" min="0" max="180" step="any" required></label>
+<label>Spin <select name="rotation"><option value="Free">Use specified hours</option><option value="Locked">Synchronous</option></select></label>
+<label>Spin hours if specified <input name="spin" type="number" value="23.93447" min="1.5" max="100000" step="any" required></label>
+<label>Dynamical ellipticity <select name="shape"><option value="Scaled">Scale H with spin squared</option><option value="Fixed">Keep H fixed</option></select></label>
+<label>Reference or fixed H <input name="elliptic" type="number" value="0.003273795" min="0" max="0.1" step="any" required></label>
+</div>
+<button>Compare torque</button> <span role="status">Loading…</span>
+</form>
+<div id="torque-results" hidden>
+<p id="torque-summary"></p>
+<p id="spin-warning"></p>
+<div class="controls"><label for="cone">Fraction of a precession turn (%)</label><input type="range" id="cone" min="0" max="100" step="0.5" value="0"><button type="button" id="cone-play">Play</button></div>
+<canvas id="precession" width="1000" height="325" aria-label="Spin axis tracing a cone about the fixed orbital pole"></canvas>
+<p id="cone-state"></p>
+<div class="table-scroll result-rows reader-results" tabindex="0" aria-label="Calculation results"><table><thead><tr><th>Distance (AU)</th><th>Orbit (days)</th><th>Spin (h)</th><th>H</th><th>Rate (″/yr)</th><th>Turn (yr)</th></tr></thead><tbody id="sensitivity"></tbody></table></div>
+</div>
+<p>Gold is the orbital normal. Teal is the spin pole. Positive rates mean westward motion. The animation rescales time to one turn and omits orbital-plane evolution. Try a <a href="?rotation=Locked&amp;au=0.1&amp;e=0#torque">synchronous world at 0.1 AU</a>.</p>
+<p><a href="guides/spin-lab.html#q288">Could a tidally locked, moonless planet precess, and how would spin and distance from its star affect the rate?</a> · <a href="guides/spin-lab.html#q223">Does equinoctial precession require the Sun to orbit a companion star every 25,920 years?</a></p>
+</section>
+<section id="seasons" class="comparison">
+<h2>Measure the seasons</h2>
+<p>Set day zero at the northern spring equinox, Ls = 0°. The default date is the start of Mars Year 36 to the nearest day. Mars uses an epoch-dependent perihelion direction. The Earth preset holds a near-J2000 orbit fixed. Select Custom to use the last four inputs.</p>
+<form id="seasons-form" aria-controls="seasons-results">
+<div class="quick-grid">
+<label>Orbit <select name="world"><option>Mars</option><option>Earth</option><option>Custom</option></select></label>
+<label>Assumed Ls = 0° date <input name="equinox" type="date" value="2021-02-07" min="1900-01-01" max="2100-12-31" step="1" required></label>
+<label>Custom year (Earth days) <input name="period" type="number" value="365.2422" min="1" max="100000" step="any" required></label>
+<label>Custom eccentricity <input name="ecc" type="number" value="0.0167" min="0" max="0.95" step="any" required></label>
+<label>Custom Ls at perihelion (°) <input name="peri" type="number" value="282.94" min="0" max="360" step="any" required></label>
+<label>Custom spin hours (− retrograde) <input name="sidereal" type="number" value="23.93447" min="-2500000" max="2500000" step="any" required></label>
+</div>
+<button>Solve the crossings</button> <span role="status">Loading…</span>
+</form>
+<div id="seasons-results" hidden>
+<p id="seasons-summary"></p>
+<div class="controls"><label for="orbit-time">Elapsed fraction of year (%)</label><input type="range" id="orbit-time" min="0" max="100" step="0.25" value="0"><button type="button" id="orbit-time-play">Play</button></div>
+<canvas id="orbit-diagram" width="1000" height="325" aria-label="Kepler ellipse with solar longitude markers, the Sun at one focus and the planet moving in equal time steps"></canvas>
+<p id="orbital-state"></p>
+<div class="table-scroll result-rows reader-results" tabindex="0" aria-label="Calculation results"><table><thead><tr><th>Northern season</th><th>Ls interval</th><th>Start date</th><th>Earth days</th><th>Mean solar days</th></tr></thead><tbody id="quarters"></tbody></table></div>
+<a id="season-csv" download>Save the crossing intervals</a> <a id="seasons-tsv" download>Save dates for Find overlaps</a>
+</div>
+<p>Dates are scenario labels from the supplied day, beginning at midnight. These fixed orbits do not predict exact dates. Try <a href="?world=Earth&amp;equinox=2026-03-20#seasons">Earth</a> or <a href="?world=Custom&amp;ecc=0#seasons">a circle</a>.</p>
+<p><a href="guides/spin-lab.html#q295">How can I calculate the length of each season on Mars or another planet from solar longitude?</a></p>
+</section>
+<section id="apsides" class="comparison">
+<h2>Check a perihelion spreadsheet</h2>
+<p>Which step turns a dimensionless perturbation sum into arcseconds per year? Rebuild the Mercury row in the worked example using rounded mass ratios and distances. Change how many powers of the radius ratio you keep.</p>
+<form id="apsides-form" aria-controls="apsides-results">
+<div class="quick-grid">
+<label>Series terms including 1 <input name="terms" type="number" value="3" min="1" max="24" step="1" required></label>
+</div>
+<button>Rebuild the row</button> <span role="status">Loading…</span>
+</form>
+<div id="apsides-results" hidden>
+<p id="apsides-summary"></p>
+<div class="table-scroll result-rows reader-results" tabindex="0" aria-label="Calculation results"><table><thead><tr><th>Perturber</th><th>Mass / Sun</th><th>Orbit (AU)</th><th>Weighted term</th><th>Rate (″/yr)</th></tr></thead><tbody id="contributions"></tbody></table></div>
+</div>
+<p><a href="guides/spin-lab.html#q246">Why does a spreadsheet calculation of planetary apsidal precession disagree with a published table?</a></p>
+</section>
+</main>
+<script src="vendor/astronomy-engine-2.1.19.js"></script>
+<script type="module" src="spin-lab.js"></script>
+</html>

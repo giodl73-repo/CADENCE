@@ -10,6 +10,7 @@
 <p>Find when two or three bodies last appeared close together from a chosen site. CADENCE measures the widest separation between any two selected bodies.</p>
 <p><a href="planet-precessions.html">Compare planetary orbital directions</a> to look for alignments of perihelia and ascending nodes.</p>
 <p><a href="galilean.html">Explore conjunctions and resonance among Jupiter’s moons</a>.</p>
+<p><a href="#great-conjunction-search">Find Jupiter–Saturn conjunctions close to a solstice</a>.</p>
 <section>
 <h2>Search the sky</h2>
 <form id="sky-query">
@@ -55,6 +56,20 @@
 <p>The observing check starts at closest approach and samples up to 24 hours on either side in 10-minute steps, stopping once the bodies exceed the separation limit. It uses a level geometric horizon at sea level, without refraction, local terrain, weather, or a brightness model.</p>
 <p>Positions come from <a href="https://github.com/cosinekitty/astronomy">Astronomy Engine</a>. Ancient times of day and apparent positions depend on the model of Earth’s rotation.</p>
 </section>
+<section class="comparison" id="great-conjunction-search">
+<h2>When did a great conjunction and a solstice last overlap?</h2>
+<p>Search for Jupiter and Saturn at the same geocentric ecliptic longitude near either solstice. Both modeled events must fall within the selected years and the maximum span.</p>
+<form class="controls" id="great-conjunction-form">
+<label>First year <input name="firstYear" type="number" min="1900" max="2100" value="1900" required></label>
+<label>Last year <input name="lastYear" type="number" min="1900" max="2100" value="2026" required></label>
+<label>Maximum span (hours) <input name="hours" type="number" min="0" max="720" step="any" value="24" required></label>
+<button type="submit">Find latest overlap</button>
+</form>
+<p id="great-conjunction-status" role="status"></p>
+<ol id="great-conjunction-results"></ol>
+<p><a id="great-conjunction-link" hidden>Link to this search</a></p>
+</section>
 </main>
 <script type="module" src="conjunctions.js"></script>
+<script type="module" src="great-conjunction-view.js"></script>
 </html>

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CADENCE | Lunar windows</title>
+<link rel="stylesheet" href="style.css">
+<header><a href="index.html">CADENCE</a><nav><a href="libration.html">Libration</a><a href="eclipse-geometry.html">Eclipse geometry</a><a href="guides/moon-questions.html">Methods and sources</a><a href="guides/">All guides</a></nav></header>
+<main>
+<h1>Lunar windows</h1>
+<p>Find <a href="#limb">sunlight at the lunar limb</a>, plot <a href="#turns">monthly turns</a>, measure <a href="#shadow">eclipse seasons</a> and compare <a href="#pairs">ancient eclipse paths</a>.</p>
+<section id="limb">
+<h2>Can I see this lunar feature in sunlight?</h2>
+<p>Start at the center of Mare Orientale, just beyond the Moon’s average western edge. The first angle measures how far the observer is above the horizon at the feature. The second measures the Sun there. Raise either minimum to see which dates survive.</p>
+<form id="feature" aria-controls="feature-results">
+<div class="quick-grid">
+<label>Observing site <select name="site" required><option>Greenwich</option><option>San Francisco</option><option>Sydney</option></select></label>
+<label>Feature longitude (° east) <input name="lon" type="number" min="-180" max="180" step="any" value="-94.67" required></label>
+<label>Feature latitude (° north) <input name="lat" type="number" min="-90" max="90" step="any" value="-19.87" required></label>
+<label>Minimum observer angle (°) <input name="view" type="number" min="0" max="90" step="any" value="1" required></label>
+<label>Minimum Sun angle (°) <input name="light" type="number" min="0" max="90" step="any" value="5" required></label>
+</div>
+<button>Find viewing times</button> <span role="status">Loading sky samples…</span>
+</form>
+<div id="feature-results" hidden>
+<p id="feature-count" role="status"></p>
+<div class="table-scroll result-rows" tabindex="0" aria-label="Qualifying two-hour samples">
+<table><thead><tr><th>2026 (UT)</th><th>Moon altitude at site</th><th>Observer at feature</th><th>Sun at feature</th><th>Sub-observer lon, lat</th><th>Lit disk</th></tr></thead><tbody id="feature-rows"></tbody></table>
+</div>
+</div>
+<p>JPL Horizons samples every two hours in 2026, with the Moon at least 10° up and the Sun below civil twilight. Terrain, weather, lunar eclipses and telescope resolution are unmodeled. <a href="guides/moon-questions.html#q45">How to check a candidate</a> · <a href="data/lunar-sites.json" download>Site data</a></p>
+</section>
+<section class="comparison" id="turns">
+<h2>When does the Moon turn back?</h2>
+<p>Choose a monthly clock. The first declination extreme marks phase zero. Each dot shows how far through that clock the next turn happened. Dots can cross the wrap from 1 to 0.</p>
+<form id="fold" aria-controls="fold-results">
+<div class="controls">
+<label>First year <input name="first" type="number" min="1900" max="2100" value="2008" required></label>
+<label>Last year <input name="last" type="number" min="1900" max="2100" value="2026" required></label>
+<label>Turn <select name="pole" required><option value="north">Northern</option><option value="south">Southern</option></select></label>
+<label>Fold by <select name="period" required><option value="27.321661">Sidereal · 27.321661 d</option><option value="27.321582">Tropical · 27.321582 d</option><option value="27.212221">Draconic · 27.212221 d</option><option value="29.530589">Synodic · 29.530589 d</option></select></label>
+<button>Plot turns</button> <span role="status">Loading model…</span>
+</div></form>
+<div id="fold-results" hidden>
+<p id="fold-count" role="status"></p>
+<canvas id="fold-chart" width="900" height="300" aria-label="Month phase of each turn by date. Gold points come earlier than one chosen period, teal later."></canvas>
+<p>Gold means earlier than one period after the previous turn. Teal means later. The table also gives the cumulative offset without wrapping it.</p>
+<details><summary>Inspect all declination extremes</summary>
+<div class="table-scroll result-rows" tabindex="0" aria-label="Modeled turns">
+<table><thead><tr><th>Turn (UT)</th><th>Declination</th><th>Phase</th><th>Interval minus clock (h)</th><th>Cumulative offset (d)</th></tr></thead><tbody id="fold-rows"></tbody></table>
+</div></details>
+</div>
+<p><a href="guides/moon-questions.html#q42">How to read a folded month</a> · <a href="lunar.html">Explore the 18.6-year envelope</a></p>
+</section>
+<section class="comparison" id="shadow">
+<h2>How long can the Moon reach Earth’s umbra?</h2>
+<p>Measure the time for which a Moon at the current distance could touch the dark inner shadow somewhere in its orbital plane. Compare with partial and total lunar eclipse peaks from Astronomy Engine. A window can pass without a Full Moon.</p>
+<form id="season" aria-controls="season-results" class="controls">
+<label>First year <input name="from" type="number" min="1900" max="2100" value="1900" required></label>
+<label>Last year <input name="to" type="number" min="1900" max="2100" value="2100" required></label>
+<button>Measure windows</button> <span role="status">Loading model…</span>
+</form>
+<div id="season-results" hidden>
+<p id="season-count" role="status"></p>
+<p id="outside"></p>
+<div class="table-scroll result-rows" tabindex="0" aria-label="Eligibility windows by midpoint year">
+<table><thead><tr><th>Open (UT)</th><th>Close (UT)</th><th>Days</th><th>Modeled umbral peak (UT)</th></tr></thead><tbody id="season-rows"></tbody></table>
+</div>
+</div>
+<p>Windows use midpoint year, a moving orbital plane and an enlarged spherical Earth. <a href="guides/moon-questions.html#q39">Assumptions and grazing eclipses</a> · <a href="data/lunar-windows.json" download>Windows and monthly turns</a></p>
+</section>
+<section class="comparison" id="pairs">
+<h2>Do the same paths return after 2,308 years?</h2>
+<p>Compare seven pairs per group. Each pair is 28,546 lunations apart. Measure the distance between the two points of greatest eclipse, then try a different Earth rotation estimate for the earlier date.</p>
+<form id="pair" aria-controls="pair-results" class="controls">
+<label>Maximum separation (km) <input name="cutoff" type="number" min="0" max="20040" step="any" value="250" required></label>
+<label>Earlier ΔT offset (s) <select name="shift" required><option>-600</option><option>-300</option><option selected>0</option><option>300</option><option>600</option></select></label>
+<button>Compare pairs</button> <span role="status">Loading eclipse pairs…</span>
+</form>
+<div id="pair-results" hidden>
+<p id="pair-count" role="status"></p>
+<div class="table-scroll"><table><thead><tr><th>Saros</th><th>Within limit</th><th>Median km</th><th>|Δγ|</th><th>|Δ magnitude|</th><th>|Δ duration| (s)</th><th>Original UT gap (min)</th></tr></thead><tbody id="pair-stats"></tbody></table></div>
+<p>All differences above are medians of absolute values. UT gap is the shortest difference in time of day. The offset moves only the earlier longitude by 1° east per 240 added seconds. This sensitivity test leaves the catalog’s other values fixed.</p>
+<details><summary>Inspect the 21 pairs</summary>
+<div class="table-scroll result-rows" tabindex="0" aria-label="Eclipse pair details">
+<table><thead><tr><th>Saros</th><th>Earlier date</th><th>Later date</th><th>Type</th><th>TD days</th><th>Earlier ΔT minus later (s)</th><th>Separation (km)</th></tr></thead><tbody id="pair-rows"></tbody></table>
+</div></details>
+</div>
+<p>NASA catalog dates at greatest eclipse use astronomical years with year zero and the Julian calendar before the Gregorian reform. Points can be close while paths differ. <a href="guides/moon-questions.html#q37">Why 42 and 118 stand out</a> · <a href="data/saros-pairs.json" download>Derived comparisons</a> · <a href="saros-map.html">Map a Saros</a></p>
+</section>
+</main>
+<script type="module" src="lunar-windows.js"></script>
+</html>

@@ -4,26 +4,42 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CADENCE | Deep Time Overlaps</title>
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="deep-time.css">
 <header><a href="index.html">CADENCE</a><nav><a href="galactic.html">Galactic orbit</a><a href="overlap.html">Calendar-date overlaps</a><a href="conjunctions.html">Sky conjunctions</a></nav></header>
 <main class="deep-time">
 <h1>Deep Time Overlaps</h1>
-<p>Find when two or more events could fit in the same window, measured in millions of years before present.</p>
+<p>Find the smallest time window that fits two or more records. Ages run from older to younger. One Ma is a million years ago, one ka is a thousand years ago.</p>
+<nav class="deep-nav"><a href="sources/ages.html">Browse age series</a><a href="#deep-findings">See results</a><a href="#deep-research">Save or replay</a><a href="guides/deep-time.html">Methods and examples</a></nav>
+<p id="deep-snapshot" role="status"></p>
+<p id="deep-replay-note" role="status" hidden></p>
 <section>
 <h2>Choose a comparison</h2>
+<div id="deep-presets">
+<div class="controls"><button type="button" id="deep-ice" disabled>Last Glacial Maximum and perihelion</button><button type="button" id="deep-cycles" disabled>Three orbital cycles and an isotope peak</button></div>
+<div class="controls"><button type="button" id="deep-caves" disabled>Orbit and two cave records</button><button type="button" id="deep-archives" disabled>Orbit, caves and marine isotopes</button></div>
+<div class="controls"><button type="button" id="deep-terminations" disabled>Glacial terminations, precession and tilt</button>
+<button type="button" id="deep-sunlight" disabled>Summer sunlight and ice loss</button>
+<button type="button" id="deep-caloric" disabled>Brightest half-year, precession, tilt and ice loss</button></div>
 <div class="controls"><button type="button" id="deep-earth" disabled>Impact, boundary and volcanism</button><button type="button" id="deep-galactic" disabled>Two Galactic motions and an extinction</button></div>
 <div class="controls">
 <button type="button" id="deep-cloud" disabled>Cloud encounter, iron-60 and glaciation</button>
 <button type="button" id="deep-cloud-mpt" disabled>Cloud encounter and the shift to longer ice ages</button>
 </div>
-<p>The cloud comparisons use modeled encounter ages, measured deposition intervals and published climate markers. <a href="#cloud-detectability">Test what a short exposure would leave in an archive</a> · <a href="guides/solar-galactic.html#testing-cloud-encounters-against-ice-age-records">Study assumptions and limits</a></p>
-<div id="deep-options" class="event-options" role="group" aria-label="Deep-time event series"></div>
+</div>
+<div id="deep-selected" class="controls" aria-label="Selected series"></div>
+<details id="deep-picker"><summary>Choose individual series</summary>
+<div class="controls"><button id="deep-clear" type="button">Clear selection</button><a href="sources/ages.html">Find by age, topic or evidence</a></div>
+<div id="deep-options" role="group" aria-label="Deep-time event series"></div>
+</details>
 <div class="sky-inputs">
-<label>Younger bound (Ma) <input id="deep-younger" type="number" min="0" max="550" step="0.001" value="65"></label>
-<label>Older bound (Ma) <input id="deep-older" type="number" min="0" max="550" step="0.001" value="67"></label>
-<label>Maximum span (Myr) <input id="deep-width" type="number" min="0" max="550" step="0.001" value="0.02"></label>
+<label>Younger bound (Ma) <input id="deep-younger" type="number" min="0" max="550" step="0.000001" value="65" required></label>
+<label>Older bound (Ma) <input id="deep-older" type="number" min="0" max="550" step="0.000001" value="67" required></label>
+<label>Maximum span (Myr) <input id="deep-width" type="number" min="0" max="550" step="0.000001" value="0.02" required></label>
 <label>Age-range rule <select id="deep-rule"><option value="possible">Possible overlap</option><option value="guaranteed">Guaranteed within supplied bounds</option></select></label>
 </div>
-<details>
+<p id="deep-scale"></p>
+<p>Possible uses any age inside each range. Guaranteed requires all of each contributing range to fit. A zero span tests the same age. Sample brackets and rounded markers retain their original precision.</p>
+<details id="deep-settings">
 <summary>Teaching-model settings and custom records</summary>
 <div class="sky-inputs">
 <label>Center radial period (Myr) <input id="deep-radial" type="number" min="130" max="190" step="1" value="160"></label>
@@ -32,23 +48,186 @@
 </div>
 <p>The 27 teaching variants take every combination of radial period ±10 Myr, vertical period ±8 Myr, and vertical phase ±5 Myr, including each center. They illustrate sensitivity to assumptions.</p>
 <label>Add age ranges (TSV) <input id="deep-import" type="file" accept=".tsv,.txt"></label>
-<p>Use columns <code>event</code>, <code>younger_ma</code>, <code>older_ma</code>, <code>source</code>. Ages run from 0 to 550 Ma. Imported files stay in this browser.</p>
+<p>Use columns <code>event</code>, <code>younger_ma</code>, <code>older_ma</code>, <code>source</code>. Ages run from 0 to 550 Ma, with at most six decimal places. Repeated names group rows. Match the time origin before comparing ages. Files stay in this browser.</p>
 <p id="deep-import-status" role="status"></p>
 </details>
 </section>
-<section class="comparison">
+<section class="comparison" id="deep-findings">
 <h2>Matching windows</h2>
-<p id="deep-result" role="status">Loading the deep-time comparison…</p>
+<p id="deep-result" role="status" tabindex="-1">Loading the deep-time comparison…</p>
+<div class="controls" id="deep-limit" hidden><span id="deep-threshold"></span>
+<button type="button" id="deep-use-minimum">Use smallest span</button></div>
+<p id="deep-limits"></p>
+<details id="deep-omissions" hidden>
+<summary>What changes if I remove one condition?</summary>
+<p>Keep one target series and omit each other series in turn. A record counts once if it can join a complete match. The date range, rule and span of <span id="deep-omit-width"></span> stay fixed.</p>
+<label for="deep-omit-target">Count records from</label>
+<select id="deep-omit-target"></select>
+<p role="status" id="deep-omit-summary"></p>
+<div id="deep-omit-results" hidden>
+<div class="omit-head" aria-hidden="true"><span>Omitted condition</span><span>Target matches</span><span>Minimum span</span></div>
+<ul id="deep-omit-rows" aria-label="Target matches and smallest possible span after each omission"></ul>
+<p id="deep-omit-model" hidden>A fixed target record counts if it fits in any one teaching variant. The retained Galactic conditions must share that variant.</p>
+<p>A gain shows which condition excluded a record under these settings. Shared inputs and overlapping age ranges can leave several conditions giving the same count. A shorter minimum span can involve a different record.</p>
+<div class="controls"><button type="button" id="deep-omit-csv">Download comparisons (CSV)</button>
+<a id="deep-omit-share">Link to this test</a>
+<a href="guides/deep-time.html#removing-one-condition">Method and CSV key</a></div>
+</div>
+</details>
+<div id="deep-onsets" hidden>
+<h3>How many glacial onsets fit?</h3>
+<p id="deep-onset-result"></p>
+<div class="controls"><button id="deep-onset-switch" type="button">Include the three starred events</button>
+<a href="guides/deep-time.html#glacial-termination-onsets">Which dates are used?</a></div>
+<div class="controls" id="deep-solar-choices" hidden>
+<label for="deep-solar-measure">Compare the onsets with</label>
+<select id="deep-solar-measure"></select>
+<a href="guides/deep-time.html#summer-sunlight">How the measures differ</a>
+<a href="compare.html#skipped-peaks">Count skipped peaks</a>
+</div>
+<div class="onset-head" aria-hidden="true"><span>Onset and central age</span><span>Center fits?</span><span>Age estimates that fit</span></div>
+<ul id="deep-onset-rows"></ul>
+<p id="deep-onset-distribution"></p>
+<p class="chron-note">Each history uses the same North Atlantic age model for every onset. The rows use point ages in place of the published ranges above. An age outside the search bounds is excluded. Only the chronology varies. Other records keep your range rule.</p>
+<details id="deep-lags">
+<summary>What if glacial changes begin earlier or later?</summary>
+<p>Shift every onset by the same amount to test a lead or delay. Keep your other records and span fixed. Only event estimates inside the age filter at all 21 positions enter this chart.</p>
+<div id="deep-lag-controls">
+<p class="chron-note">Bar height shows the share of estimates that fit, from 0 to 100%. The center line is 50%. Select a bar or move the slider for counts.</p>
+<div id="deep-lag-bars" aria-hidden="true"></div>
+<div class="lag-axis" aria-hidden="true"><span>10 kyr earlier</span><span>Together</span><span>10 kyr later</span></div>
+<label for="deep-lag">Test the timing of the glacial onset</label>
+<input type="range" id="deep-lag" min="-10" max="10" step="1" value="0">
+<output id="deep-lag-reading" for="deep-lag"></output>
+<ul id="deep-lag-events" aria-label="Fits at this timing by onset"></ul>
+<button type="button" id="deep-lag-reset">Return to zero</button>
+</div>
+<p id="deep-lag-summary"></p>
+<div id="deep-lag-check" hidden>
+<h4>How often do other timings do as well?</h4>
+<p id="deep-lag-rotations"></p>
+<ul id="deep-lag-scores"></ul>
+<button type="button" id="deep-lag-download">Download the 21 offsets (CSV)</button>
+<p class="chron-note">Every history moves by the same number of years. The comparison repeats the 21 offsets with your chosen records, directions and span held fixed. Other choices you tried are outside this test. <a href="guides/deep-time.html#testing-the-lag-search">Read the method and limits</a></p>
+</div>
+<p class="chron-note">The estimates share the same events. A close fit alone cannot tell us what caused the change. Moving the slider leaves the main search and the history CSV unchanged.</p>
+</details>
+<details id="deep-trials" hidden>
+<summary>Compare all 36 orbital and sunlight choices</summary>
+<p>Some peaks occur more often than others. Compare each choice with other placements of the same glacial dates, then let every placement choose among all 36. <a href="guides/deep-time.html#testing-36-choices">What counts as a choice?</a></p>
+<p id="deep-trial-status" role="status"></p>
+<button type="button" id="deep-trial-retry" hidden>Retry comparison</button>
+<div id="deep-trial-results" hidden>
+<div class="controls">
+<label for="deep-trial-mode">Timing</label>
+<select id="deep-trial-mode">
+<option value="best">Best of 21 offsets</option>
+<option value="zero">Zero lag only</option>
+</select>
+<button type="button" id="deep-trial-events"></button>
+</div>
+<p id="deep-trial-current" aria-live="polite"></p>
+<p id="deep-trial-top"></p>
+<p id="deep-trial-key">Smaller percentages mean fewer rotations do as well. <strong>One choice</strong> keeps the condition fixed. <strong>Any of 36</strong> lets every rotation find its highest rank across all choices. Select a condition to inspect its events.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="All 36 conditions in rank order">
+<table aria-describedby="deep-trial-key">
+<caption id="deep-trial-caption"></caption>
+<thead><tr><th scope="col">Condition</th><th scope="col">Fits</th><th scope="col">Onset timing</th><th scope="col">One choice</th><th scope="col">Any of 36</th></tr></thead>
+<tbody id="deep-trial-rows"></tbody>
+</table>
+</div>
+<p class="chron-note">An offset at 10 kyr in either direction reaches the edge of the scan. This comparison holds the onset set, date range, span and matching rule fixed. Its ranks depend on those settings and on the circular timing model.</p>
+<div class="controls">
+<button type="button" id="deep-trial-download">Download all 36 choices (CSV)</button>
+<a id="deep-trial-share">Link to these rankings</a>
+</div>
+</div>
+</details>
+<div class="controls"><button type="button" id="deep-onset-download">Download 1,000 histories (CSV)</button>
+<a href="#deep-research">Save the complete comparison</a></div>
+</div>
+<div id="deep-archives-check" hidden>
+<h3>Can the records fit the same orbital window?</h3>
+<p id="deep-archives-summary"></p>
+<ul id="deep-archives-rows" aria-label="Minimum span for each comparison"></ul>
+<p>Each middle row adds just that record to the orbit. Bars show the minimum span. The vertical mark is your limit. <a href="guides/deep-time.html#cave-records">Read the cave study</a></p>
+<div class="controls"><a href="#deep-dating" id="deep-bounds-link">Test dating uncertainty</a><a href="#deep-chronology" id="deep-clock-link">Change marine ages</a></div>
+</div>
 <p id="deep-cloud-scope" hidden>The cloud encounter age comes from a model. Iron-60 measurements date deposition, and climate records place changes in glaciation. A shared window establishes timing compatibility under these age bounds. <a href="guides/solar-galactic.html#testing-cloud-encounters-against-ice-age-records">Trace the sources and assumptions</a></p>
-<canvas id="deep-chart" width="1100" height="220" aria-label="Selected deep-time events and support for simultaneous time windows"></canvas>
-<p class="timeline-key"><span>┃ Age marker</span><span>━ Published age band</span><span>▰ Matching end ages, brighter where more models agree</span></p>
+<details id="deep-directions" hidden>
+<summary id="deep-direction-title">Compare highs and lows</summary>
+<p id="deep-direction-result" role="status"></p>
+<p>Each row chooses a high or low for every variable. The table keeps your age range, dating choices and matching rule. The end age uses that row’s shortest span. Open a row to try it with your current limit.</p>
+<div class="controls"><button type="button" id="deep-direction-download">Download table (CSV)</button>
+<a href="guides/deep-time.html#choosing-highs-and-lows">How the search works</a></div>
+<div class="table-scroll" tabindex="0" role="region" aria-label="High and low combinations">
+<table><caption>All combinations by shortest span</caption>
+<thead id="deep-direction-head"></thead><tbody id="deep-direction-rows"></tbody></table>
+</div>
+<div id="deep-direction-timing">
+<h3>How often can a timing shift match the best result?</h3>
+<ul id="deep-direction-counts"></ul>
+<p>Each test shifts one archive’s highs and lows together, keeping all other records fixed. A shift counts if any combination fits within the shortest span above. Shifts that cut a range are excluded. Nearby shifts are related. These fractions describe this search only.</p>
+</div>
+</details>
+<div class="controls" id="deep-chart-controls" hidden>
+<button type="button" id="deep-previous">← Older band</button>
+<button type="button" id="deep-next">Newer band →</button>
+<button type="button" id="deep-zoom" aria-pressed="false">Zoom to match</button>
+<span id="deep-band-status" role="status"></span>
+</div>
+<canvas id="deep-chart" width="1100" height="220" aria-label="Selected deep-time events and support for simultaneous time windows" aria-describedby="deep-band-status deep-result"></canvas>
+<p class="timeline-key"><span>━ Age or range</span><span id="deep-model-key">━ Galactic model</span><span>▰ Matching end ages</span><span id="deep-window-key">┃ Inspected window end</span></p>
+<p id="deep-empty"></p>
+<div id="deep-inspector" hidden><h3 id="deep-inspect-title" tabindex="-1"></h3><div id="deep-evidence" aria-live="polite"></div></div>
 <div class="table-scroll"><table>
 <thead><tr><th scope="col">Window end age (Ma)</th><th scope="col">Support at that age</th><th scope="col">Evidence</th></tr></thead>
 <tbody id="deep-matches"></tbody>
 </table></div>
-<p id="deep-evidence" aria-live="polite"></p>
+<div id="deep-sensitivity" hidden>
+<h3>How often does this combination fit?</h3>
+<p>Each cell counts records that can join at least one complete match, out of all eligible records in that row. Each record counts once per column. Select a span to try it.</p>
+<div class="table-scroll"><table><thead id="deep-spans"></thead><tbody id="deep-counts"></tbody></table></div>
+<p id="deep-count-note"></p>
+</div>
+<div id="deep-dating" hidden>
+<h3>Does the choice of age bounds matter?</h3>
+<p id="deep-other-bounds"></p>
+<div class="controls"><button type="button" id="deep-swap-bounds"></button>
+<a href="guides/deep-time.html#cave-records">How the Nevada ages were selected</a></div>
+<p>The same Devils Hole 2 samples use either neighboring sample ages or the center age ± its reported 2σ. Neither accounts for every source of error.</p>
+</div>
+<div id="deep-chronology" hidden>
+<h3>Would a different chronology change the match?</h3>
+<p id="deep-alternate"></p>
+<div class="controls"><button type="button" id="deep-swap-ages"></button>
+<a href="guides/deep-time.html#changing-the-chronology">What changes and what stays fixed</a></div>
+<p>Both age models use the same LR04 isotope samples. The age filter can include different records after a switch. Save each version separately.</p>
+</div>
+<div id="deep-offsets" hidden>
+<h3>Would shifting one series produce as many matches?</h3>
+<label>Move these records together <select id="deep-offset-series"></select></label>
+<p id="deep-offset-result" role="status"></p>
+<div id="deep-offset-bars"></div>
+<p id="deep-offset-note"></p>
+<p>All other series stay fixed. Neighboring offsets are strongly related. The fraction describes these shifted records and depends on your search choices. <a href="guides/deep-time.html#moving-one-series">How to read this test</a></p>
+</div>
 <p><a id="deep-share">Link to this comparison</a> · <a href="guides/deep-time.html">Methods and sources</a></p>
-<details><summary>Selected source records</summary><ul id="deep-sources"></ul></details>
+<details id="deep-records"><summary>Selected source records</summary><p id="deep-source-note"></p><div id="deep-sources"></div></details>
+</section>
+<section class="comparison" id="deep-research">
+<h2>Save or replay this comparison</h2>
+<p>A link uses the current site data. A bundle saves the full selected series, including selected local rows, teaching variants, results and available credits. Review sources and private data before sharing.</p>
+<div class="controls">
+<button type="button" id="download-deep-bundle" disabled>Download comparison JSON</button>
+<button type="button" id="deep-live" hidden>Return to live records</button>
+<label>Open comparison JSON <input type="file" id="open-deep-bundle" accept=".json,application/json"></label>
+</div>
+<p id="deep-bundle-status" role="status"></p>
+<h3>Separate check with multiple timing shifts</h3>
+<p>Keep the first selected series fixed and rotate each of the others independently over the age span. Each series gets the same shift in every variant. This can change the relationships between orbital features. <a href="guides/deep-time.html#baseline-and-source-coverage">How to interpret this baseline</a></p>
+<button id="deep-shift" type="button" disabled>Run 99 timing shifts</button>
+<p id="deep-baseline" role="status"></p>
 </section>
 <section class="comparison" id="deep-phase-map">
 <h2>Galactic phase map</h2>
@@ -86,12 +265,6 @@
 <p><a href="guides/solar-galactic.html#injecting-pulses-into-the-eltanin-isotope-profiles">See the measured Indian Ocean sediment comparison</a>.</p>
 <p><a href="guides/solar-galactic.html#a-same-core-benchmark-at-the-last-reversal">See how averaging changes a measured reversal signal in a younger Indian Ocean core</a>.</p>
 <p><a href="guides/solar-galactic.html#does-pulse-shape-change-the-eltanin-result">Compare a constant pulse with a pulse shaped like the measured reversal</a>.</p>
-</section>
-<section class="comparison">
-<h2>Shifted-timeline baseline</h2>
-<p>Keep the first selected series fixed and shift each of the others. Each series gets the same shift in every variant, preserving its spacing and age ranges. Compare how many variants produce at least one joint match anywhere in the selected age span.</p>
-<button id="deep-shift" type="button">Run 99 timing shifts</button>
-<p id="deep-baseline" role="status"></p>
 </section>
 </main>
 <script type="module" src="deep-time.js"></script>

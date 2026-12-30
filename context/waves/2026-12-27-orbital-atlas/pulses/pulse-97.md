@@ -1,0 +1,13 @@
+# Pulse 97 — Glacial onset histories and linked climate plots
+
+[The glacial preset](../../../../guides/deep-time.md#glacial-termination-onsets) uses the six full or all nine onsets in [Hobart et al. Table 1](https://doi.org/10.1038/s41561-023-01235-x). The [generator](../../../../scripts/glacial_ages.py) verifies the four [Zenodo v3 files](https://zenodo.org/records/14796413). It interpolates each central age onto a fixed U1308 depth and reads the age of that depth across 1,000 complete histories. The two isotope tables share all 6,541 measurements. The revised grid has 6,428 finite ages. The largest change at a matched sample is 10.7750288 kyr. Paired isotope profiles for the full published uncertainty analysis remain unavailable.
+
+With a precession low, a tilt high and at most 5,000 years between the three records, two published onset ranges fit. Only one central onset age fits. Of 1,000 histories, 21 have zero matches, 505 have one and 474 have two. The [lag scan](../../../../web/glacial-chronology.js) uses the same event estimates at each position. The 1,453 fits at zero rise to 3,829 when the onset leads by 5,000 years. Searching 21 offsets can increase the best count by chance. The CSV preserves the unshifted chronology columns and the replay bundle includes the scan.
+
+[Climate comparison](../../../../guides/ice-ages.md#interactive-comparison) loads the packaged La2004 solution. The cursor links sunlight at interpolated orbital elements to each original sea-level sample. At 21 ka BP the default is 469.4 W/m² and −118.6 m. Opening the original IMCCE file extends the long-cycle view from 2 to 8 million years. The four crossings, solar range, phase scores and sea-level rankings agreed at display precision with the packaged orbit.
+
+## Verification
+
+- The [phase check](../../../../scripts/check-termination-phases.py) recovered precession R of 0.827 for six and 0.760 for nine, with the 100,000-trial stochastic check. The [independent onset tests](../../../../scripts/glacial-chronology.test.mjs) move the other records in the opposite direction to verify every lag. [Browser tests](../../../../scripts/check_climate.py) cover 320 pixel layouts, missing resources, malformed input, delayed fetch and switching the orbit.
+- Reproduced 40 datasets, 55 source notices, 69 calendar series and 35 age series with 1,061 entries. All 68 snapshot inputs agreed under LF and CRLF. Snapshot `b47532eafdf864e4ebb9e52eaff396f8e5f106306c568c8b05cdb09fb88a6716`.
+- Formatting, 18 Rust tests, 20 Python tests, 164 JavaScript tests, both collections of 100 requests and the Pages-prefix Chromium suite passed. The new derivative is credited under CC BY 4.0. Sixteen existing files retain a review notice.

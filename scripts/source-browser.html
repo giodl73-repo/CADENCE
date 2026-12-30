@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data sources and event series | CADENCE</title>
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../sources.css">
+<header><strong>CADENCE</strong><nav aria-label="Main navigation">
+<a href="../">Quick search</a><a href="../overlap.html">Find overlaps</a>
+<a href="../guides/">Explorers and guides</a></nav></header>
+<main id="catalog" data-snapshot="@snapshot@">
+<div class="intro">
+<div><h1>Data sources</h1>
+<p>Trace a measurement to its source or choose calendar events and geological ages to study.</p></div>
+<div class="stamp"><a href="../data/catalog.json" download>Download catalog JSON</a>
+<small>Snapshot <code>@short@</code></small></div>
+</div>
+<nav class="views" aria-label="Catalog view">
+<a id="files-link" href="./#files">Data files <span>@datasets@</span></a>
+<a id="events-link" href="?view=events#events">Event series <span>@series@</span></a>
+<a id="ages-link" href="ages.html">Age series <span>@ages@</span></a>
+</nav>
+<p id="catalog-change" role="status" hidden>This link used an earlier catalog snapshot. The available records and credits are from the current build.</p>
+<noscript><p>You can read both lists below. Enable JavaScript to search and send a selection to Find overlaps.</p></noscript>
+<div id="filters" hidden>
+<div class="filter-grid">
+<label>Search the catalog<input id="source-query" type="search" placeholder="LR04, sunspots, CC BY-NC…"></label>
+<label>Topic<select id="source-topic"><option value="">All topics</option></select></label>
+<label>Evidence<select id="source-kind"><option value="">All types</option></select></label>
+<label id="status-filter">Reuse notes<select id="source-status">
+<option value="">All files</option><option value="documented">Source terms located</option>
+<option value="method">Calculated output</option><option value="review">Review needed</option>
+<option value="nc">Includes CC BY-NC</option>
+</select></label>
+<label id="year-filter" hidden>Has a record in year<input id="source-year" type="text" placeholder="1986 or 136 BCE"></label>
+<button id="reset-filters" type="button">Reset filters</button>
+</div>
+<div class="results-line">
+<span id="source-count" role="status"></span>
+<a id="share-view" href="./">Link to this view</a>
+</div>
+</div>
+<div id="files">
+<h2 class="sr-only">Packaged data files</h2>
+<details class="legend"><summary>Reading the reuse notes · @review@ files need review</summary>
+<p>Checked @date@. For @documented@ files the providers describe terms or attribution. Another @method@ contain calculated results. The other @review@ need follow-up on at least one input. A software license covers its code. Each input retains its own terms.</p>
+<p>Read the <a href="../guides/source-review.html">review guide</a> before redistributing files. Credits identify the publisher, changes, regeneration method and SHA-256 hash.</p></details>
+<div id="file-cards">@files@</div>
+</div>
+<div id="events">
+<h2 class="sr-only">Calendar event series</h2>
+<p class="coverage">@records@ rows from @archives@ event archives. The first and last dates can span gaps. Times follow each source’s clock. <a href="../guides/source-review.html#calendar-series">How to compare them</a></p>
+@checks@
+@clocks@
+<div class="event-layout">
+<div>
+<a class="mobile-choices" id="jump-choices" href="#comparison" hidden>Review selection</a>
+<div class="examples" id="examples" hidden>
+<strong>Try a selection</strong>
+<button type="button" data-example="season">Perihelion + solstice</button>
+<button type="button" data-example="eclipse">Eclipse + New Moon + perigee</button>
+<button type="button" data-example="ocean">M6 current + solstice</button>
+<button type="button" data-example="babylon">Babylon eclipse</button>
+</div>
+<div id="series-list" data-counterparts="@counterparts@">@events@</div>
+</div>
+<aside id="comparison" aria-labelledby="comparison-title" hidden>
+<div class="panel-title"><h2 id="comparison-title" tabindex="-1">Your comparison</h2>
+<button type="button" id="clear-series">Clear</button></div>
+<p id="selection-hint">Choose at least two series. Your selections stay checked when you filter.</p>
+<div id="chosen-series"></div>
+<p id="shared-years"></p>
+<p id="duplicate-warning" role="status"></p>
+<form id="compare-series" novalidate>
+<div class="dates">
+<label>On or after<input id="series-after" placeholder="Optional" type="text"></label>
+<label>On or before<input id="series-before" type="text" value="@date@" required></label>
+<label>Span in days<input id="series-days" type="number" min="0" step="1" value="20" required></label>
+<label>For ranges<select id="series-certainty">
+<option value="possible">Possible</option><option value="guaranteed">Guaranteed</option>
+</select></label>
+</div>
+<details><summary>Which dates count?</summary>
+<p>Use YYYY-MM-DD. Year 0000 means 1 BCE. For 136 BCE use <code>-000135</code> as the year. Leave the first date empty to include earlier records.</p>
+<p>Possible allows part of each interval inside the window. Guaranteed requires each whole interval to fit. A span of zero means the same calendar day.</p></details>
+<p id="selection-status" role="status"></p>
+<p id="coverage-warning" role="status"></p>
+<button id="compare-open" type="submit" disabled>Open in Find overlaps</button>
+</form>
+<a href="#events-link" id="back-to-series">Back to series</a>
+</aside>
+</div>
+</div>
+<p class="scope">The catalog covers packaged data. Additional dates can come from <a href="../guides/overlap.html">imports and calculations</a>. For ages in thousands or millions of years, use the <a href="../compare.html#historical-title">climate comparison</a> or <a href="../deep-time.html">deep time explorer</a>.</p>
+</main>
+<script type="module" src="../sources.js"></script>
+</html>

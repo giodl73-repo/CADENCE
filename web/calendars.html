@@ -10,6 +10,12 @@
 <p>Find the 24 Chinese solar terms, Hebrew leap months, and tabular Islamic month starts alongside available local Ramadan reports.</p>
 <label>Gregorian year <input id="calendar-year" type="number" min="1900" max="2100" value="2026" required></label>
 <p id="calendar-status" role="status"></p>
+<details class="comparison" id="lunations">
+<summary>Compare Gregorian months with lunar months</summary>
+<p id="calendar-drift" role="status"></p>
+<div class="table-scroll"><table><thead><tr><th>Civil month</th><th>Days</th><th>Days minus one mean lunation</th></tr></thead><tbody id="civil-rows"></tbody></table></div>
+<p>One mean synodic month here is 29.530589 days. Individual lunations vary. <a href="guides/sky-history.html#q98">Where the extra days go</a> · <a href="guides/sky-history.html#q99">Why 365.2425?</a></p>
+</details>
 <p>Solar-term instants use UTC. Calendar starts show the civil date containing the daylight portion of the calendar day. Religious observance can begin the previous evening.</p>
 <div class="table-scroll"><table>
 <thead><tr><th scope="col">Date</th><th scope="col">Event</th><th scope="col">Convention</th><th scope="col">Compare with New Moon</th></tr></thead>

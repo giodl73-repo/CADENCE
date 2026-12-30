@@ -1,5 +1,6 @@
 import { loadEphemeris } from "./ephemeris.js";
-import { hour, lunarPhases, phaseWindow, tidalRanges } from "./harbor-tides-model.js";
+import { hour, lunarPhases, moonPassages, phaseWindow, quantiles, tidalRanges, tideTurns } from "./harbor-tides-model.js";
+import { bindComparison, tableRows } from "./field-tools.js";
 
 const phase = document.getElementById("tides-phase");
 const status = document.getElementById("tides-status");
@@ -106,7 +107,29 @@ try {
 
   render();
   phase.disabled = false;
-  phase.addEventListener("change", render);
+  phase.addEventListener("change", () => {
+    render();
+    const url = new URL(location.href);
+    url.searchParams.set("phase", stamp(phases[Number(phase.value)].time).slice(0, 10));
+    history.replaceState(null, "", url);
+  });
+  const byGauge = new Map();
+  bindComparison(document.getElementById("water"), ({ gauge, source, water, passage }) => {
+    if (!byGauge.has(gauge)) byGauge.set(gauge, moonPassages(Astronomy, gauge, start, Date.UTC(2026, 0, 1)));
+    const turns = tideTurns(data.stations[gauge][source].heightsMm, start, byGauge.get(gauge), Number(water))
+      .filter(row => passage === "Either" || row.previous.type === passage);
+    const distribution = key => quantiles(turns.map(row => row[key])).map(n => n.toFixed(1)).join(" / ");
+    document.getElementById("water-count").textContent = turns.length +
+      " sampled extrema. Hours after the previous crossing (10th / 50th / 90th percentiles) · " +
+      distribution("lag") + ". Signed hours from the nearest · " + distribution("offset") + ".";
+    document.getElementById("water-gap").textContent =
+      "Hours between successive " + (water === "1" ? "highs" : "lows") + " · " + distribution("gap") + ".";
+    tableRows(document.getElementById("water-rows"), turns.map(row => [
+      stamp(row.time), row.height.toFixed(3), row.previous.type + " " + stamp(row.previous.time),
+      row.lag.toFixed(1), row.offset.toFixed(1), row.gap ?? "—", row.change?.toFixed(3) ?? "—",
+    ]));
+  });
 } catch (error) {
   status.textContent = error.message;
+  document.querySelector('#water [role="status"]').textContent = error.message;
 }

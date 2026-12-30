@@ -1,24 +1,11 @@
 """Independent Hobart et al. phase check using the published age-depth draws."""
 import argparse
-from bisect import bisect_right
 from cmath import exp
 from pathlib import Path
 from math import pi, sin
 from statistics import median, quantiles
 
-AGES = (17.5, 133.0, 219.9, 246.3, 336.7, 429.9, 533.5, 585.1, 629.4)
-FULL = (0, 1, 3, 4, 5, 8)
-
-
-def interpolate(x, axis, values):
-    upper = bisect_right(axis, x)
-    if upper == len(axis) and x == axis[-1]:
-        return values[-1]
-    if upper == 0 or upper == len(axis):
-        raise ValueError(f"{x} is outside the interpolation grid")
-    lower = upper - 1
-    fraction = (x - axis[lower]) / (axis[upper] - axis[lower])
-    return values[lower] + fraction * (values[upper] - values[lower])
+from glacial_ages import AGES, FULL, interpolate
 
 
 def phase_function(ages, series):

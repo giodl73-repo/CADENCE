@@ -1,3 +1,5 @@
+import { bindCursor } from "./field-tools.js";
+
 const get = id => document.getElementById(id);
 const year = get("axis-year");
 const origin = get("axis-origin");
@@ -54,13 +56,16 @@ try {
   const response = await fetch("cadence.wasm");
   const { instance } = await WebAssembly.instantiate(await response.arrayBuffer());
   model = instance.exports;
-  year.addEventListener("input", render);
-  origin.addEventListener("input", render);
+  const stop = () => {
+    if (animation) cancelAnimationFrame(animation);
+    animation = undefined;
+    play.textContent = "Play";
+  };
+  bindCursor(year, "years", () => { stop(); render(); });
+  bindCursor(origin, "origin", render);
   play.addEventListener("click", () => {
     if (animation) {
-      cancelAnimationFrame(animation);
-      animation = undefined;
-      play.textContent = "Play";
+      year.dispatchEvent(new Event("input"));
       return;
     }
     const initial = year.valueAsNumber;

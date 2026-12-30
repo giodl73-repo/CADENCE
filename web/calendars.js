@@ -1,4 +1,6 @@
 import { calendarEvents } from "./calendar-series.js";
+import { calendarMonths } from "./history-model.js";
+import { tableRows } from "./field-tools.js";
 
 const year = document.getElementById("calendar-year");
 const table = document.getElementById("calendar-rows");
@@ -8,8 +10,17 @@ if (requested) year.value = requested;
 
 function render() {
   table.replaceChildren();
+  const drift = document.getElementById("calendar-drift");
+  const civil = document.getElementById("civil-rows");
+  drift.textContent = "";
+  civil.replaceChildren();
   try {
     const events = calendarEvents(year.valueAsNumber);
+    const months = calendarMonths(year.valueAsNumber);
+    drift.textContent = year.value + " has " + months.days + " days, " + months.excess.toFixed(3) +
+      " days more than twelve mean lunations.";
+    tableRows(civil, "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ").map((name, i) =>
+      [name, months.lengths[i], months.differences[i].toFixed(3)]));
     for (const { date, event, detail, source } of events) {
       const row = table.insertRow();
       row.insertCell().textContent = date;
@@ -33,4 +44,5 @@ function render() {
   }
 }
 year.addEventListener("input", render);
+if (location.hash === "#lunations") document.getElementById("lunations").open = true;
 render();

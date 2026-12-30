@@ -1,0 +1,107 @@
+{
+  "reports": [
+    {
+      "id": "qufu",
+      "origin": "qufu",
+      "place": "Qufu, Lu",
+      "julian": [-708, 7, 17],
+      "record": "The Spring and Autumn Annals report totality. Modern analysis supports this identification and discusses an alternative date proposed in earlier research.",
+      "source": "https://doi.org/10.3847/2041-8213/ae0461"
+    },
+    {
+      "id": "changan",
+      "origin": "changan",
+      "place": "Chang’an",
+      "julian": [-180, 3, 4],
+      "record": "A Chinese chronicle records totality. Where the shadow passed constrains Earth's past rotation.",
+      "source": "https://www.nationalacademies.org/read/10123/chapter/7"
+    },
+    {
+      "id": "babylon",
+      "origin": "babylon",
+      "place": "Babylon",
+      "julian": [-135, 4, 15],
+      "record": "The Babylonian astronomical diary BM 45745 records a total solar eclipse.",
+      "source": "https://web.astronomicalheritage.net/show-theme?idtheme=12"
+    },
+    {
+      "id": "english-annals",
+      "origin": "annals",
+      "place": "English annal",
+      "julian": [664, 5, 1],
+      "record": "The Anglo-Saxon Chronicle records the solar eclipse. The entry does not supply a precise observing station.",
+      "source": "https://eclipse.gsfc.nasa.gov/SENL/SENL200105A.pdf#page=2"
+    },
+    {
+      "id": "novgorod",
+      "origin": "novgorod",
+      "place": "Novgorod",
+      "julian": [1124, 8, 11],
+      "record": "A Novgorod chronicle describes the darkened Sun and the appearance of stars.",
+      "source": "https://astronomy.org.gg/more/articles/eclipse-quotations"
+    },
+    {
+      "id": "reichersberg",
+      "origin": "reichersberg",
+      "place": "Reichersberg",
+      "julian": [1133, 8, 2],
+      "record": "A Reichersberg account describes the eclipse around midday. A modern study compares reports from medieval Europe and the Middle East.",
+      "source": "https://doi.org/10.1177/00218286231209030"
+    },
+    {
+      "id": "novgorod-1185",
+      "origin": "annals",
+      "place": "Novgorod",
+      "julian": [1185, 5, 1],
+      "record": "The Novgorod chronicle describes strong darkening and the appearance of stars. This account and the 1124 account are separate observations.",
+      "source": "https://eclipse.gsfc.nasa.gov/SENL/SENL200105A.pdf#page=2"
+    },
+    {
+      "id": "london",
+      "origin": "greenwich",
+      "place": "London and Greenwich",
+      "julian": [1715, 4, 22],
+      "record": "Halley collected timed reports. Greenwich documentation distinguishes the Old Style civil date from the astronomical date used in some records.",
+      "source": "https://www.royalobservatorygreenwich.org/articles.php?article=1368"
+    }
+  ],
+  "naoj": "https://eco.mtk.nao.ac.jp/cgi-bin/koyomi/cande/phenomena_fy_en.cgi?year=2026",
+  "planets": [
+    {
+      "event": "Mars solar conjunction",
+      "jcst": "2026-01-09T20:41"
+    },
+    {
+      "event": "Jupiter opposition",
+      "jcst": "2026-01-10T17:42"
+    },
+    {
+      "event": "Mercury inferior conjunction",
+      "jcst": "2026-03-07T20:02"
+    },
+    {
+      "event": "Mercury inferior conjunction",
+      "jcst": "2026-07-13T10:26"
+    },
+    {
+      "event": "Neptune opposition",
+      "jcst": "2026-09-26T10:36"
+    },
+    {
+      "event": "Saturn opposition",
+      "jcst": "2026-10-04T21:29"
+    },
+    {
+      "event": "Venus inferior conjunction",
+      "jcst": "2026-10-24T12:44"
+    },
+    {
+      "event": "Mercury inferior conjunction",
+      "jcst": "2026-11-04T23:24"
+    },
+    {
+      "event": "Uranus opposition",
+      "jcst": "2026-11-26T07:41"
+    }
+  ]
+}

@@ -1,21 +1,29 @@
 import { terminations } from "./termination-ages.js";
+import { sunlight, allSunlight, onsetLink, angularDifference, interpolateOrbit } from "./sunlight.js";
+import { seaLows, severityStudy, severityCsv, windows } from "./glacial-severity.js";
+import { installPeakStudy } from "./peak-view.js";
 
 const get = id => document.getElementById(id);
 const radians = degrees => degrees * Math.PI / 180;
 const file = get("orbit-file");
 const latitude = get("latitude");
 const season = get("season");
+const climateAge = get("climate-age");
 const status = get("orbital-status");
 const alignmentAge = get("alignment-age");
 const alignmentTolerance = get("alignment-tolerance");
 const alignmentMarkers = get("alignment-markers");
 const markerNames = ["March equinox", "June solstice", "September equinox", "December solstice"];
 const includePartial = get("include-partial");
+const updatePeaks = installPeakStudy();
 const beatsMode = get("beats-mode");
 let deepSeries;
 
 let orbitalRows = [];
 let seaLevelPoints = [];
+let solarPoints = [];
+let fluxAt;
+let summerModel;
 const model = fetch("cadence.wasm")
   .then(response => {
     if (!response.ok) throw new Error("Rust model unavailable.");
@@ -25,36 +33,46 @@ const model = fetch("cadence.wasm")
   .then(({ instance }) => instance.exports)
   .catch(() => null);
 
-function parseOrbit(text) {
-  const rows = text.trim().split(/\r?\n/, 8001).map(line =>
-    line.trim().replace(/[dD]/g, "E").split(/\s+/).map(Number));
-  const complete = rows.length >= 800 && rows.every(([time, e, tilt, perihelion], index) =>
-    time === -index && e > 0 && e < 0.1 && tilt > 0.3 && tilt < 0.5 &&
-    Number.isFinite(perihelion));
+function parseOrbit(rows) {
+  const complete = Array.isArray(rows) && rows.length >= 800 && rows.every((row, index) => {
+    if (!Array.isArray(row) || row.length !== 4 || !row.every(Number.isFinite)) return false;
+    const [time, e, tilt, phase] = row;
+    return time === -index && e > 0 && e < 0.1 && tilt > 0.3 && tilt < 0.5 &&
+      phase >= 0 && phase < 2 * Math.PI;
+  });
   if (!complete) throw new Error("Expected the nominal La2004 past file with 1 kyr samples from J2000.");
   // J2000 is 50 years later than the climate timeline's 1950 epoch.
   return rows.map(([time, ...elements]) => [-time - 0.05, ...elements]);
 }
 
-function draw(canvas, points, band = false, limit = 800, precision = 0) {
+const leftMargin = 56, rightMargin = 26;
+function draw(canvas, points, band = false, limit = 800, precision = 0, cursor) {
+  const { clientWidth: width, clientHeight: height } = canvas;
+  if (width <= leftMargin + rightMargin || height < 70) return;
+  const scale = window.devicePixelRatio || 1;
+  canvas.width = Math.round(width * scale);
+  canvas.height = Math.round(height * scale);
   const ctx = canvas.getContext("2d");
-  const { width, height } = canvas;
-  ctx.clearRect(0, 0, width, height);
+  ctx.scale(scale, scale);
   if (!points.length) return;
   const values = points.flatMap(point => point.slice(1));
   const minimum = Math.min(...values), maximum = Math.max(...values);
-  const x = age => 62 + (width - 92) * age / limit;
+  const x = age => leftMargin + (width - leftMargin - rightMargin) * age / limit;
   const y = value => height - 42 - (height - 66) * (value - minimum) / (maximum - minimum || 1);
-  ctx.font = "15px system-ui";
+  ctx.font = "13px system-ui";
   ctx.fillStyle = "#e7edee";
   ctx.strokeStyle = "#506476";
-  for (const age of [0, limit / 4, limit / 2, limit * 3 / 4, limit]) {
+  ctx.textAlign = "center";
+  const divisions = width < 330 ? 2 : 4;
+  for (let i = 0; i <= divisions; i++) {
+    const age = Math.round(limit * i / divisions);
     ctx.beginPath();
     ctx.moveTo(x(age), 17);
     ctx.lineTo(x(age), height - 39);
     ctx.stroke();
-    ctx.fillText(String(age), x(age) - 10, height - 14);
+    ctx.fillText(String(age), x(age), height - 14);
   }
+  ctx.textAlign = "left";
   ctx.fillText(maximum.toFixed(precision), 5, 26);
   ctx.fillText(minimum.toFixed(precision), 5, height - 39);
   if (band) {
@@ -70,26 +88,91 @@ function draw(canvas, points, band = false, limit = 800, precision = 0) {
   ctx.beginPath();
   points.forEach(([age, value]) => ctx.lineTo(x(age), y(value)));
   ctx.stroke();
+  if (cursor) {
+    const [age, value] = cursor;
+    ctx.strokeStyle = ctx.fillStyle = "#f5cc91";
+    ctx.beginPath();
+    ctx.moveTo(x(age), 17);
+    ctx.lineTo(x(age), height - 39);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(x(age), y(value), 4, 0, 2 * Math.PI);
+    ctx.fill();
+  }
+}
+
+const summerValues = Object.values(allSunlight).map(measure => {
+  const row = document.createElement("div");
+  const name = document.createElement("dt");
+  name.textContent = measure.label;
+  const amount = document.createElement("dd");
+  amount.className = "amount";
+  const action = document.createElement("dd");
+  const link = document.createElement("a");
+  link.href = onsetLink(measure.id);
+  link.textContent = "Test peaks against onsets";
+  link.setAttribute("aria-label", link.textContent + " · " + measure.label);
+  action.append(link);
+  row.append(name, amount, action);
+  get("summer-values").append(row);
+  return { measure, amount };
+});
+
+function drawSummer(age) {
+  get("summer-values").hidden = !orbitalRows.length || !summerModel;
+  if (get("summer-values").hidden) {
+    get("summer-status").textContent = "Summer measures need the orbital solution and the Rust model.";
+    return;
+  }
+  get("summer-status").textContent = "65° N · " + age + " ka BP";
+  const [tilt, p, e] = orbitAt(age);
+  for (const { measure, amount } of summerValues) {
+    const decimals = measure.units === "GJ/m²" ? 3 : 1;
+    amount.textContent = measure.read(summerModel, e, tilt, p).toFixed(decimals) + " " + measure.units;
+  }
+}
+
+function drawClimate() {
+  const age = climateAge.valueAsNumber;
+  const low = seaLevelPoints.find(row => row[0] === age);
+  const flux = fluxAt?.(age);
+  climateAge.disabled = !low && !fluxAt;
+  get("climate-year").textContent = age;
+  drawSummer(age);
+  const lat = latitude.valueAsNumber;
+  const sunlight = fluxAt ? season.selectedOptions[0].text + " at " + Math.abs(lat) +
+    "°" + (lat > 0 ? " N" : lat < 0 ? " S" : "") + " · " + flux.toFixed(1) + " W/m²" : "Sunlight unavailable";
+  const level = low ? "Sea level " + low[1].toFixed(1) + " m (95% interval " +
+    low[2].toFixed(1) + " to " + low[3].toFixed(1) + " m)" : "Sea level unavailable";
+  get("climate-reading").textContent = age + " ka BP · " + sunlight + " · " + level + ".";
+  draw(get("solar-plot"), solarPoints, false, 800, 0, fluxAt && [age, flux]);
+  draw(get("sea-plot"), seaLevelPoints, true, 800, 0, low);
 }
 
 async function drawInsolation() {
-  if (!orbitalRows.length) return;
+  solarPoints = [];
+  fluxAt = undefined;
+  if (!orbitalRows.length) return drawClimate();
   const wasm = await model;
+  summerModel = wasm;
   if (!wasm) {
     status.textContent = "Rust model unavailable. Reload to retry.";
-    return;
+    return drawClimate();
   }
   if (!latitude.value || !latitude.validity.valid) {
     status.textContent = "Enter a latitude from −90° to 90°.";
-    draw(get("solar-plot"), []);
-    return;
+    return drawClimate();
   }
   const lat = radians(latitude.valueAsNumber);
   const longitude = radians(Number(season.value));
-  const points = orbitalRows.slice(1, 800).map(([age, ...elements]) =>
+  solarPoints = orbitalRows.slice(1, 800).map(([age, ...elements]) =>
     [age, wasm.daily_insolation(lat, longitude, ...elements)]);
-  draw(get("solar-plot"), points);
-  const values = points.map(([, value]) => value);
+  fluxAt = age => {
+    const [tilt, phase, e] = orbitAt(age);
+    return wasm.daily_insolation(lat, longitude, e, tilt, phase);
+  };
+  drawClimate();
+  const values = solarPoints.map(([, value]) => value);
   status.textContent = `La2004 loaded · ${values.length} samples · ${Math.min(...values).toFixed(1)}–${Math.max(...values).toFixed(1)} W/m².`;
 }
 
@@ -151,20 +234,11 @@ async function drawAlignments() {
   message.textContent = `${exact.length} exact crossings and ${rows.length} alignment intervals from ${maxAge} ka BP to 1950.`;
 }
 
-function angularDifference(first, second) {
-  return Math.atan2(Math.sin(second - first), Math.cos(second - first));
-}
-
-function orbitAt(age) {
-  const index = Math.floor(age + 0.05);
-  const [start, eccentricity, tilt, phase] = orbitalRows[index];
-  const [, nextEccentricity, nextTilt, nextPhase] = orbitalRows[index + 1];
-  const fraction = age - start;
-  return [tilt + fraction * (nextTilt - tilt), phase + fraction * angularDifference(phase, nextPhase),
-    eccentricity + fraction * (nextEccentricity - eccentricity)];
-}
+const orbitAt = age => interpolateOrbit(orbitalRows, age);
 
 async function drawTerminations() {
+  get("onset-histories").href = "deep-time.html?example=terminations" +
+    (includePartial.checked ? "&onsets=all" : "") + "#deep-onsets";
   const body = get("termination-rows");
   const message = get("termination-status");
   if (!orbitalRows.length) {
@@ -246,83 +320,113 @@ async function drawTerminations() {
   get("phase-comparison").textContent = scores.join(" ");
 }
 
-function spearman(first, second) {
-  const ranks = values => values.map(value => values.reduce((sum, other) =>
-    sum + (other < value ? 1 : other === value ? 0.5 : 0), 0) - values.length / 2);
-  const a = ranks(first), b = ranks(second);
-  return a.reduce((sum, value, i) => sum + value * b[i], 0) /
-    (Math.hypot(...a) * Math.hypot(...b));
+let severity;
+let orbitType = "packaged";
+const trialPanel = get("severity-trials");
+const scoreText = value => Number.isFinite(value) ? value.toFixed(2) : "Undefined";
+
+function drawTrials(metric, span) {
+  if (!severity || !trialPanel.open) return;
+  const { total, rows } = severity.trials();
+  const body = get("severity-grid").tBodies[0];
+  if (!body.rows.length) {
+    for (const [key, { label }] of Object.entries(sunlight)) {
+      const tr = body.insertRow();
+      const heading = document.createElement("th");
+      heading.scope = "row";
+      heading.textContent = label;
+      tr.append(heading);
+      for (const n of windows) {
+        const item = rows.find(r => r.metric === key && r.span === n);
+        const button = document.createElement("button");
+        button.type = "button";
+        button.textContent = scoreText(item.rho);
+        button.dataset.choice = key + n;
+        button.setAttribute("aria-label", label + ", " + n + " kyr, " + button.textContent);
+        button.onclick = () => {
+          get("severity-metric").value = key;
+          get("severity-window").value = n;
+          drawSeverity();
+        };
+        tr.insertCell().append(button);
+      }
+    }
+  }
+  for (const button of body.querySelectorAll("button")) {
+    button.setAttribute("aria-pressed", button.dataset.choice === metric + span);
+  }
+
+  const maximum = Math.max(...rows.map(row => Math.abs(row.rho)).filter(Number.isFinite));
+  const strongest = rows.filter(row => Math.abs(row.rho) === maximum);
+  const describe = item => sunlight[item.metric].label + ", " + item.span + " kyr";
+  get("severity-best").textContent = !strongest.length ? "All measures have tied ranks." :
+    "Largest absolute correlation · " + scoreText(maximum) + " (" +
+    (strongest.length > 1 ? strongest.length + " choices" : describe(strongest[0])) + ").";
+  const item = rows.find(r => r.metric === metric && r.span === span);
+  get("severity-reference").textContent = describe(item) + " · " + (Number.isFinite(item.rho) ?
+    "With this choice fixed, " + item.fixed + " of " + total +
+    " assignments reach |ρ| ≥ " + scoreText(Math.abs(item.rho)) + ". Allowing all 15 choices, " +
+    item.any + " of " + total + " do." : "The ranks cannot distinguish the six lows.");
 }
 
 async function drawSeverity() {
   const scores = get("severity-scores"), lows = get("severity-lows");
   const message = get("severity-status");
   const wasm = await model;
-  scores.hidden = true;
+  updatePeaks(wasm, orbitalRows, seaLevelPoints, orbitType);
+  const metric = get("severity-metric").value;
+  const measure = sunlight[metric];
+  const span = Number(get("severity-window").value);
+  get("severity-onsets").href = onsetLink(measure.id);
+  scores.hidden = trialPanel.hidden = !seaLevelPoints.length || !orbitalRows.length || !wasm;
   lows.hidden = !seaLevelPoints.length;
   if (!seaLevelPoints.length) {
     message.textContent = "The sea-level reconstruction is required for this comparison.";
     return;
   }
-  const events = terminations.filter(([name]) => !name.endsWith("*")).map(([name, onset]) => {
-    const candidates = seaLevelPoints.filter(([age]) => age >= onset && age <= onset + 30);
-    const low = candidates.reduce((best, point) => point[1] < best[1] ? point : best);
-    return [name, ...low];
-  });
-
-  const window = Number(get("severity-window").value);
-  const canScore = orbitalRows.length && wasm;
-  const metric = get("severity-metric").value;
-  const solstice = metric === "solstice";
-  const threshold = metric === "excess" ? 275 : 0;
-  const sunlight = (e, tilt, perihelion) => solstice
-    ? wasm.daily_insolation(radians(65), Math.PI / 2, e, tilt, perihelion)
-    : wasm.northern_summer_energy(radians(65), e, tilt, perihelion, threshold);
-  get("severity-units").textContent = solstice ? "Combined sunlight (W/m²)" : "Combined energy (MJ/m²)";
-  const measures = [
-    ["Combined sunlight", ([tilt, perihelion, e]) => sunlight(e, tilt, perihelion)],
-    ["Tilt only", ([tilt]) => sunlight(0, tilt, 0)],
-    ["Orbital distance only", ([, perihelion, e]) => sunlight(e, radians(23.44), perihelion)],
-  ];
-  const means = canScore ? measures.map(([, calculate]) => events.map(([, age]) => {
-    let total = 0;
-    for (let i = 0; i <= window; i++) {
-      total += calculate(orbitAt(age + i)) * (i === 0 || i === window ? 0.5 : 1);
-    }
-    return total / window;
-  })) : [];
+  const events = severity?.events ?? seaLows(seaLevelPoints);
+  if (orbitalRows.length && wasm && !severity) severity = severityStudy(events, wasm, orbitAt);
+  const values = severity?.scores(metric, span);
+  get("severity-units").textContent = "Combined (" + measure.units + ")";
   const renderRows = (table, rows) => table.tBodies[0].replaceChildren(...rows.map(values => {
     const row = document.createElement("tr");
     for (const value of values) row.insertCell().textContent = value;
     return row;
   }));
   renderRows(lows, events.map(([name, age, level, low, high], i) =>
-    [name, age, level.toFixed(1), `${low.toFixed(1)} to ${high.toFixed(1)}`,
-      canScore ? means[0][i].toFixed(1) : "Load La2004"]));
-  if (!canScore) {
+    [name, age, level.toFixed(1), low.toFixed(1) + " to " + high.toFixed(1),
+      values ? values[0].means[i].toFixed(1) : "Unavailable"]));
+  if (!values) {
     message.textContent = orbitalRows.length ? "The Rust insolation model is unavailable." :
       "Sea-level lows are shown below. Load La2004 to compare their preceding sunlight.";
     return;
   }
-  const depth = events.map(([, , level]) => -level);
-  const score = number => Number.isFinite(number) ? number.toFixed(2) : "Undefined";
-  renderRows(scores, measures.map(([name], i) => {
-    const dimness = means[i].map(value => -value);
-    const omissions = depth.map((_, omitted) => spearman(depth.filter((_, j) => j !== omitted),
-      dimness.filter((_, j) => j !== omitted))).filter(Number.isFinite);
-    return [name, score(spearman(depth, dimness)),
-      `${score(Math.min(...omissions))} to ${score(Math.max(...omissions))}`];
-  }));
-  scores.hidden = false;
-  const label = { solstice: "June-solstice daily flux", summer: "total summer energy",
-    excess: "summer energy above 275 W/m²" }[metric];
-  message.textContent = `Compared six lows using ${label} averaged over the ${window},000 years ending at each low.`;
+  renderRows(scores, values.map(({ label, rho, low, high }) =>
+    [label, scoreText(rho), scoreText(low) + " to " + scoreText(high)]));
+  scores.hidden = trialPanel.hidden = false;
+  message.textContent = measure.label + " averaged over the " + span + ",000 years ending at each of six lows.";
+  drawTrials(metric, span);
 }
 
+trialPanel.addEventListener("toggle", () => {
+  if (trialPanel.open) drawTrials(get("severity-metric").value, Number(get("severity-window").value));
+});
+get("severity-csv").addEventListener("click", () => {
+  if (!severity) return;
+  const url = URL.createObjectURL(new Blob([severityCsv(severity, orbitType)], { type: "text/csv;charset=utf-8" }));
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "cadence-severity.csv";
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
+
 function drawBeats() {
-  if (!deepSeries && orbitalRows.length === 8001) {
+  // Leave the extra one-kyr interpolation row beyond the packaged 2 Ma out.
+  const limit = orbitalRows.length === 2002 ? 2000 : orbitalRows.length - 1;
+  if (!deepSeries && orbitalRows.length) {
     const sample = (column, factor, radius) => {
-      const raw = orbitalRows.map(row => row[column] * factor);
+      const raw = orbitalRows.slice(0, limit + 1).map(row => row[column] * factor);
       const ranges = [];
       for (let i = radius; i < raw.length - radius; i += 5) {
         const window = raw.slice(i - radius, i + radius + 1);
@@ -333,31 +437,75 @@ function drawBeats() {
     deepSeries = [sample(2, 180 / Math.PI, 50), sample(1, 1, 202)];
   }
   const mode = beatsMode.value;
-  draw(get("deep-tilt"), deepSeries?.[0][mode] ?? [], false, 8000, 2);
-  draw(get("deep-eccentricity"), deepSeries?.[1][mode] ?? [], false, 8000, 3);
+  draw(get("deep-tilt"), deepSeries?.[0][mode] ?? [], false, limit, 2);
+  draw(get("deep-eccentricity"), deepSeries?.[1][mode] ?? [], false, limit, 3);
   get("beats-status").textContent = deepSeries
-    ? "Age axis in kyr before J2000. Rolling windows use complete samples only."
-    : "Open the full La2004 file above to explore 8 million years.";
+    ? "Age axis covers 0–" + limit.toLocaleString("en-US") + " kyr before J2000. Rolling windows use complete samples only."
+    : "Load a La2004 orbit to explore the long cycles.";
 }
 
-file.addEventListener("change", async () => {
-  if (!file.files.length) return;
-  deepSeries = undefined;
+async function packagedRows() {
+  const response = await fetch("data/climate-records.json");
+  if (!response.ok) throw new Error("The packaged orbit is unavailable.");
+  const { la2004 } = await response.json();
+  if (la2004?.length !== 2002) throw new Error("The packaged orbit is incomplete.");
+  return parseOrbit(la2004);
+}
+
+let sourceRequest = 0;
+async function loadOrbit(local) {
+  // A slow default fetch must not overwrite a file chosen in the meantime.
+  const request = ++sourceRequest;
+  const source = get("orbit-source");
+  const note = get("orbit-import-status");
+  note.textContent = "Reading the orbital solution…";
   try {
-    orbitalRows = parseOrbit(await file.files[0].text());
-    await drawInsolation();
+    const rows = local ? parseOrbit((await local.text()).trim().split(/\r?\n/, 8001).map(line =>
+      line.trim().replace(/[dD]/g, "E").split(/\s+/).map(Number))) : await packagedRows();
+    if (request !== sourceRequest) return;
+    orbitalRows = rows;
+    orbitType = local ? "local" : "packaged";
+    severity = undefined;
+    get("severity-grid").tBodies[0].replaceChildren();
+    deepSeries = undefined;
+    source.textContent = local ? "Using local file " + local.name + " · " + rows.length.toLocaleString("en-US") +
+      " La2004 rows. The file stays on this device." :
+      "Using the packaged La2004 orbit. The long-cycle graphs cover 2 million years.";
+    note.textContent = "";
   } catch (error) {
-    orbitalRows = [];
-    draw(get("solar-plot"), []);
-    status.textContent = error.message;
+    if (request !== sourceRequest) return;
+    get("extended-orbit").open = true;
+    note.textContent = error.message + (orbitalRows.length ? " The previous orbit is still in use." : "");
+    if (orbitalRows.length) return;
+    source.textContent = "No orbit loaded. Retry below or open the nominal La2004 ASC file.";
+    status.textContent = "Insolation requires an orbital solution.";
   }
-  await drawTerminations();
-  await drawSeverity();
   drawBeats();
-  await drawAlignments();
+  await Promise.all([drawInsolation(), drawTerminations(), drawSeverity(), drawAlignments()]);
+}
+
+file.addEventListener("change", () => {
+  if (file.files.length) loadOrbit(file.files[0]);
+});
+get("packaged-orbit").addEventListener("click", () => {
+  file.value = "";
+  loadOrbit();
 });
 latitude.addEventListener("input", drawInsolation);
 season.addEventListener("change", drawInsolation);
+climateAge.addEventListener("input", drawClimate);
+for (const canvas of [get("solar-plot"), get("sea-plot")]) {
+  canvas.addEventListener("click", event => {
+    if (climateAge.disabled) return;
+    const fraction = (event.offsetX - leftMargin) / (canvas.clientWidth - leftMargin - rightMargin);
+    climateAge.value = Math.round(800 * fraction);
+    drawClimate();
+  });
+}
+window.addEventListener("resize", () => {
+  drawClimate();
+  drawBeats();
+});
 alignmentAge.addEventListener("input", drawAlignments);
 alignmentTolerance.addEventListener("input", drawAlignments);
 alignmentMarkers.addEventListener("change", drawAlignments);
@@ -365,6 +513,8 @@ includePartial.addEventListener("change", drawTerminations);
 beatsMode.addEventListener("change", drawBeats);
 get("severity-window").addEventListener("change", drawSeverity);
 get("severity-metric").addEventListener("change", drawSeverity);
+
+const initialOrbit = loadOrbit();
 
 try {
   const response = await fetch("data/spratt-lisiecki-v2.tsv");
@@ -376,10 +526,19 @@ try {
   if (points.length !== 794 || points.some(point => !point.every(Number.isFinite))) {
     throw new Error("Sea-level data could not be read.");
   }
-  draw(get("sea-plot"), points, true);
   seaLevelPoints = points;
   get("sea-status").textContent = "Long stack, 5–798 ka BP. Shading shows the published 95% interval.";
 } catch (error) {
   get("sea-status").textContent = error.message;
 }
-await drawSeverity();
+drawClimate();
+await Promise.all([initialOrbit, drawSeverity()]);
+if (location.hash === "#skipped-peaks") get("skipped-peaks").scrollIntoView();
+
+function revealTrialPanel() {
+  if (location.hash !== "#severity-trials" || trialPanel.hidden) return;
+  trialPanel.open = true;
+  trialPanel.scrollIntoView({ block: "start" });
+}
+window.addEventListener("hashchange", revealTrialPanel);
+revealTrialPanel();

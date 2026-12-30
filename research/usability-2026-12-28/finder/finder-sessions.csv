@@ -1,0 +1,101 @@
+session,cohort,task,wording,expected_rank,related_rank,top_title,top_url
+1,Cataclysm-curious,cloud,cloud encounter,1,1,Dense cloud and ice-age comparison,https://giodl73-repo.github.io/CADENCE/deep-time.html?event=lynx&event=iron60&event=northernIce&younger=0.5&older=3.5&width=0#deep-result
+2,Astronomy hobbyists,stars,constellation shapes,1,1,Moving Stars,https://giodl73-repo.github.io/CADENCE/stars.html
+3,Evidence-first skeptics,cloud,cloud encounter,1,1,Dense cloud and ice-age comparison,https://giodl73-repo.github.io/CADENCE/deep-time.html?event=lynx&event=iron60&event=northernIce&younger=0.5&older=3.5&width=0#deep-result
+4,Evidence-first skeptics,bundle,replay results,1,1,Save or replay a research bundle,https://giodl73-repo.github.io/CADENCE/overlap.html?modeled=1&after=2000-01-01&before=2026-12-31&days=20&event=Earth+perihelion+%28ephemeris%29&event=December+solstice+%28ephemeris%29#overlap-replay
+5,Cataclysm-curious,impact,asteroid impact,1,1,Asteroid impact and extinction,https://giodl73-repo.github.io/CADENCE/deep-time.html?event=chicxulub&event=kpg&event=deccan&younger=65&older=67&width=0.02#deep-result
+6,Cataclysm-curious,impact,deep time,1,1,Deep Time Overlaps,https://giodl73-repo.github.io/CADENCE/deep-time.html
+7,Ocean and climate readers,ice,ice age,1,1,Climate comparison,https://giodl73-repo.github.io/CADENCE/compare.html
+8,Cataclysm-curious,cloud,cloud encounter,1,1,Dense cloud and ice-age comparison,https://giodl73-repo.github.io/CADENCE/deep-time.html?event=lynx&event=iron60&event=northernIce&younger=0.5&older=3.5&width=0#deep-result
+9,Evidence-first skeptics,cloud,dense cloud,1,1,Dense cloud and ice-age comparison,https://giodl73-repo.github.io/CADENCE/deep-time.html?event=lynx&event=iron60&event=northernIce&younger=0.5&older=3.5&width=0#deep-result
+10,Cataclysm-curious,impact,asteroid impact,1,1,Asteroid impact and extinction,https://giodl73-repo.github.io/CADENCE/deep-time.html?event=chicxulub&event=kpg&event=deccan&younger=65&older=67&width=0.02#deep-result
+11,Ocean and climate readers,mooring,solstice and currents,1,1,M6 mooring example,https://giodl73-repo.github.io/CADENCE/guides/ocean-cadences.html#m6-westward-flow-and-the-june-solstice
+12,Evidence-first skeptics,cloud,dense cloud,1,1,Dense cloud and ice-age comparison,https://giodl73-repo.github.io/CADENCE/deep-time.html?event=lynx&event=iron60&event=northernIce&younger=0.5&older=3.5&width=0#deep-result
+13,Ocean and climate readers,tides,harbor tides,1,1,Boston and San Francisco tides,https://giodl73-repo.github.io/CADENCE/tides.html
+14,Astronomy hobbyists,tides,Boston,1,1,Boston and San Francisco tides,https://giodl73-repo.github.io/CADENCE/tides.html
+15,Astronomy hobbyists,tides,harbor tides,1,1,Boston and San Francisco tides,https://giodl73-repo.github.io/CADENCE/tides.html
+16,Ocean and climate readers,mooring,ocean currents,1,1,M6 mooring example,https://giodl73-repo.github.io/CADENCE/guides/ocean-cadences.html#m6-westward-flow-and-the-june-solstice
+17,Astronomy hobbyists,stars,constellation shapes,1,1,Moving Stars,https://giodl73-repo.github.io/CADENCE/stars.html
+18,Ocean and climate readers,tides,Boston,1,1,Boston and San Francisco tides,https://giodl73-repo.github.io/CADENCE/tides.html
+19,Astronomy hobbyists,tides,Boston,1,1,Boston and San Francisco tides,https://giodl73-repo.github.io/CADENCE/tides.html
+20,Astronomy hobbyists,tides,Boston,1,1,Boston and San Francisco tides,https://giodl73-repo.github.io/CADENCE/tides.html
+21,Cataclysm-curious,cloud,dense cloud,1,1,Dense cloud and ice-age comparison,https://giodl73-repo.github.io/CADENCE/deep-time.html?event=lynx&event=iron60&event=northernIce&younger=0.5&older=3.5&width=0#deep-result
+22,Curious newcomers,tides,harbor tides,1,1,Boston and San Francisco tides,https://giodl73-repo.github.io/CADENCE/tides.html
+23,Curious newcomers,libration,full moon,1,1,Lunar libration,https://giodl73-repo.github.io/CADENCE/libration.html
+24,Curious newcomers,quick,when did these events last line up,1,1,Quick search,https://giodl73-repo.github.io/CADENCE/#quick-title
+25,Cataclysm-curious,impact,deep time,1,1,Deep Time Overlaps,https://giodl73-repo.github.io/CADENCE/deep-time.html
+26,Curious newcomers,tides,Boston,1,1,Boston and San Francisco tides,https://giodl73-repo.github.io/CADENCE/tides.html
+27,Ocean and climate readers,ice,climate comparison,1,1,Climate comparison,https://giodl73-repo.github.io/CADENCE/compare.html
+28,Astronomy hobbyists,libration,lunar libration,1,1,Lunar libration,https://giodl73-repo.github.io/CADENCE/libration.html
+29,Evidence-first skeptics,bundle,find overlaps,,1,Find overlaps,https://giodl73-repo.github.io/CADENCE/overlap.html?modeled=1&after=2000-01-01&before=2026-12-31&days=20&event=Earth+perihelion+%28ephemeris%29&event=December+solstice+%28ephemeris%29#event-result-title
+30,Curious newcomers,libration,lunar libration,1,1,Lunar libration,https://giodl73-repo.github.io/CADENCE/libration.html
+31,Cataclysm-curious,ice,climate comparison,1,1,Climate comparison,https://giodl73-repo.github.io/CADENCE/compare.html
+32,Cataclysm-curious,ice,ice-age endings,1,1,Climate comparison,https://giodl73-repo.github.io/CADENCE/compare.html
+33,Astronomy hobbyists,tides,harbor tides,1,1,Boston and San Francisco tides,https://giodl73-repo.github.io/CADENCE/tides.html
+34,Evidence-first skeptics,bundle,research bundle,1,1,Save or replay a research bundle,https://giodl73-repo.github.io/CADENCE/overlap.html?modeled=1&after=2000-01-01&before=2026-12-31&days=20&event=Earth+perihelion+%28ephemeris%29&event=December+solstice+%28ephemeris%29#overlap-replay
+35,Curious newcomers,quick,when did these events last line up,1,1,Quick search,https://giodl73-repo.github.io/CADENCE/#quick-title
+36,Curious newcomers,quick,when did these events last line up,1,1,Quick search,https://giodl73-repo.github.io/CADENCE/#quick-title
+37,Ocean and climate readers,tides,tide lag,1,1,Boston and San Francisco tides,https://giodl73-repo.github.io/CADENCE/tides.html
+38,Astronomy hobbyists,libration,lunar libration,1,1,Lunar libration,https://giodl73-repo.github.io/CADENCE/libration.html
+39,Ocean and climate readers,mooring,solstice and currents,1,1,M6 mooring example,https://giodl73-repo.github.io/CADENCE/guides/ocean-cadences.html#m6-westward-flow-and-the-june-solstice
+40,Evidence-first skeptics,baseline,find overlaps,,1,Find overlaps,https://giodl73-repo.github.io/CADENCE/overlap.html?modeled=1&after=2000-01-01&before=2026-12-31&days=20&event=Earth+perihelion+%28ephemeris%29&event=December+solstice+%28ephemeris%29#event-result-title
+41,Evidence-first skeptics,baseline,random matches,1,1,Run a chance baseline,https://giodl73-repo.github.io/CADENCE/overlap.html?modeled=1&after=2000-01-01&before=2026-12-31&days=20&event=Earth+perihelion+%28ephemeris%29&event=December+solstice+%28ephemeris%29#chance-baseline
+42,Cataclysm-curious,cloud,dense cloud,1,1,Dense cloud and ice-age comparison,https://giodl73-repo.github.io/CADENCE/deep-time.html?event=lynx&event=iron60&event=northernIce&younger=0.5&older=3.5&width=0#deep-result
+43,Evidence-first skeptics,baseline,random matches,1,1,Run a chance baseline,https://giodl73-repo.github.io/CADENCE/overlap.html?modeled=1&after=2000-01-01&before=2026-12-31&days=20&event=Earth+perihelion+%28ephemeris%29&event=December+solstice+%28ephemeris%29#chance-baseline
+44,Curious newcomers,tides,harbor tides,1,1,Boston and San Francisco tides,https://giodl73-repo.github.io/CADENCE/tides.html
+45,Evidence-first skeptics,bundle,research bundle,1,1,Save or replay a research bundle,https://giodl73-repo.github.io/CADENCE/overlap.html?modeled=1&after=2000-01-01&before=2026-12-31&days=20&event=Earth+perihelion+%28ephemeris%29&event=December+solstice+%28ephemeris%29#overlap-replay
+46,Cataclysm-curious,ice,ice age,1,1,Climate comparison,https://giodl73-repo.github.io/CADENCE/compare.html
+47,Astronomy hobbyists,stars,moving stars,1,1,Moving Stars,https://giodl73-repo.github.io/CADENCE/stars.html
+48,Curious newcomers,libration,full moon,1,1,Lunar libration,https://giodl73-repo.github.io/CADENCE/libration.html
+49,Astronomy hobbyists,tides,Boston,1,1,Boston and San Francisco tides,https://giodl73-repo.github.io/CADENCE/tides.html
+50,Astronomy hobbyists,tides,Boston,1,1,Boston and San Francisco tides,https://giodl73-repo.github.io/CADENCE/tides.html
+51,Ocean and climate readers,ice,ice-age endings,1,1,Climate comparison,https://giodl73-repo.github.io/CADENCE/compare.html
+52,Ocean and climate readers,ice,ice-age endings,1,1,Climate comparison,https://giodl73-repo.github.io/CADENCE/compare.html
+53,Ocean and climate readers,ice,climate comparison,1,1,Climate comparison,https://giodl73-repo.github.io/CADENCE/compare.html
+54,Curious newcomers,libration,moon wobble,1,1,Lunar libration,https://giodl73-repo.github.io/CADENCE/libration.html
+55,Ocean and climate readers,tides,tide lag,1,1,Boston and San Francisco tides,https://giodl73-repo.github.io/CADENCE/tides.html
+56,Curious newcomers,stars,moving stars,1,1,Moving Stars,https://giodl73-repo.github.io/CADENCE/stars.html
+57,Cataclysm-curious,ice,climate comparison,1,1,Climate comparison,https://giodl73-repo.github.io/CADENCE/compare.html
+58,Curious newcomers,stars,Big Dipper,1,1,Moving Stars,https://giodl73-repo.github.io/CADENCE/stars.html
+59,Evidence-first skeptics,cloud,deep time,1,1,Deep Time Overlaps,https://giodl73-repo.github.io/CADENCE/deep-time.html
+60,Cataclysm-curious,ice,ice-age endings,1,1,Climate comparison,https://giodl73-repo.github.io/CADENCE/compare.html
+61,Evidence-first skeptics,baseline,chance baseline,1,1,Run a chance baseline,https://giodl73-repo.github.io/CADENCE/overlap.html?modeled=1&after=2000-01-01&before=2026-12-31&days=20&event=Earth+perihelion+%28ephemeris%29&event=December+solstice+%28ephemeris%29#chance-baseline
+62,Astronomy hobbyists,libration,full moon,1,1,Lunar libration,https://giodl73-repo.github.io/CADENCE/libration.html
+63,Ocean and climate readers,tides,Boston,1,1,Boston and San Francisco tides,https://giodl73-repo.github.io/CADENCE/tides.html
+64,Evidence-first skeptics,baseline,find overlaps,,1,Find overlaps,https://giodl73-repo.github.io/CADENCE/overlap.html?modeled=1&after=2000-01-01&before=2026-12-31&days=20&event=Earth+perihelion+%28ephemeris%29&event=December+solstice+%28ephemeris%29#event-result-title
+65,Curious newcomers,libration,lunar libration,1,1,Lunar libration,https://giodl73-repo.github.io/CADENCE/libration.html
+66,Astronomy hobbyists,tides,harbor tides,1,1,Boston and San Francisco tides,https://giodl73-repo.github.io/CADENCE/tides.html
+67,Evidence-first skeptics,cloud,deep time,1,1,Deep Time Overlaps,https://giodl73-repo.github.io/CADENCE/deep-time.html
+68,Curious newcomers,tides,harbor tides,1,1,Boston and San Francisco tides,https://giodl73-repo.github.io/CADENCE/tides.html
+69,Astronomy hobbyists,stars,moving stars,1,1,Moving Stars,https://giodl73-repo.github.io/CADENCE/stars.html
+70,Ocean and climate readers,mooring,solstice and currents,1,1,M6 mooring example,https://giodl73-repo.github.io/CADENCE/guides/ocean-cadences.html#m6-westward-flow-and-the-june-solstice
+71,Evidence-first skeptics,baseline,find overlaps,,1,Find overlaps,https://giodl73-repo.github.io/CADENCE/overlap.html?modeled=1&after=2000-01-01&before=2026-12-31&days=20&event=Earth+perihelion+%28ephemeris%29&event=December+solstice+%28ephemeris%29#event-result-title
+72,Astronomy hobbyists,stars,Big Dipper,1,1,Moving Stars,https://giodl73-repo.github.io/CADENCE/stars.html
+73,Ocean and climate readers,ice,ice age,1,1,Climate comparison,https://giodl73-repo.github.io/CADENCE/compare.html
+74,Ocean and climate readers,mooring,solstice and currents,1,1,M6 mooring example,https://giodl73-repo.github.io/CADENCE/guides/ocean-cadences.html#m6-westward-flow-and-the-june-solstice
+75,Astronomy hobbyists,tides,Boston,1,1,Boston and San Francisco tides,https://giodl73-repo.github.io/CADENCE/tides.html
+76,Ocean and climate readers,tides,tide lag,1,1,Boston and San Francisco tides,https://giodl73-repo.github.io/CADENCE/tides.html
+77,Cataclysm-curious,cloud,deep time,1,1,Deep Time Overlaps,https://giodl73-repo.github.io/CADENCE/deep-time.html
+78,Ocean and climate readers,tides,harbor tides,1,1,Boston and San Francisco tides,https://giodl73-repo.github.io/CADENCE/tides.html
+79,Evidence-first skeptics,bundle,replay results,1,1,Save or replay a research bundle,https://giodl73-repo.github.io/CADENCE/overlap.html?modeled=1&after=2000-01-01&before=2026-12-31&days=20&event=Earth+perihelion+%28ephemeris%29&event=December+solstice+%28ephemeris%29#overlap-replay
+80,Curious newcomers,tides,harbor tides,1,1,Boston and San Francisco tides,https://giodl73-repo.github.io/CADENCE/tides.html
+81,Curious newcomers,tides,tide lag,1,1,Boston and San Francisco tides,https://giodl73-repo.github.io/CADENCE/tides.html
+82,Astronomy hobbyists,stars,constellation shapes,1,1,Moving Stars,https://giodl73-repo.github.io/CADENCE/stars.html
+83,Evidence-first skeptics,baseline,random matches,1,1,Run a chance baseline,https://giodl73-repo.github.io/CADENCE/overlap.html?modeled=1&after=2000-01-01&before=2026-12-31&days=20&event=Earth+perihelion+%28ephemeris%29&event=December+solstice+%28ephemeris%29#chance-baseline
+84,Cataclysm-curious,cloud,dense cloud,1,1,Dense cloud and ice-age comparison,https://giodl73-repo.github.io/CADENCE/deep-time.html?event=lynx&event=iron60&event=northernIce&younger=0.5&older=3.5&width=0#deep-result
+85,Evidence-first skeptics,cloud,cloud encounter,1,1,Dense cloud and ice-age comparison,https://giodl73-repo.github.io/CADENCE/deep-time.html?event=lynx&event=iron60&event=northernIce&younger=0.5&older=3.5&width=0#deep-result
+86,Ocean and climate readers,tides,harbor tides,1,1,Boston and San Francisco tides,https://giodl73-repo.github.io/CADENCE/tides.html
+87,Cataclysm-curious,impact,extinction,1,1,Asteroid impact and extinction,https://giodl73-repo.github.io/CADENCE/deep-time.html?event=chicxulub&event=kpg&event=deccan&younger=65&older=67&width=0.02#deep-result
+88,Cataclysm-curious,impact,asteroid impact,1,1,Asteroid impact and extinction,https://giodl73-repo.github.io/CADENCE/deep-time.html?event=chicxulub&event=kpg&event=deccan&younger=65&older=67&width=0.02#deep-result
+89,Curious newcomers,tides,tide lag,1,1,Boston and San Francisco tides,https://giodl73-repo.github.io/CADENCE/tides.html
+90,Cataclysm-curious,cloud,dense cloud,1,1,Dense cloud and ice-age comparison,https://giodl73-repo.github.io/CADENCE/deep-time.html?event=lynx&event=iron60&event=northernIce&younger=0.5&older=3.5&width=0#deep-result
+91,Curious newcomers,libration,full moon,1,1,Lunar libration,https://giodl73-repo.github.io/CADENCE/libration.html
+92,Curious newcomers,stars,Big Dipper,1,1,Moving Stars,https://giodl73-repo.github.io/CADENCE/stars.html
+93,Astronomy hobbyists,tides,Boston,1,1,Boston and San Francisco tides,https://giodl73-repo.github.io/CADENCE/tides.html
+94,Ocean and climate readers,tides,Boston,1,1,Boston and San Francisco tides,https://giodl73-repo.github.io/CADENCE/tides.html
+95,Evidence-first skeptics,cloud,dense cloud,1,1,Dense cloud and ice-age comparison,https://giodl73-repo.github.io/CADENCE/deep-time.html?event=lynx&event=iron60&event=northernIce&younger=0.5&older=3.5&width=0#deep-result
+96,Cataclysm-curious,cloud,cloud encounter,1,1,Dense cloud and ice-age comparison,https://giodl73-repo.github.io/CADENCE/deep-time.html?event=lynx&event=iron60&event=northernIce&younger=0.5&older=3.5&width=0#deep-result
+97,Curious newcomers,libration,moon wobble,1,1,Lunar libration,https://giodl73-repo.github.io/CADENCE/libration.html
+98,Astronomy hobbyists,libration,moon wobble,1,1,Lunar libration,https://giodl73-repo.github.io/CADENCE/libration.html
+99,Evidence-first skeptics,cloud,deep time,1,1,Deep Time Overlaps,https://giodl73-repo.github.io/CADENCE/deep-time.html
+100,Cataclysm-curious,cloud,dense cloud,1,1,Dense cloud and ice-age comparison,https://giodl73-repo.github.io/CADENCE/deep-time.html?event=lynx&event=iron60&event=northernIce&younger=0.5&older=3.5&width=0#deep-result

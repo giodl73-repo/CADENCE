@@ -1,3 +1,7 @@
+import { showMonths } from "./ancient-month.js";
+import { installLunarHistory } from "./lunar-history.js";
+import { showPairs } from "./lunation.js";
+
 const get = id => document.getElementById(id);
 const year = get("lunar-year");
 const play = get("play-lunar");
@@ -210,4 +214,21 @@ try {
 } catch (error) {
   get("lunar-status").textContent = "The Rust model could not load. See the lunar guide for the geometry.";
   console.error(error);
+}
+
+try {
+  if (!model) throw new Error("No lunar model");
+  showMonths(model);
+  installLunarHistory(model);
+} catch {
+  get("month-error").textContent = "The month calculation is unavailable. The guide includes the estimates and equations.";
+  get("history-status").textContent = "The lunar model is unavailable. See the guide for the worked examples.";
+}
+
+try {
+  if (!model) throw new Error("No lunar model");
+  showPairs(model);
+} catch {
+  get("pair-demo").hidden = true;
+  get("pair-error").textContent = "The paired model is unavailable. The guide gives the values and assumptions.";
 }

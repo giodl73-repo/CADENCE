@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CADENCE | Where will the Moon cross?</title>
+<link rel="stylesheet" href="style.css">
+<header><a href="index.html">CADENCE</a><nav><a href="lunar.html">Lunar clocks</a><a href="evening-sky.html">Twilight</a><a href="guides/lunar-paths.html">Methods and sources</a><a href="guides/">All guides</a></nav></header>
+<main class="observatory">
+<h1>Where will the Moon cross?</h1>
+<p>Look for an eclipse at your site, compare the Moon’s day with the Sun’s or follow its path through a coordinate boundary. Use one fixed UTC offset per panel. Longitude is positive east. Calculations use a level sea horizon.</p>
+<p><a href="#eclipse">Eclipses</a> · <a href="#pair">Four events</a> · <a href="#rim">Polar grazes</a> · <a href="#month">Conjunctions</a> · <a href="#longitude">Longitude list</a></p>
+<section id="eclipse" class="comparison">
+<h2>Which total eclipse clears my horizon?</h2>
+<p>The first qualifying event has at least part of totality above your cutoff. The default site is Minneapolis with a fixed summer offset. Change it for other seasons. The UTC column stays the same.</p>
+<form id="eclipse-form" aria-controls="eclipse-results">
+<div class="quick-grid">
+<label>Latitude (° north) <input name="eclLat" type="number" value="44.98" min="-89.99" max="89.99" step="any" required></label>
+<label>Longitude (° east) <input name="eclLon" type="number" value="-93.27" min="-180" max="180" step="any" required></label>
+<label>UTC offset (hours) <input name="eclZone" type="number" value="-5" min="-12" max="14" step="0.25" required></label>
+<label>From local midnight <input name="eclDate" type="date" value="2026-12-29" min="1900-01-01" max="2080-12-31" step="1" required></label>
+<label>Search years (365.25 days) <input name="eclYears" type="number" value="5" min="1" max="20" step="1" required></label>
+<label>Moon center above (°) <input name="eclFloor" type="number" value="0" min="-1" max="85" step="any" required></label>
+</div>
+<button>Check totality</button> <span role="status">Loading…</span>
+</form>
+<div id="eclipse-results" hidden>
+<p id="eclipse-summary"></p>
+<div class="table-scroll result-rows reader-results" tabindex="0" aria-label="Calculation results"><table><thead><tr><th>Peak UTC</th><th>Totality (min)</th><th>Above cutoff (min)</th><th>Local time above cutoff during totality</th></tr></thead><tbody id="totals"></tbody></table></div>
+<h3>First qualifying eclipse</h3>
+<div class="table-scroll result-rows reader-results" tabindex="0" aria-label="Calculation results"><table><thead><tr><th>Stage</th><th>UTC</th><th>Fixed local time</th><th>Moon altitude</th><th>Moon azimuth</th><th>Sun altitude</th></tr></thead><tbody id="contact-table"></tbody></table></div>
+<p>P1 and P4 bound the penumbral phase. U1 through U4 bound the partial and total phases. Totality runs from U2 to U3. Times are model estimates. Allow minutes near a contact or a local horizon.</p>
+<a id="contacts-csv" download>Save all contact times</a> <a id="total-tsv" download>Visible intervals TSV for Find overlaps</a>
+</div>
+<p><a href="guides/lunar-paths.html#q227">When is the next total lunar eclipse visible from Minnesota?</a> · <a href="guides/lunar-paths.html#q237">Must the Moon disappear completely for a lunar eclipse to count?</a> · <a href="guides/lunar-paths.html#q289">Would a lunar eclipse look different from Earth orbit above the atmosphere?</a></p>
+</section>
+<section id="pair" class="comparison">
+<h2>Can one lunar day surround the Sun’s day?</h2>
+<p>On a single local date, require moonrise, sunrise, sunset and moonset in exactly that order. These are conventional upper-limb events. The Moon can be nearly impossible to see.</p>
+<form id="pair-form" aria-controls="pair-results">
+<div class="quick-grid">
+<label>Latitude (° north) <input name="pairLat" type="number" value="40" min="-89.99" max="89.99" step="any" required></label>
+<label>Longitude (° east) <input name="pairLon" type="number" value="-74" min="-180" max="180" step="any" required></label>
+<label>UTC offset (hours) <input name="pairZone" type="number" value="-5" min="-12" max="14" step="0.25" required></label>
+<label>First date <input name="pairDate" type="date" value="2026-01-01" min="1900-01-01" max="2099-12-31" step="1" required></label>
+<label>Days <input name="pairDays" type="number" value="180" min="1" max="366" step="1" required></label>
+</div>
+<button>Find dates</button> <span role="status">Loading…</span>
+</form>
+<div id="pair-results" hidden>
+<p id="pair-summary"></p>
+<div class="table-scroll result-rows reader-results" tabindex="0" aria-label="Calculation results"><table><thead><tr><th>Date</th><th>Moonrise</th><th>Sunrise</th><th>Sunset</th><th>Moonset</th><th>Lead / lag (min)</th><th>Moon lit at midday</th></tr></thead><tbody id="pair-table"></tbody></table></div>
+<a id="days-csv" download>Save all crossings, including incomplete days</a> <a id="pairs-tsv" download>Matching local dates TSV for Find overlaps</a>
+</div>
+<p><a href="guides/lunar-paths.html#q235">Can the Moon rise before the Sun and set after it on the same day outside the polar regions?</a></p>
+</section>
+<section id="rim" class="comparison">
+<h2>Moonrise near the meridian</h2>
+<p>Choose a longitude and solve for the latitudes from 45° to 89.99° where the Moon’s center crosses the specified altitude near due north or south. West looks just past south or just before north. Times here are UTC.</p>
+<form id="rim-form" aria-controls="rim-results">
+<div class="quick-grid">
+<label>First UTC date <input name="rimDate" type="date" value="2025-01-01" min="1900-01-01" max="2099-12-31" step="1" required></label>
+<label>Search days <input name="rimDays" type="number" value="31" min="1" max="92" step="1" required></label>
+<label>Longitude (° east) <input name="rimLon" type="number" value="0" min="-180" max="180" step="any" required></label>
+<label>Latitude hemisphere <select name="hemi"><option>North</option><option>South</option></select></label>
+<label>Rising direction <select name="way"><option value="West">Western half near either meridian</option><option value="North">Near north</option><option value="South">Near south</option></select></label>
+<label>Tolerance from meridian (°) <input name="tol" type="number" value="3" min="0.001" max="10" step="any" required></label>
+<label>Moon center altitude (°) <input name="rimLevel" type="number" value="-0.83" min="-2" max="2" step="any" required></label>
+</div>
+<button>Solve for latitude</button> <span role="status">Loading…</span>
+</form>
+<div id="rim-results" hidden>
+<p id="rim-summary"></p>
+<canvas id="rim-plot" width="1000" height="325" aria-label="Absolute latitude in degrees by UTC day for rises and grazes"></canvas>
+<p>Teal dots are rising samples, gold are tangencies. The table shows the closest qualifying rising direction sampled per passage. Azimuth is clockwise from north. The cutoff of −0.83° approximates the upper limb with standard refraction.</p>
+<div class="table-scroll result-rows reader-results" tabindex="0" aria-label="Calculation results"><table><thead><tr><th>Rise UTC</th><th>Latitude</th><th>Azimuth</th><th>Altitude change (°/h)</th></tr></thead><tbody id="rises"></tbody></table></div>
+<h3>Grazes at the limiting latitude</h3>
+<div class="table-scroll result-rows reader-results" tabindex="0" aria-label="Calculation results"><table><thead><tr><th>Tangent UTC</th><th>Latitude</th><th>Azimuth</th></tr></thead><tbody id="grazes"></tbody></table></div>
+<p>The search uses one-minute steps around each meridian passage, including the calculated transit. Very narrow windows can fall between steps. Terrain and refraction can move or remove a grazing contact.</p>
+</div>
+<p><a href="guides/lunar-paths.html#q224">How far from the polar circles could the Moon rise due north, due south or on the western side of the sky?</a></p>
+</section>
+<section id="month" class="comparison">
+<h2>How many local Sun–Moon crossings?</h2>
+<p>Start at the first geocentric Full Moon on or after your date. End just before the next one. This places New Moon away from the interval boundaries. Search even when the Moon is below the horizon.</p>
+<form id="month-form" aria-controls="month-results">
+<div class="quick-grid">
+<label>Latitude (° north) <input name="joinLat" type="number" value="40" min="-89.99" max="89.99" step="any" required></label>
+<label>Longitude (° east) <input name="joinLon" type="number" value="-74" min="-180" max="180" step="any" required></label>
+<label>UTC offset (hours) <input name="joinZone" type="number" value="-5" min="-12" max="14" step="0.25" required></label>
+<label>Search from <input name="joinDate" type="date" value="2026-01-01" min="1900-01-01" max="2099-12-31" step="1" required></label>
+</div>
+<button>Count crossings</button> <span role="status">Loading…</span>
+</form>
+<div id="month-results" hidden>
+<p id="month-summary"></p>
+<canvas id="joining" width="1000" height="325" aria-label="Moon minus Sun longitude for a site and Earth’s center around New Moon"></canvas>
+<p>Teal follows your site. Gold follows Earth’s center. The plot covers 24 hours either side of the geocentric crossing. The count covers the full lunation.</p>
+<div class="table-scroll result-rows reader-results" tabindex="0" aria-label="Calculation results"><table><thead><tr><th>Origin</th><th>UTC</th><th>Local time</th><th>Direction</th><th>Moon longitude</th><th>Sun longitude</th><th>Local Moon altitude</th></tr></thead><tbody id="joins"></tbody></table></div>
+</div>
+<p><a href="guides/lunar-paths.html#q268">Can the Sun and Moon cross the same apparent longitude more than once in one lunar month at a single location?</a></p>
+</section>
+<section id="longitude" class="comparison">
+<h2>Moon at a chosen ecliptic longitude</h2>
+<p>Use Earth’s center or a site, with the true ecliptic and equinox of date or the fixed mean J2000 frame. At zero degrees, crossing from 359° to 1° counts once.</p>
+<form id="longitude-form" aria-controls="longitude-results">
+<div class="quick-grid">
+<label>Latitude (° north) <input name="lonLat" type="number" value="40" min="-89.99" max="89.99" step="any" required></label>
+<label>Longitude (° east) <input name="lonLon" type="number" value="-74" min="-180" max="180" step="any" required></label>
+<label>UTC offset (hours) <input name="lonZone" type="number" value="-5" min="-12" max="14" step="0.25" required></label>
+<label>First local date <input name="lonDate" type="date" value="2026-01-01" min="1900-01-01" max="2099-12-31" step="1" required></label>
+<label>Search days <input name="lonDays" type="number" value="90" min="1" max="366" step="1" required></label>
+<label>Target (°) <input name="target" type="number" value="0" min="0" max="360" step="any" required></label>
+<label>Observer <select name="origin"><option value="Local">At the site</option><option value="Earth">Earth’s center</option></select></label>
+<label>Reference <select name="frame"><option value="Date">Of date</option><option value="J2000">J2000</option></select></label>
+</div>
+<button>List passages</button> <span role="status">Loading…</span>
+</form>
+<div id="longitude-results" hidden>
+<p id="longitude-summary"></p>
+<div class="table-scroll result-rows reader-results" tabindex="0" aria-label="Calculation results"><table><thead><tr><th>UTC</th><th>Local time</th><th>Direction</th><th>Site longitude</th><th>Geocentric longitude</th></tr></thead><tbody id="passes"></tbody></table></div>
+<a id="passes-csv" download>Save longitude crossings</a> <a id="pass-tsv" download>Crossings TSV for Find overlaps</a>
+</div>
+<p>For the changing orientation of the lunar disk, see <a href="guides/lunar-paths.html">libration and the pole angle in the guide</a>.</p>
+<p><a href="guides/lunar-paths.html#q297">How can I list the times when the Moon crosses a specified ecliptic longitude?</a></p>
+</section>
+</main>
+<script src="vendor/astronomy-engine-2.1.19.js"></script>
+<script type="module" src="lunar-paths.js"></script>
+</html>

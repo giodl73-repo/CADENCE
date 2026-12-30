@@ -1,3 +1,5 @@
+import { findLatest } from "./overlap-events.js";
+
 export const eclipseSource = "https://www.npmjs.com/package/astronomy-engine/v/2.1.19";
 const day = 86400000;
 const hour = day / 24;
@@ -20,6 +22,53 @@ function collect(first, next, end) {
 
 function nearest(records, time) {
   return records.reduce((best, item) => Math.abs(eventTime(item) - time) < Math.abs(eventTime(best) - time) ? item : best);
+}
+
+export function eclipseSeasonEvents(astronomy, firstYear, lastYear) {
+  if (!Number.isInteger(firstYear) || !Number.isInteger(lastYear) ||
+      firstYear < 1900 || lastYear > 2100 || firstYear > lastYear) {
+    throw new Error("Choose an ordered year range within 1900–2100.");
+  }
+  const start = new Date(Date.UTC(firstYear, 0, 1));
+  const end = Date.UTC(lastYear + 1, 0, 1);
+  const events = [];
+  const add = (record, event, label = event) => {
+    const time = eventTime(record);
+    events.push({ event, label, time, day: time / day });
+  };
+  for (const item of collect(astronomy.SearchLunarApsis(start), astronomy.NextLunarApsis, end)) {
+    if (item.kind === astronomy.ApsisKind.Pericenter) add(item, "Lunar perigee");
+  }
+  for (const item of collect(astronomy.SearchGlobalSolarEclipse(start),
+    item => astronomy.NextGlobalSolarEclipse(item.peak), end)) {
+    add(item, "Eclipse", item.kind + " solar eclipse");
+  }
+  for (const item of collect(astronomy.SearchLunarEclipse(start),
+    item => astronomy.NextLunarEclipse(item.peak), end)) {
+    add(item, "Eclipse", item.kind + " lunar eclipse");
+  }
+  for (let year = firstYear; year <= lastYear; year++) {
+    const seasons = astronomy.Seasons(year);
+    add({ time: seasons.mar_equinox }, "Equinox", "March equinox");
+    add({ time: seasons.sep_equinox }, "Equinox", "September equinox");
+  }
+  return events.filter(item => item.time >= start.getTime());
+}
+
+export function latestEclipseSeasonMatch(events, hours, type = "any", month = "any") {
+  if (!Number.isFinite(hours) || hours < 0 || hours > 720) {
+    throw new Error("Choose a maximum span from 0 to 720 hours.");
+  }
+  const kinds = { any: "", solar: "solar eclipse", total: "total solar eclipse", lunar: "lunar eclipse" };
+  if (!Object.hasOwn(kinds, type) || !["any", "March", "September"].includes(month)) {
+    throw new Error("Choose an eclipse and an equinox.");
+  }
+  const subset = events.filter(item => {
+    if (item.event === "Eclipse") return item.label.endsWith(kinds[type]);
+    if (item.event === "Equinox") return month === "any" || item.label.startsWith(month);
+    return true;
+  });
+  return findLatest(subset, new Set(["Eclipse", "Lunar perigee", "Equinox"]), Infinity, hours / 24);
 }
 
 export function eclipseGeometry(astronomy, year, years) {

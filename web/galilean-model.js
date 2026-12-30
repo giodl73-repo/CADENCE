@@ -9,7 +9,7 @@ const signed = value => wrap360(value + 180) - 180;
 
 // Jupiter's fixed J2000 pole from NAIF pck00011. X is the line of nodes
 // with the J2000 equator; rotating this origin cancels in the phase sum.
-const pole = [-0.014597290902, -0.430329594274, 0.902553798613];
+export const pole = [-0.014597290902, -0.430329594274, 0.902553798613];
 const horizontal = Math.hypot(pole[0], pole[1]);
 const axisX = [-pole[1] / horizontal, pole[0] / horizontal, 0];
 const axisY = [-pole[2] * axisX[1], pole[2] * axisX[0], pole[0] * axisX[1] - pole[1] * axisX[0]];

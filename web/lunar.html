@@ -2,13 +2,13 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CADENCE | Lunar standstills</title>
+<title>CADENCE | Lunar standstills and month lengths</title>
 <link rel="stylesheet" href="style.css">
 <header><strong>CADENCE</strong><nav><a href="./">Earth explorer</a><a href="guides/lunar.html">Lunar guide</a></nav></header>
 <main>
-<h1>Lunar standstills</h1>
+<h1>Lunar standstills and month lengths</h1>
 <p>The Moon's orbit crosses the plane of Earth's orbit at two nodes. Watch those crossings move backward around the ecliptic over 18.6 years.</p>
-<p><a href="libration.html">Compare how the Moon tilts at different Full Moons</a></p>
+<p><a href="#month-orbit">What changes the length of a month?</a> · <a href="#ancient-month">Ancient lunar months</a> · <a href="#lunar-history">Precession over billions of years</a> · <a href="libration.html">Full Moon libration</a></p>
 <section aria-labelledby="controls-title">
 <h2 id="controls-title">Explore one nodal cycle</h2>
 <p id="lunar-status" role="status">Loading the Rust model…</p>
@@ -57,6 +57,143 @@
 <canvas id="saros-longitude" width="760" height="125" role="img" aria-label="Longitudes of greatest eclipse for four consecutive Saros 139 members"></canvas>
 <p id="saros-offsets"></p>
 <p>The chart marks the longitude of greatest eclipse for each selected family member. NASA’s catalog lists the full paths and circumstances. <a href="https://eclipse.gsfc.nasa.gov/SEsaros/SEsaros139.html">NASA Saros 139 catalog</a></p>
+</section>
+<section class="comparison ancient-month" id="month-orbit">
+<h2>How much does Earth’s orbit change a lunar month?</h2>
+<p>Start at New Moon. Time the next New Moon twice, first on the selected orbit and then on a circular Earth orbit. Keep the same lunar position and velocity in both runs. <a href="guides/moon-questions.html#q43">Why does the month change?</a></p>
+<p id="pair-error" role="status">Loading the paired orbit model…</p>
+<div id="pair-demo" hidden>
+<div class="pair-grid">
+<label>Earth orbit eccentricity<select id="pair-earth">
+<option value="0.0167">0.0167 · near today</option><option value="0">0 · circular check</option>
+<option value="0.03">0.030 · scenario</option><option value="0.05">0.050 · scenario</option></select></label>
+<label>Initial lunar eccentricity<select id="pair-moon"><option value="0.0549">0.0549 · mean value</option>
+<option value="0">0 · circular start</option></select></label>
+<label>Gravity model<select id="pair-mode"><option value="coupled">Three bodies</option>
+<option value="kepler">Separate Kepler orbits</option></select></label>
+</div>
+<div class="pair-result" role="status" id="pair-result"></div>
+<div class="pair-grid">
+<label>Earth from perihelion <output id="pair-f-out" for="pair-f"></output>
+<input id="pair-f" type="range" min="0" max="355" step="5" value="0"></label>
+<label>Moon from perigee <output id="pair-g-out" for="pair-g"></output>
+<input id="pair-g" type="range" min="0" max="345" step="15" value="0"></label>
+</div>
+<p id="pair-times"></p>
+<p id="pair-size"></p>
+<div id="pair-key"><span id="pair-early"></span><span>Same</span><span id="pair-late"></span></div>
+<canvas id="pair-chart" height="300" width="950" role="img" aria-label="Month length change by Earth and Moon starting angle. Pick a cell with the two angle sliders." aria-describedby="pair-size pair-times"></canvas>
+<div class="controls">
+<button type="button" id="pair-low">Largest decrease</button>
+<button type="button" id="pair-high">Largest increase</button>
+<button type="button" id="pair-peri">At perihelion</button>
+<button type="button" id="pair-aphe">At aphelion</button>
+</div>
+<p>Select a cell or use the angle sliders. The angles describe the start of the month. At 0° the body is at closest approach, at 180° it is farthest away. The map samples angles evenly. The cells are not equally probable dates.</p>
+<p id="pair-model"></p>
+<p>These are planar experiments with assumed starting orbits. They do not predict a particular calendar month. <a href="guides/lunar.html#paired-lunations">Equations and numerical checks</a></p>
+<div class="controls"><button type="button" id="pair-download">Download all pairs (CSV)</button><a id="pair-share">Link to these settings</a></div>
+</div>
+</section>
+<section class="comparison ancient-month" id="ancient-month">
+<h2>How long was a lunar month?</h2>
+<p>Start three mean orbits at New Moon and let the same number of hours pass. Earth used to turn faster. A phase cycle could fit more local days while taking fewer hours.</p>
+<p><a href="guides/moon-questions.html#q41">How rocks preserve lunar cycles</a> · <a href="guides/lunar.html#ancient-months">Inputs, equations and limits</a></p>
+<p id="month-error" role="status">Loading the lunar model…</p>
+<div id="month-demo" hidden>
+<div class="controls">
+<button type="button" id="month-play">Play</button>
+<button type="button" id="month-zero">Start at New Moon</button>
+<label for="month-time">Elapsed time</label>
+<input type="range" id="month-time" min="0" max="32" step=".01" value="0">
+<output id="month-clock" for="month-time">0 days</output>
+</div>
+<div id="month-cases"></div>
+<template id="month-card">
+<article>
+<h3></h3>
+<div class="month-date"></div>
+<svg viewBox="-48 -48 96 96" width="104" height="104" aria-hidden="true">
+<circle r="42" fill="#0b1621" stroke="#688298" stroke-width="1.2"></circle>
+<path fill="#f5e4c3"></path>
+</svg>
+<div class="month-phase"></div>
+<div class="month-lit"></div>
+<div class="month-progress"><span class="month-percent"></span> elapsed</div>
+<dl>
+<div><dt>Phase cycle in 24-hour days</dt><dd class="month-fixed"></dd></div>
+<div><dt>Phase cycle in local days</dt><dd class="month-local"></dd></div>
+<div><dt>Hours per local day</dt><dd class="month-hours"></dd></div>
+<div><dt>Orbit relative to stars in 24-hour days</dt><dd class="month-stars"></dd></div>
+</dl>
+<button type="button">End<span> of one phase cycle</span></button>
+</article>
+</template>
+<p>Percent elapsed counts from a shared New Moon. Choose <b>End</b> to finish one phase cycle for that era.</p>
+<p id="month-comparison"></p>
+<p>Each disk shows the idealized phase for a circular orbit viewed with north up. The shared start is a teaching example. These are separate eras with no common calendar date.</p>
+<details id="month-choices">
+<summary>Vary the estimates from each study</summary>
+<div class="panels">
+<div>
+<h3>Joffre iron formation</h3>
+<p>Inferred from precession and sediment cycles. The two estimates share a model.</p>
+<label>Orbital semimajor axis <output id="month-axis-out" for="month-axis"></output>
+<input type="range" id="month-axis"></label>
+<label>Length of day <output id="month-hours-out" for="month-hours"></output>
+<input type="range" id="month-hours"></label>
+<p><a href="https://doi.org/10.1073/pnas.2117146119">Lantink et al. (2022)</a></p>
+</div>
+<div>
+<h3>Elatina and Reynella tidal layers</h3>
+<p>One count measures phases in a year. The other measures local days per phase cycle.</p>
+<label>Phase cycles per year <output id="month-lunations-out" for="month-lunations"></output>
+<input type="range" id="month-lunations"></label>
+<label>Solar days per phase cycle <output id="month-localDays-out" for="month-localDays"></output>
+<input type="range" id="month-localDays"></label>
+<p><a href="https://doi.org/10.1029/97GL00234">Williams (1997)</a> · <a href="https://doi.org/10.1029/1999RG900016">Williams (2000)</a></p>
+</div>
+</div>
+<p id="month-range"></p>
+<p>The sliders show the reported values plus or minus their quoted spreads. Moving them separately tests sensitivity. The two extremes need not have occurred together. The calculation holds the year at 365.25 modern days.</p>
+<button type="button" id="month-reset">Restore published estimates</button>
+</details>
+<p><a id="month-share">Link to this comparison</a> · <a href="https://eclipse.gsfc.nasa.gov/SEhelp/moonorbit.html">NASA’s modern lunar months</a></p>
+</div>
+</section>
+<section class="comparison ancient-month" id="lunar-history">
+<h2>How fast did Earth precess four billion years ago?</h2>
+<p>In the AstroGeo22 tidal evolution model, the rate at that time implies a turn in about <b>2,992 years</b>. The model gives a solar day of about 11.2 hours. CADENCE estimates a phase cycle of 12.4 modern days, or 26.6 of those shorter local days. This is one modeled history.</p>
+<p><a href="https://astrogeo.eu/astrogeo22-a-4-429-ga-lunar-ephemeris/">Farhat et al. (2022) data</a> · <a href="guides/lunar.html#the-astrogeo22-model">Read the four-billion-year calculation</a></p>
+<p>To inspect every million-year sample, <a href="https://www.astrogeo.eu/wp-content/uploads/2022/11/AstroGeo22.txt">save the authors’ AstroGeo22.txt</a> and open it here. The file stays on this device.</p>
+<label for="history-file">AstroGeo22.txt</label>
+<input id="history-file" type="file" accept=".txt,text/plain" disabled>
+<p role="status" id="history-status"></p>
+<div id="history-view" hidden>
+<div class="controls">
+<label for="history-field">Quantity</label>
+<select id="history-field"></select>
+<span id="history-unit"></span>
+</div>
+<p id="history-scale" hidden><label><input type="checkbox" id="history-log" checked>
+Logarithmic rate scale</label> · Each step up multiplies the rate by ten when checked.</p>
+<canvas id="history-chart" width="960" height="260" role="img" aria-label="AstroGeo22 prediction and model limits by age" aria-describedby="history-point"></canvas>
+<div class="controls">
+<label for="history-age">Million years before J2000</label>
+<input type="range" id="history-age" min="0" max="4429" step="1" value="4000">
+<output id="history-date" for="history-age"></output>
+</div>
+<div class="controls">
+<button type="button" data-ma="0">J2000</button>
+<button type="button" data-ma="635">635 Ma</button>
+<button type="button" data-ma="2460">2,460 Ma</button>
+<button type="button" data-ma="4000">4,000 Ma</button>
+</div>
+<p id="history-point" role="status"></p>
+<p id="history-months"></p>
+<p>Shading covers the two bounds supplied with the model. Precession periods use the instantaneous rate. Near the oldest dates these quantities change rapidly.</p>
+</div>
+<p><b>Check against other evidence.</b> The conversion gives 29.43 modern days at J2000, compared with a modern mean of 29.53. At 635 Ma it gives about 26.1 days, compared with about 27.9 from the tidal counts. Keep these estimates separate.</p>
 </section>
 </main>
 <script type="module" src="lunar.js"></script>

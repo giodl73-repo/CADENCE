@@ -1,0 +1,271 @@
+{
+  "site": "https://giodl73-repo.github.io/CADENCE/",
+  "seed": 76126,
+  "snapshot": "fc92fe4ad386b9d94f0ac291ecb93c6758499108b7f767da307a06ea125b8173",
+  "overall": {
+    "sessions": 100,
+    "completed": 100,
+    "intent_label_matches": 61,
+    "overflow": 0,
+    "mobile": 57,
+    "score": 18.0,
+    "breakdown": {
+      "promoter": 28,
+      "passive": 62,
+      "detractor": 10
+    },
+    "rating_sensitivity": {
+      "-1": -26.0,
+      "1": 63.0
+    }
+  },
+  "cohort": {
+    "Astronomy hobbyists": {
+      "sessions": 20,
+      "completed": 20,
+      "intent_label_matches": 19,
+      "overflow": 0,
+      "mobile": 11,
+      "score": 25.0,
+      "breakdown": {
+        "passive": 15,
+        "promoter": 5
+      },
+      "rating_sensitivity": {
+        "-1": -10.0,
+        "1": 85.0
+      }
+    },
+    "Cataclysm-curious": {
+      "sessions": 20,
+      "completed": 20,
+      "intent_label_matches": 10,
+      "overflow": 0,
+      "mobile": 10,
+      "score": 20.0,
+      "breakdown": {
+        "promoter": 6,
+        "passive": 12,
+        "detractor": 2
+      },
+      "rating_sensitivity": {
+        "-1": -20.0,
+        "1": 60.0
+      }
+    },
+    "Curious newcomers": {
+      "sessions": 20,
+      "completed": 20,
+      "intent_label_matches": 16,
+      "overflow": 0,
+      "mobile": 12,
+      "score": 25.0,
+      "breakdown": {
+        "promoter": 7,
+        "passive": 11,
+        "detractor": 2
+      },
+      "rating_sensitivity": {
+        "-1": -25.0,
+        "1": 55.0
+      }
+    },
+    "Evidence-first skeptics": {
+      "sessions": 20,
+      "completed": 20,
+      "intent_label_matches": 5,
+      "overflow": 0,
+      "mobile": 12,
+      "score": 5.0,
+      "breakdown": {
+        "promoter": 4,
+        "passive": 13,
+        "detractor": 3
+      },
+      "rating_sensitivity": {
+        "-1": -35.0,
+        "1": 55.0
+      }
+    },
+    "Ocean and climate readers": {
+      "sessions": 20,
+      "completed": 20,
+      "intent_label_matches": 11,
+      "overflow": 0,
+      "mobile": 12,
+      "score": 15.0,
+      "breakdown": {
+        "promoter": 6,
+        "detractor": 3,
+        "passive": 11
+      },
+      "rating_sensitivity": {
+        "-1": -40.0,
+        "1": 60.0
+      }
+    }
+  },
+  "task": {
+    "baseline": {
+      "sessions": 7,
+      "completed": 7,
+      "intent_label_matches": 0,
+      "overflow": 0,
+      "mobile": 5,
+      "score": 0.0,
+      "breakdown": {
+        "passive": 7
+      },
+      "rating_sensitivity": {
+        "-1": -42.9,
+        "1": 57.1
+      }
+    },
+    "bundle": {
+      "sessions": 5,
+      "completed": 5,
+      "intent_label_matches": 0,
+      "overflow": 0,
+      "mobile": 5,
+      "score": -40.0,
+      "breakdown": {
+        "passive": 3,
+        "detractor": 2
+      },
+      "rating_sensitivity": {
+        "-1": -60.0,
+        "1": 0.0
+      }
+    },
+    "cloud": {
+      "sessions": 17,
+      "completed": 17,
+      "intent_label_matches": 9,
+      "overflow": 0,
+      "mobile": 6,
+      "score": 23.5,
+      "breakdown": {
+        "promoter": 6,
+        "passive": 9,
+        "detractor": 2
+      },
+      "rating_sensitivity": {
+        "-1": -23.5,
+        "1": 76.5
+      }
+    },
+    "ice": {
+      "sessions": 11,
+      "completed": 11,
+      "intent_label_matches": 7,
+      "overflow": 0,
+      "mobile": 7,
+      "score": 36.4,
+      "breakdown": {
+        "promoter": 5,
+        "passive": 5,
+        "detractor": 1
+      },
+      "rating_sensitivity": {
+        "-1": 9.1,
+        "1": 81.8
+      }
+    },
+    "impact": {
+      "sessions": 6,
+      "completed": 6,
+      "intent_label_matches": 3,
+      "overflow": 0,
+      "mobile": 2,
+      "score": 16.7,
+      "breakdown": {
+        "passive": 5,
+        "promoter": 1
+      },
+      "rating_sensitivity": {
+        "-1": -33.3,
+        "1": 50.0
+      }
+    },
+    "libration": {
+      "sessions": 11,
+      "completed": 11,
+      "intent_label_matches": 8,
+      "overflow": 0,
+      "mobile": 7,
+      "score": 36.4,
+      "breakdown": {
+        "passive": 5,
+        "promoter": 5,
+        "detractor": 1
+      },
+      "rating_sensitivity": {
+        "-1": -9.1,
+        "1": 72.7
+      }
+    },
+    "mooring": {
+      "sessions": 5,
+      "completed": 5,
+      "intent_label_matches": 1,
+      "overflow": 0,
+      "mobile": 3,
+      "score": -40.0,
+      "breakdown": {
+        "detractor": 2,
+        "passive": 3
+      },
+      "rating_sensitivity": {
+        "-1": -60.0,
+        "1": 40.0
+      }
+    },
+    "quick": {
+      "sessions": 3,
+      "completed": 3,
+      "intent_label_matches": 3,
+      "overflow": 0,
+      "mobile": 2,
+      "score": 0.0,
+      "breakdown": {
+        "passive": 3
+      },
+      "rating_sensitivity": {
+        "-1": -66.7,
+        "1": 33.3
+      }
+    },
+    "stars": {
+      "sessions": 9,
+      "completed": 9,
+      "intent_label_matches": 9,
+      "overflow": 0,
+      "mobile": 3,
+      "score": 0.0,
+      "breakdown": {
+        "passive": 9
+      },
+      "rating_sensitivity": {
+        "-1": -33.3,
+        "1": 66.7
+      }
+    },
+    "tides": {
+      "sessions": 26,
+      "completed": 26,
+      "intent_label_matches": 21,
+      "overflow": 0,
+      "mobile": 17,
+      "score": 34.6,
+      "breakdown": {
+        "passive": 13,
+        "promoter": 11,
+        "detractor": 2
+      },
+      "rating_sensitivity": {
+        "-1": -23.1,
+        "1": 65.4
+      }
+    }
+  }
+}

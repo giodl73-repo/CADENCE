@@ -82,3 +82,32 @@ Build a common research reference and a portable browser explorer.
 | [76](pulses/pulse-76.md) | Measured harbor tide ranges around lunar phases |
 | [77](pulses/pulse-77.md) | First-visit timing and responsive fixes from synthetic sessions |
 | [78](pulses/pulse-78.md) | Plain-language cadence finder and evidence cues |
+| [79](pulses/pulse-79.md) | Hour-resolution eclipse, lunar perigee and equinox overlap |
+| [80](pulses/pulse-80.md) | Great conjunction and solstice overlap |
+| [81](pulses/pulse-81.md) | Solar time, DE441 apsides, local sky and planetary returns |
+| [82](pulses/pulse-82.md) | Lunar observing windows, Saros comparisons, climate mechanisms and age ranges |
+| [83](pulses/pulse-83.md) | ENSO seasons, pressure and current examples, stellar frames and solar motion |
+| [84](pulses/pulse-84.md) | Magnetism, meteors, calendars and verification of the first 100 questions |
+| [85](pulses/pulse-85.md) | Requests 101–200, local request browser and reader regression checks |
+| [86](pulses/pulse-86.md) | Planet groups, sky planning and eclipse calendars |
+| [87](pulses/pulse-87.md) | Moving reference frames and ocean observations |
+| [88](pulses/pulse-88.md) | Climate comparisons, meteor rates and magnetic observations |
+| [89](pulses/pulse-89.md) | Stellar trajectories, light curves and historical clocks |
+| [90](pulses/pulse-90.md) | All 75 second-study additions and search across both collections |
+| [91](pulses/pulse-91.md) | Source inventory and climate uncertainty cross-check |
+| [92](pulses/pulse-92.md) | Searchable event archives, source-aware replay and calendar checks |
+| [93](pulses/pulse-93.md) | Original eclipse and planetary dates in the calendar picker |
+| [94](pulses/pulse-94.md) | Age catalog and reproducible deep-time searches |
+| [95](pulses/pulse-95.md) | Changing LR04 ages and holding the orbit fixed |
+| [96](pulses/pulse-96.md) | Two regional cave records and every choice of orbital highs and lows |
+| [97](pulses/pulse-97.md) | Glacial onset histories and linked climate plots |
+| [98](pulses/pulse-98.md) | Repeat the full lag search at other timings |
+| [99](pulses/pulse-99.md) | Five measures of sunlight and 720 depth assignments |
+| [100](pulses/pulse-100.md) | Rank 36 choices on the same onset histories |
+| [101](pulses/pulse-101.md) | Count skipped summer peaks and compare the brightest half-year |
+| [102](pulses/pulse-102.md) | Test each condition in a joint search |
+| [103](pulses/pulse-103.md) | Compare ancient lunar months on two day scales |
+| [104](pulses/pulse-104.md) | Measure the effect of Earth’s eccentricity on a lunation |
+| [105](pulses/pulse-105.md) | Test the 79-year Mars pattern outside the original years |
+| [106](pulses/pulse-106.md) | Measure how quickly new public questions turn up |
+| [107](pulses/pulse-107.md) | Build the third collection and compare the closest climate dates |

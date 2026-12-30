@@ -1,0 +1,643 @@
+{
+  "reviewed": "2026-12-29",
+  "origins": {
+    "pangaea-sea": {
+      "credit": "Spratt & Lisiecki (2025) · PANGAEA.979830",
+      "status": "documented",
+      "basis": "CC BY 3.0",
+      "note": "Keep the author citation, version, DOI and license from the table. Describe changes to any extract. Version 2 supersedes the discussion-paper data.",
+      "refs": {
+        "Version 2 record": "https://doi.pangaea.de/10.1594/PANGAEA.979830",
+        "CC BY 3.0": "https://creativecommons.org/licenses/by/3.0/"
+      }
+    },
+    "m6": {
+      "credit": "Darelius, Janout, Fer & Sallée (2024) · PANGAEA.964717",
+      "status": "documented",
+      "basis": "CC BY 4.0",
+      "note": "Credit the authors, link the record and license, and identify selection, binning and conversion. The two CADENCE files represent different depths.",
+      "refs": {
+        "M6 velocity record": "https://doi.pangaea.de/10.1594/PANGAEA.964717",
+        "CC BY 4.0": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    },
+    "lr04": {
+      "credit": "Lisiecki & Raymo (2005) · PANGAEA.701576",
+      "status": "documented",
+      "basis": "CC BY 3.0",
+      "note": "Credit Appendix 1 and the paper. CADENCE keeps 0–2,000 ka BP and uses the authors’ standard-error label for the third column. The PANGAEA metadata call it standard deviation.",
+      "refs": {
+        "Appendix 1": "https://doi.pangaea.de/10.1594/PANGAEA.701576",
+        "NOAA column definitions": "https://www.ncei.noaa.gov/access/paleo-search/study/5847",
+        "CC BY 3.0": "https://creativecommons.org/licenses/by/3.0/"
+      }
+    },
+    "koll": {
+      "credit": "Koll and colleagues (2025) · Supplementary Table 1",
+      "status": "documented",
+      "basis": "CC BY 4.0",
+      "note": "Credit the authors and indicate the fitted age conversion and extracted slice geometry. Check any separately credited material before extending the extract.",
+      "refs": {
+        "Article and supplement": "https://doi.org/10.1038/s41467-024-55662-4",
+        "CC BY 4.0": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    },
+    "silso": {
+      "credit": "WDC-SILSO, Royal Observatory of Belgium, Brussels",
+      "status": "documented",
+      "basis": "CC BY-NC 4.0",
+      "note": "Keep the SILSO credit, source and license with the cycle months. Identify the month ranges and other transformations. The published grant is for noncommercial use. Resolve commercial use separately.",
+      "refs": {
+        "Cycle minima and maxima": "https://www.sidc.be/SILSO/cyclesmm",
+        "SILSO citation policy": "https://sidc.be/SILSO/citations",
+        "CC BY-NC 4.0": "https://creativecommons.org/licenses/by-nc/4.0/"
+      }
+    },
+    "hathaway": {
+      "credit": "David Hathaway, NASA MSFC · RGO and USAF/NOAA sunspot areas",
+      "status": "review",
+      "basis": "Contributing archives",
+      "note": "Credit the composite and its original observing programs. Confirm that the older Greenwich contributions can be repackaged in full before release.",
+      "refs": {
+        "Composite and format": "https://solarscience.msfc.nasa.gov/greenwch.shtml",
+        "NASA data policy": "https://science.data.nasa.gov/about/license"
+      }
+    },
+    "spdf": {
+      "credit": "NASA SPDF OMNIWeb · J. H. King & N. E. Papitashvili",
+      "status": "documented",
+      "basis": "CC0 1.0",
+      "note": "Cite the hourly data DOI and credit SPDF and contributing teams. The adjacent-day sector shifts use CADENCE’s own persistence rule.",
+      "refs": {
+        "Hourly data": "https://doi.org/10.48322/1shr-ht18",
+        "SPASE data rights": "https://spase-metadata.org/NASA/NumericalData/OMNI/PT1H.html",
+        "CC0": "https://creativecommons.org/publicdomain/zero/1.0/"
+      }
+    },
+    "kepler": {
+      "credit": "Kepler mission · NASA Science Mission Directorate and MAST at STScI",
+      "status": "documented",
+      "basis": "NASA mission data · CC0",
+      "note": "Public DR25 light curves. Acknowledge Kepler and the archive. NASA funded the mission’s US institutions. AURA operates STScI for NASA under contract NAS5-26555. Check the MAST wording for publication.",
+      "refs": {
+        "Kepler archive": "https://archive.stsci.edu/missions-and-data/kepler",
+        "NASA data licenses": "https://science.data.nasa.gov/about/license",
+        "MAST data use": "https://stdatu.stsci.edu/publishing/data-use",
+        "Mission acknowledgements": "https://stdatu.stsci.edu/publishing/mission-acknowledgements"
+      }
+    },
+    "natural-earth": {
+      "credit": "Natural Earth · 1:110m land polygons",
+      "status": "documented",
+      "basis": "Public domain",
+      "note": "The publisher places the vector and raster data in the public domain. The map uses the low-resolution land layer with coordinates simplified for display.",
+      "refs": {
+        "Land layer": "https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-land/",
+        "Terms of use": "https://www.naturalearthdata.com/about/terms-of-use/"
+      }
+    },
+    "eclipses": {
+      "credit": "Fred Espenak and Jean Meeus · NASA/Goddard Space Flight Center",
+      "status": "documented",
+      "basis": "NASA eclipse credit",
+      "note": "Eclipse predictions courtesy of Fred Espenak, NASA/Goddard Space Flight Center, from eclipse.gsfc.nasa.gov. Credit Jean Meeus for the five-millennium catalogs. CADENCE extracts numerical rows and converts time labels. Check separately credited items individually.",
+      "refs": {
+        "Solar catalog": "https://eclipse.gsfc.nasa.gov/SEcat5/SEcatalog.html",
+        "Lunar catalog": "https://eclipse.gsfc.nasa.gov/LEcat5/LEcatalog.html",
+        "NASA credit notice": "https://eclipse.gsfc.nasa.gov/SEpubs/copyright.html"
+      }
+    },
+    "coops": {
+      "credit": "NOAA Center for Operational Oceanographic Products and Services",
+      "status": "documented",
+      "basis": "NOAA CO-OPS notice",
+      "note": "Identify stations, year, datum and time zone. Retain exceptions for annotated material. Label converted heights and derived ranges as CADENCE calculations. They are unsuitable for navigation.",
+      "refs": {
+        "CO-OPS service": "https://api.tidesandcurrents.noaa.gov/api/prod/",
+        "CO-OPS terms": "https://www.tidesandcurrents.noaa.gov/disclaimers.html"
+      }
+    },
+    "cpc": {
+      "credit": "NOAA Climate Prediction Center · ONI and RONI",
+      "status": "documented",
+      "basis": "National Weather Service notice",
+      "note": "Preserve NOAA credit and the index definitions. The NWS notice covers its own information subject to marked exceptions. CADENCE reorganized the published seasons and makes no claim of NOAA endorsement.",
+      "refs": {
+        "ONI": "https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso/oni/v5/",
+        "RONI": "https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso/roni/",
+        "NWS terms": "https://www.weather.gov/disclaimer"
+      }
+    },
+    "jpl": {
+      "credit": "NASA/JPL Solar System Dynamics · Horizons and DE441",
+      "status": "documented",
+      "basis": "SSD public-domain data",
+      "note": "The SSD FAQ covers data on that service. Credit NASA/JPL Solar System Dynamics, the product and retrieval date if known. Include Park et al. for DE441. Calculations here carry no agency endorsement.",
+      "refs": {
+        "SSD FAQ": "https://ssd.jpl.nasa.gov/faq.html",
+        "Horizons": "https://ssd.jpl.nasa.gov/horizons/",
+        "DE441 files": "https://ssd.jpl.nasa.gov/ftp/eph/planets/bsp/",
+        "Park et al.": "https://doi.org/10.3847/1538-3881/abd414"
+      }
+    },
+    "naif": {
+      "credit": "NAIF, NASA/JPL · IAU pole constants, pck00011.tpc",
+      "status": "documented",
+      "basis": "NAIF kernel rules",
+      "note": "The selected JSON coefficients are a CADENCE conversion. Keep the NAIF reference. NAIF specifies separate rules for unchanged and modified kernels and for the Toolkit. No SPICE Toolkit is distributed here.",
+      "refs": {
+        "Original PCK": "https://naif.jpl.nasa.gov/pub/naif/generic_kernels/pck/pck00011.tpc",
+        "SPICE rules": "https://naif.jpl.nasa.gov/naif/rules.html",
+        "Acknowledgements": "https://naif.jpl.nasa.gov/naif/credit.html"
+      }
+    },
+    "usno": {
+      "credit": "US Naval Observatory · Astronomical Applications Department",
+      "status": "review",
+      "basis": "General use notice",
+      "note": "Credit the USNO service for the event dates. Confirm republication of the compiled API extracts. The general-use notice does not specify compiled table reuse.",
+      "refs": {
+        "API and definitions": "https://aa.usno.navy.mil/data/api",
+        "USNO use statement": "https://aa.usno.navy.mil/faq/lawyers"
+      }
+    },
+    "ae": {
+      "credit": "Don Cross · Astronomy Engine 2.1.19",
+      "status": "method",
+      "basis": "MIT software",
+      "note": "The browser library retains the original notice, including the copyright, license and warranty terms. CADENCE calculated the event dates with this version. The software license identifies the code used.",
+      "refs": {
+        "Pinned release": "https://github.com/cosinekitty/astronomy/releases/tag/v2.1.19",
+        "Upstream license": "https://github.com/cosinekitty/astronomy/blob/master/LICENSE"
+      }
+    },
+    "erfa": {
+      "credit": "ERFA / PyERFA, IAU SOFA and Vondrák, Capitaine & Wallace",
+      "status": "method",
+      "basis": "Numerical output",
+      "note": "Credit ERFA and the precession and nutation models. Only the computed arrays are included. ERFA’s license describes its relationship to SOFA and conditions for redistributing library code.",
+      "refs": {
+        "ERFA license": "https://github.com/liberfa/erfa/blob/master/LICENSE",
+        "Long-term precession": "https://github.com/liberfa/erfa/blob/master/src/ltpb.c",
+        "IAU 2000A": "https://github.com/liberfa/erfa/blob/master/src/nut00a.c"
+      }
+    },
+    "galpy": {
+      "credit": "Astropy and galpy · Bovy (2015), McMillan (2017)",
+      "status": "method",
+      "basis": "Numerical output",
+      "note": "Credit the adopted Galactocentric frame and the potential used. The nearby-star tracks use MWPotential2014 only. The two-potential comparison also uses McMillan17. Neither Python package is bundled.",
+      "refs": {
+        "Astropy frames": "https://docs.astropy.org/en/stable/coordinates/galactocentric.html",
+        "galpy": "https://doi.org/10.1088/0067-0049/216/2/29",
+        "McMillan17": "https://arxiv.org/abs/1608.00971",
+        "galpy license": "https://github.com/jobovy/galpy/blob/main/LICENSE",
+        "Astropy license": "https://github.com/astropy/astropy/blob/main/LICENSE.rst"
+      }
+    },
+    "sawala": {
+      "credit": "Sawala and colleagues (2025) · MW-M31 notebook",
+      "status": "method",
+      "basis": "Numerical output",
+      "note": "CADENCE stores sampled separations calculated with the authors’ notebook and fixed ICRS centers. Cite the method and SIMBAD. The repository’s GPL version 3 license concerns the notebook code. The notebook is supplied separately by the researcher.",
+      "refs": {
+        "Article": "https://doi.org/10.1038/s41550-025-02563-1",
+        "Notebook": "https://github.com/TillSawala/MW-M31",
+        "Code license": "https://github.com/TillSawala/MW-M31/blob/main/LICENSE",
+        "SIMBAD": "https://simbad.harvard.edu/simbad/"
+      }
+    },
+    "sparc": {
+      "credit": "Lelli, McGaugh & Schombert (2016) · SPARC",
+      "status": "review",
+      "basis": "Citation requested",
+      "note": "The SPARC archive and the CC BY 4.0 Zenodo copy have identical bytes. Keep the master paper and original curve references. Confirm the deposit’s authority to license the contributed observations.",
+      "refs": {
+        "Data and citation request": "https://astroweb.case.edu/SPARC/",
+        "Master paper": "https://doi.org/10.3847/0004-6256/152/6/157",
+        "Archive": "https://astroweb.case.edu/SPARC/Rotmod_LTG.zip",
+        "Matching deposit": "https://doi.org/10.5281/zenodo.16284118",
+        "Deposit metadata": "https://api.datacite.org/dois/10.5281/zenodo.16284118"
+      }
+    },
+    "xhip": {
+      "credit": "Anderson & Francis (2012) · XHIP V/137D via CDS VizieR",
+      "status": "review",
+      "basis": "Catalog terms unresolved",
+      "note": "Credit the authors and VizieR, CDS, Strasbourg. Confirm rights for the selected catalog columns and for derived stellar paths and angular minima. Distinguish the article from the compiled catalogue.",
+      "refs": {
+        "Catalog": "https://vizier.cfa.harvard.edu/viz-bin/VizieR?-source=V/137D/XHIP",
+        "Publication": "https://arxiv.org/abs/1108.4971",
+        "VizieR service": "https://doi.org/10.26093/cds/vizier"
+      }
+    },
+    "ducrot": {
+      "credit": "Ducrot et al. (2020) · CDS J/A+A/640/A112, Tables A.4 and A.5",
+      "status": "review",
+      "basis": "Table terms unresolved",
+      "note": "Credit the authors and VizieR for the 159 Spitzer timings. Check permission for table redistribution with the catalog provider and publisher. The DOI points to CDS usage terms.",
+      "refs": {
+        "Timing tables": "https://doi.org/10.26093/cds/vizier.36400112",
+        "DataCite record": "https://api.datacite.org/dois/10.26093/cds/vizier.36400112",
+        "Paper": "https://doi.org/10.1051/0004-6361/201937392"
+      }
+    },
+    "suhora": {
+      "credit": "J. M. Kreiner · Mt. Suhora Observatory TIDAK, GCVS, AAVSO VSX and SEDS",
+      "status": "review",
+      "basis": "Catalog terms unresolved",
+      "note": "Check republication of the selected ephemeris elements, stellar positions and V ranges. The direction and range of Algol use the separate sources listed here.",
+      "refs": {
+        "TIDAK": "https://www.as.up.krakow.pl/ephem/",
+        "Methods": "https://www.as.up.krakow.pl/publ/k-2004.pdf",
+        "VSX": "https://vsx.aavso.org/index.php?revid=296937&view=detail.top",
+        "Algol range": "https://spider.seds.org/spider/Vars/betaPer.html"
+      }
+    },
+    "bom": {
+      "credit": "Australian Bureau of Meteorology RMM via IRI · Wheeler & Hendon",
+      "status": "review",
+      "basis": "Product terms unresolved",
+      "note": "Only eight phase checks and aggregate counts are retained. Confirm the RMM-specific terms at the Bureau or IRI. The Bureau has several license types.",
+      "refs": {
+        "IRI archive": "https://iridl.ldeo.columbia.edu/SOURCES/.BoM/.MJO/.RMM/",
+        "Bureau terms": "https://www.bom.gov.au/copyright"
+      }
+    },
+    "la04": {
+      "credit": "Laskar and colleagues (2004) · IMCCE La2004",
+      "status": "review",
+      "basis": "Solution terms unresolved",
+      "note": "Credit the authors and specify the past solution and units. Confirm redistribution of the 2,002-row excerpt, including the interpolation endpoint.",
+      "refs": {
+        "Solution and citation": "https://ssp.imcce.fr/insola/earth/online/earth/earth.html",
+        "La2004 archive": "https://ssp.imcce.fr/insola/earth/online/earth/La2004/index.html",
+        "IMCCE time convention": "https://ssp.imcce.fr/insola/earth/online/earth/online/help.html"
+      }
+    },
+    "lgmr": {
+      "credit": "Osman and colleagues (2021) · NOAA/WDS LGMR",
+      "status": "documented",
+      "basis": "Federal catalog · CC0 1.0",
+      "note": "The federal dataset record lists CC0. NOAA asks for the publication, resource, authors, data DOI, selected subset and access date. CADENCE uses ensemble percentiles and temperature-change rates. Keep the study’s own documentation with the data.",
+      "refs": {
+        "Study 33112": "https://www.ncei.noaa.gov/access/paleo-search/study/33112",
+        "Dataset": "https://doi.org/10.25921/njxd-hg08",
+        "Paper": "https://doi.org/10.1038/s41586-021-03984-4",
+        "Federal catalog license field": "https://catalog.data.gov/dataset/noaa-wds-paleoclimatology-globally-resolved-surface-temperatures-since-the-last-glacial-ma",
+        "NOAA citation and constraints": "https://data.noaa.gov/waf/NOAA/NESDIS/ncei/paleo/iso/xml/noaa-recon-33112.xml",
+        "CC0 1.0": "https://creativecommons.org/publicdomain/zero/1.0/"
+      }
+    },
+    "ngrip": {
+      "credit": "Kindler and colleagues (2014) · North Greenland NGRIP",
+      "status": "documented",
+      "basis": "Federal catalog · CC0 1.0",
+      "note": "The federal dataset record lists CC0. NOAA asks for the publication, resource, authors, data DOI, selected subset and access date. CADENCE uses century averages and the selected reference level. Keep the study’s own documentation with the data.",
+      "refs": {
+        "Study 24371": "https://www.ncei.noaa.gov/access/paleo-search/study/24371",
+        "Source and citation": "https://www.ncei.noaa.gov/pub/data/paleo/icecore/greenland/summit/ngrip/ngrip2014temp.txt",
+        "Paper": "https://doi.org/10.5194/cp-10-887-2014",
+        "Dataset": "https://doi.org/10.25921/mez9-fz07",
+        "Federal catalog license field": "https://catalog.data.gov/dataset/noaa-wds-paleoclimatology-north-grip-ice-core-last-glacial-d15n-and-temperature-reconstruc",
+        "NOAA citation and constraints": "https://data.noaa.gov/waf/NOAA/NESDIS/ncei/paleo/iso/xml/noaa-icecore-24371.xml",
+        "CC0 1.0": "https://creativecommons.org/publicdomain/zero/1.0/"
+      }
+    },
+    "pages": {
+      "credit": "Neukom and colleagues (2019) · PAGES 2k Consortium reconstruction ensembles, NOAA/WDS study 26872",
+      "status": "documented",
+      "basis": "Federal catalog · CC0 1.0",
+      "note": "The federal dataset record lists CC0. NOAA asks for the publication, resource, authors, data DOI, selected subset and access date. CADENCE uses slope summaries for seven reconstruction methods. Keep the study’s own documentation with the data.",
+      "refs": {
+        "Study 26872": "https://www.ncei.noaa.gov/access/paleo-search/study/26872",
+        "Archived files": "https://www.ncei.noaa.gov/pub/data/paleo/pages2k/neukom2019temp/",
+        "Paper": "https://doi.org/10.1038/s41561-019-0400-0",
+        "Federal catalog license field": "https://catalog.data.gov/dataset/noaa-wds-paleoclimatology-pages2k-common-era-surface-temperature-reconstructions",
+        "Dataset": "https://doi.org/10.25921/tkxp-vn12",
+        "NOAA citation and constraints": "https://data.noaa.gov/waf/NOAA/NESDIS/ncei/paleo/iso/xml/noaa-recon-26872.xml",
+        "CC0 1.0": "https://creativecommons.org/publicdomain/zero/1.0/"
+      }
+    },
+    "gistemp": {
+      "credit": "GISTEMP Team · NASA GISS Surface Temperature Analysis v4",
+      "status": "review",
+      "basis": "Versioned data citation",
+      "note": "Preserve the data version, access date and recommended method citation. Confirm terms on this land–ocean product, which combines multiple sources.",
+      "refs": {
+        "GISTEMP and citations": "https://data.giss.nasa.gov/gistemp/",
+        "Tables": "https://data.giss.nasa.gov/gistemp/data_v4.html"
+      }
+    },
+    "co2": {
+      "credit": "NOAA Global Monitoring Laboratory · Mauna Loa CO₂ with early Scripps observations",
+      "status": "review",
+      "basis": "Mixed-source record",
+      "note": "Preserve NOAA GML credit and acknowledge C. D. Keeling, Scripps, for March 1958–April 1974. Verify reuse of those early observations and retain the substitution note for 2022–23.",
+      "refs": {
+        "Published file and credits": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.txt",
+        "NOAA series": "https://gml.noaa.gov/ccgg/trends/",
+        "Scripps program": "https://scrippsco2.ucsd.edu/"
+      }
+    },
+    "calendar": {
+      "credit": "Gregorian calendar rule · NASA/GSFC and US Naval Observatory",
+      "status": "method",
+      "basis": "Rule calculation",
+      "note": "CADENCE generates February 29 dates with the Gregorian divisibility rule. This series does not track regional adoption of the calendar.",
+      "refs": {
+        "Gregorian rule": "https://eclipse.gsfc.nasa.gov/SEhelp/calendars.html",
+        "USNO calendars": "https://aa.usno.navy.mil/faq/calendars"
+      }
+    },
+    "halley": {
+      "credit": "Alan Hale · RocketSTEM, Ice and Stone 2020, week 11",
+      "status": "review",
+      "basis": "Historical table",
+      "note": "Six Gregorian perihelion epochs selected from the historical table. Check the terms for republishing this extract.",
+      "refs": {
+        "Halley table": "https://www.rocketstem.org/wp-content/uploads/2020/03/Ice-And-Stone-2020-Week-11.pdf#page=9"
+      }
+    },
+    "babylon": {
+      "credit": "ICOMOS–IAU thematic study · Mesopotamia and the Middle East, figure 1, BM 45745",
+      "status": "review",
+      "basis": "Historical report",
+      "note": "CADENCE converts the date in the published caption to a proleptic Gregorian date. Confirm the terms for the historical record. No tablet image is included.",
+      "refs": {
+        "Babylonian record": "https://web.astronomicalheritage.net/show-theme?idtheme=12"
+      }
+    },
+    "qufu": {
+      "credit": "Analyses of the 709 BCE eclipse report · The Astrophysical Journal Letters",
+      "status": "review",
+      "basis": "Historical report",
+      "note": "The date and site depend on the historical identification. Credit the modern analysis and retain its discussion of alternatives.",
+      "refs": {
+        "Report and context": "https://doi.org/10.3847/2041-8213/ae0461"
+      }
+    },
+    "changan": {
+      "credit": "National Academies Press · Eclipse, chapter 7",
+      "status": "review",
+      "basis": "Historical report",
+      "note": "Credit the history of the Chinese eclipse observation. Check reuse of the particular report identification separately from the astronomical calculation.",
+      "refs": {
+        "Report and context": "https://www.nationalacademies.org/read/10123/chapter/7"
+      }
+    },
+    "annals": {
+      "credit": "Solar Eclipse Newsletter · May 2001, page 2",
+      "status": "review",
+      "basis": "Historical report",
+      "note": "Selected identifications for England in 664 and Novgorod in 1185. Credit the newsletter and original chronicles. The NASA host does not resolve rights for the individual translations.",
+      "refs": {
+        "Report and context": "https://eclipse.gsfc.nasa.gov/SENL/SENL200105A.pdf#page=2"
+      }
+    },
+    "novgorod": {
+      "credit": "La Société Guernesiaise Astronomy Section · Eclipse Quotations",
+      "status": "review",
+      "basis": "Historical report",
+      "note": "The compiler describes educational use and third-party material. Check the specific translated account. CADENCE includes a date and a short original summary.",
+      "refs": {
+        "Report and context": "https://astronomy.org.gg/more/articles/eclipse-quotations"
+      }
+    },
+    "reichersberg": {
+      "credit": "Zawilski · Total solar eclipse of AD 1133 and ΔT",
+      "status": "review",
+      "basis": "Historical report",
+      "note": "Credit the dated report and analysis separately from the modeled shadow path. Confirm the use of historical source material.",
+      "refs": {
+        "Report and context": "https://doi.org/10.1177/00218286231209030"
+      }
+    },
+    "greenwich": {
+      "credit": "Royal Observatory Greenwich history · observations during Flamsteed’s tenure",
+      "status": "review",
+      "basis": "Historical report",
+      "note": "CADENCE uses the Old Style civil date and identifies the corresponding Gregorian day. Check the historical account separately from the event calculation.",
+      "refs": {
+        "Report and context": "https://www.royalobservatorygreenwich.org/articles.php?article=1368"
+      }
+    },
+    "naoj": {
+      "credit": "© NAOJ · Ephemeris Computation Office",
+      "status": "documented",
+      "basis": "NAOJ ECO reuse notice",
+      "note": "The Ephemeris Computation Office permits reuse of its pages and requests credit or a link. CADENCE converts nine selected 2026 conjunctions and oppositions from Japan Central Standard Time to UTC calendar dates.",
+      "refs": {
+        "2026 phenomena": "https://eco.mtk.nao.ac.jp/cgi-bin/koyomi/cande/phenomena_fy_en.cgi?year=2026",
+        "Time conventions": "https://eco.mtk.nao.ac.jp/koyomi/faq/time.html.en",
+        "ECO terms": "https://eco.mtk.nao.ac.jp/koyomi/site/index.html.en"
+      }
+    },
+    "renne": {
+      "credit": "Renne and colleagues (2013) · Science 339, Chicxulub tektite chronology",
+      "status": "review",
+      "basis": "Published age estimates",
+      "note": "CADENCE presents Chicxulub impact age as younger and older bounds in Ma. Confirm the terms for reusing the selected ages. Keep the original study and dating convention with these bounds.",
+      "refs": {
+        "Source publication": "https://research.amnh.org/users/debel/extinction/RenneSmitEtal-Sci13-TimeScalesAtKT-text.pdf#page=2"
+      }
+    },
+    "schoene": {
+      "credit": "Schoene and colleagues (2019) · Science 363, Deccan eruption chronology and K–Pg boundary",
+      "status": "review",
+      "basis": "Published age estimates",
+      "note": "CADENCE presents K–Pg boundary age and Deccan high-volume pulses as younger and older bounds in Ma. Confirm the terms for reusing the selected ages. Keep the original study and dating convention with these bounds.",
+      "refs": {
+        "Source publication": "https://timslab.princeton.edu/sites/g/files/toruqf2276/files/schoene-2019-science.pdf#page=2"
+      }
+    },
+    "burgess": {
+      "credit": "Burgess, Bowring and Shen (2014) · High-precision timeline for Earth’s most severe extinction",
+      "status": "review",
+      "basis": "Published age estimates",
+      "note": "CADENCE presents End-Permian extinction onset as younger and older bounds in Ma. Confirm the terms for reusing the selected ages. Keep the original study and dating convention with these bounds.",
+      "refs": {
+        "Source publication": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3948271/"
+      }
+    },
+    "hutchinson": {
+      "credit": "Hutchinson and colleagues (2021) · The Eocene–Oligocene transition, Climate of the Past 17, 269–315, doi:10.5194/cp-17-269-2021",
+      "status": "documented",
+      "basis": "CC BY 4.0",
+      "note": "CADENCE presents Antarctic ice-sheet interval as younger and older bounds in Ma. Retain the author, work, publication, DOI, license and conversion note.",
+      "refs": {
+        "Source publication": "https://cp.copernicus.org/articles/17/269/2021/cp-17-269-2021.html",
+        "CC BY 4.0": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    },
+    "opher": {
+      "credit": "Opher, Loeb and Peek (2024) · Proposed encounter with the cold dense interstellar medium",
+      "status": "review",
+      "basis": "Published age estimates",
+      "note": "CADENCE presents Proposed dense-cloud encounter and Lynx trajectory sensitivity range as younger and older bounds in Ma. Confirm the terms for reusing the selected ages. Keep the original study and dating convention with these bounds.",
+      "refs": {
+        "Source publication": "https://doi.org/10.1038/s41550-024-02279-8"
+      }
+    },
+    "wallner": {
+      "credit": "Wallner and colleagues (2016) · Interstellar iron-60 deposition, Nature 532",
+      "status": "review",
+      "basis": "Published age estimates",
+      "note": "CADENCE presents Marine iron-60 deposition intervals as younger and older bounds in Ma. Confirm the terms for reusing the selected ages. Keep the original study and dating convention with these bounds.",
+      "refs": {
+        "Source publication": "https://doi.org/10.1038/nature17196"
+      }
+    },
+    "haug": {
+      "credit": "Haug and colleagues (2005) · North Pacific seasonality and the glaciation of North America",
+      "status": "review",
+      "basis": "Published age estimates",
+      "note": "CADENCE presents Northern Hemisphere glaciation intensification as younger and older bounds in Ma. Confirm the terms for reusing the selected ages. Keep the original study and dating convention with these bounds.",
+      "refs": {
+        "Source publication": "https://doi.org/10.1038/nature03332"
+      }
+    },
+    "clarkMpt": {
+      "credit": "Clark and colleagues (2006) · The middle Pleistocene transition, Quaternary Science Reviews",
+      "status": "review",
+      "basis": "Published age estimates",
+      "note": "CADENCE presents Mid-Pleistocene Transition as younger and older bounds in Ma. Confirm the terms for reusing the selected ages. Keep the original study and dating convention with these bounds.",
+      "refs": {
+        "Source publication": "https://doi.org/10.1016/j.quascirev.2006.07.008"
+      }
+    },
+    "vannier": {
+      "credit": "Vannier, Redfield, Wood, Müller, Linsky and Frisch (2025) · Mapping Our Path through the Local Interstellar Medium: High-resolution Ultraviolet Absorption Spectroscopy of Sight Lines along the Sun’s Historical Trajectory · The Astrophysical Journal 981, 102 · doi:10.3847/1538-4357/adb033",
+      "status": "documented",
+      "basis": "CC BY 4.0",
+      "note": "CADENCE presents Local Interstellar Cloud entry scenarios as younger and older bounds in Ma. Retain the author, work, publication, DOI, license and conversion note.",
+      "refs": {
+        "Source publication": "https://doi.org/10.3847/1538-4357/adb033",
+        "CC BY 4.0": "https://creativecommons.org/licenses/by/4.0/",
+        "Authors and terms": "https://iopscience.iop.org/article/10.3847/1538-4357/adb033/pdf#page=1"
+      }
+    },
+    "ics": {
+      "credit": "International Commission on Stratigraphy · International Chronostratigraphic Chart, December 2024",
+      "status": "review",
+      "basis": "Chart ages",
+      "note": "CADENCE presents Selected ICS boundary ages as younger and older bounds in Ma. Confirm the terms for reusing the selected ages. Keep the original study and dating convention with these bounds.",
+      "refs": {
+        "Chart 2024/12": "https://stratigraphy.org/ICSchart/ChronostratChart2024-12.pdf"
+      }
+    },
+    "clarkLgm": {
+      "credit": "Clark and colleagues (2009) · The Last Glacial Maximum, Science 325, 710–714",
+      "status": "review",
+      "basis": "Published age estimates",
+      "note": "CADENCE presents Last Glacial Maximum as younger and older bounds in Ma. Confirm the terms for reusing the selected ages. Keep the original study and dating convention with these bounds.",
+      "refs": {
+        "Source publication": "https://pubs.usgs.gov/publication/70036965",
+        "Original article": "https://doi.org/10.1126/science.1172873"
+      }
+    },
+    "lr04Untuned": {
+      "credit": "Lisiecki (2010) · constant sedimentation age model, with Lisiecki & Raymo (2005), Paleoceanography 20, PA1003 · PANGAEA.701576",
+      "status": "review",
+      "basis": "Alternative age table · check reuse",
+      "note": "CADENCE maps 98 existing LR04 features and their adjacent samples to the 2010 chronology. Retain credit for the stack under CC BY 3.0 and for the age model. Check reuse terms for the author’s conversion table.",
+      "refs": {
+        "Untuned conversion": "https://www.lorraine-lisiecki.com/LR04_constsed_Lisiecki2010.txt",
+        "Age model": "https://doi.org/10.1038/ngeo828",
+        "Stack paper": "https://doi.org/10.1029/2004PA001071",
+        "Author’s citation instructions": "https://www.lorraine-lisiecki.com/stack.html",
+        "Appendix 1": "https://doi.pangaea.de/10.1594/PANGAEA.701576",
+        "Stack license": "https://creativecommons.org/licenses/by/3.0/"
+      }
+    },
+    "cheng2016": {
+      "credit": "Cheng et al. (2016) · China 640,000 Year Speleothem Oxygen Isotope Data · NOAA/WDS Paleoclimatology, NCEI, doi:10.25921/xv05-8s73",
+      "status": "documented",
+      "basis": "CC0 1.0 listed by Data.gov · retain study credit",
+      "note": "Composite carbonate δ¹⁸O only, accessed 29 December 2026. CADENCE groups equal calendar ages before selecting local highs and lows. Retain the original publication, data DOI, NOAA landing page, subset and access date. NOAA also lists use constraints.",
+      "refs": {
+        "Composite measurements": "https://www.ncei.noaa.gov/pub/data/paleo/speleothem/asia/china/cheng2016composite-noaa.txt",
+        "Study 20450": "https://www.ncei.noaa.gov/access/paleo-search/study/20450",
+        "Dataset": "https://doi.org/10.25921/xv05-8s73",
+        "Original article": "https://doi.org/10.1038/nature18591",
+        "Dataset license field": "https://catalog.data.gov/dataset/noaa-wds-paleoclimatology-china-640000-year-speleothem-oxygen-isotope-data",
+        "CC0": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "NOAA citation and constraints": "https://www.ncei.noaa.gov/pub/data/metadata/published/paleo/iso/xml/noaa-cave-20450.xml"
+      }
+    },
+    "wendt2025": {
+      "credit": "Wendt et al. (2025) · Southern Nevada Cave Stable Isotope Data over the last six Glacial-Interglacial Cycles · NOAA/WDS Paleoclimatology, NCEI, doi:10.25921/gf1r-ht06",
+      "status": "review",
+      "basis": "NOAA citation instructions · confirm dataset license",
+      "note": "Devils Hole 2 core D δ¹⁸O features, selected in the 26–582 ka D/P composite including Moseley et al. (2016) samples. Archived table dated 16 December 2025, accessed 29 December 2026. Retain data DOI, NOAA page, papers, subset and access date. Metadata license fields are empty. Check redistribution of derived rows.",
+      "refs": {
+        "Core measurements": "https://www.ncei.noaa.gov/pub/data/paleo/speleothem/northamerica/usa/nevada/wendt2025/wendt2025-dh2-isot.txt",
+        "Study 43945": "https://www.ncei.noaa.gov/access/paleo-search/study/43945",
+        "Dataset": "https://doi.org/10.25921/gf1r-ht06",
+        "Wendt et al. (2025)": "https://doi.org/10.1038/s41467-025-64963-1",
+        "Moseley et al. (2016)": "https://doi.org/10.1126/science.aad4132",
+        "Study metadata": "https://www.ncei.noaa.gov/pub/data/metadata/published/paleo/json/noaa-cave-43945.json",
+        "NOAA citation and constraints": "https://www.ncei.noaa.gov/pub/data/metadata/published/paleo/iso/xml/noaa-cave-43945.xml"
+      }
+    },
+    "hobart2023": {
+      "credit": "Hobart, Lisiecki, Rand, Lee & Lawrence (2023) · glacial onsets, Table 1. Bethany Hobart · North Atlantic benthic d18O stack data, Zenodo v3 (2025 update)",
+      "status": "documented",
+      "basis": "CC BY 4.0 · paper and archive",
+      "note": "Accessed 29 December 2026. CADENCE converted the Table 1 point ages and 95% limits to BP years and Ma. The 1,000 joint age models were interpolated at fixed inferred U1308 depths and rounded to years. Retain authors, source versions, license and changes. This is an age-only sensitivity analysis.",
+      "refs": {
+        "Table 1 and methods": "https://doi.org/10.1038/s41561-023-01235-x",
+        "Article and license": "https://www.vliz.be/imisdocs/publications/391607.pdf",
+        "Figure correction": "https://doi.org/10.1038/s41561-024-01412-6",
+        "Archive v3": "https://doi.org/10.5281/zenodo.14796413",
+        "Archive license metadata": "https://api.datacite.org/dois/10.5281/zenodo.14796413",
+        "Original deposit used in the paper": "https://doi.org/10.5281/zenodo.8135129",
+        "CC BY 4.0": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    },
+    "hip1997": {
+      "credit": "ESA (1997) · Hipparcos Main Catalogue I/239/hip_main via VizieR, CDS, Strasbourg",
+      "status": "review",
+      "basis": "Catalog terms unresolved",
+      "note": "Check reuse of selected HIP identifiers, V magnitudes and computed encounter parameters. Full positions remain in the refresh cache.",
+      "refs": {
+        "ESA catalog": "https://www.cosmos.esa.int/web/hipparcos/catalogues",
+        "VizieR table": "https://vizier.cfa.harvard.edu/viz-bin/VizieR-3?-source=I/239/hip_main",
+        "Field definitions": "https://heasarc.gsfc.nasa.gov/w3browse/star-catalog/hipparcos.html"
+      }
+    },
+    "iersc04": {
+      "credit": "IERS Earth Orientation Centre · Paris Observatory, ITRF2020 C04 daily series",
+      "status": "review",
+      "basis": "Series terms unresolved",
+      "note": "Check reuse and attribution requirements for the four selected daily columns. The packaged file records the source URL and checksum.",
+      "refs": {
+        "Product description": "https://datacenter.iers.org/versionMetadata.php?filename=latestVersionMeta%2F254_EOP_C04_20u24.62-NOW254.txt",
+        "IERS Earth Orientation Centre": "https://www.iers.org/iers/en/organization/productcentres/earthorientationcentre/eoc",
+        "Daily text file": "https://datacenter.iers.org/data/latestVersion/EOP_20u24_C04_one_file_1962-now.txt"
+      }
+    },
+    "tess51": {
+      "credit": "NASA TESS · Science Processing Operations Center, NASA Ames · MAST at STScI",
+      "status": "documented",
+      "basis": "MAST public mission data policy · CC0",
+      "note": "TESS is supported by the NASA Explorer Program. Standard public two-minute SPOC product, sector 51, release 0223. Acknowledge the mission and archive in publications.",
+      "refs": {
+        "MAST data use": "https://archive.stsci.edu/publishing/data-use",
+        "Mission products": "https://heasarc.gsfc.nasa.gov/docs/tess/data_products.html",
+        "FITS light curve": "https://archive.stsci.edu/missions/tess/tid/s0051/0000/0004/6260/7643/tess2022112184951-s0051-0000000462607643-0223-s_lc.fits"
+      }
+    },
+    "irishgauges": {
+      "credit": "Marine Institute Ireland · Irish National Tide Gauge Network, Galway Port",
+      "status": "documented",
+      "basis": "CC BY 4.0",
+      "note": "Preserve attribution and license, identify the derived peak selection, and distinguish these research results from navigational forecasts.",
+      "refs": {
+        "Gauge data": "https://erddap.marine.ie/erddap/tabledap/IrishNationalTideGaugeNetwork.html",
+        "Quality codes and license": "https://erddap.marine.ie/erddap/tabledap/IrishNationalTideGaugeNetwork.das",
+        "CC BY 4.0": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    }
+  }
+}

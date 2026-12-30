@@ -1,0 +1,13 @@
+# Pulse 101 — Count skipped summer peaks and compare the brightest half-year
+
+[Question 30](../../../../guides/climate-questions.md#q30) now has a worked answer and a [live comparison](../../../../web/compare.html#skipped-peaks). Historical scope stays in the first two source CSVs. The first study has 74 planned additions, one follow-up, 11 existing answers and 14 remaining notes. Together the two studies have 165 worked answers and 35 research notes.
+
+[Skipped peaks](../../../../guides/ice-ages.md#counting-skipped-peaks) exposes both denominators, earlier sea level, rank, dating rule and fixed-depth age histories. Five of six onset intervals can fit within 5 kyr of a June-solstice peak at 65° N. Only five of 30 peaks fit one of those onsets. With nine onsets the latter count is eight. The two largest peaks coincide with starred events. Earlier sea level, onset definitions and shared dating assumptions limit interpretation.
+
+The Rust [model](../../../../src/lib.rs) and [generator](../../../../examples/sunlight.rs) now supply 87 highs and 87 lows of the brightest half-year. The 47 series contain 2,047 records. A [four-series example](../../../../guides/deep-time.md#summer-sunlight) checks whether the caloric peak changes the precession and tilt result. Both timing and severity comparisons retain their earlier lists of choices.
+
+## Verification
+
+- [Table checker](../../../../scripts/check-caloric-peaks.mjs) with the authors’ original CSVs in ignored scratch storage and the nominal La2004 ASC recovered 110 caloric and 122 solstice indices. Their maximum absolute differences were 4.93 × 10⁻¹⁰ GJ/m² or less and 6.83 × 10⁻¹³ W/m² or less. The four-neighbor width and year length are fitted settings. The [guide](../../../../guides/ice-ages.md#two-ways-to-calculate-a-caloric-summer) identifies the historical indexing and later fix. Only 61 of 110 continuous half-year peaks share the historical sample index. No classifications were copied or inferred.
+- [Independent elapsed-time calculation](../../../../scripts/sunlight.test.mjs) matched the integral within 10⁻⁸ GJ/m². All 986 generated brackets agree with WASM. [Peak tests](../../../../scripts/peak-matches.test.mjs) compare six measures, two rules, two event lists and five spans with Deep Time. [Chromium tests](../../../../scripts/check_climate.py) cover controls, CSV, share links, narrow layout, source changes and fallbacks.
+- Passed cargo fmt, 22 Rust, 20 Python and 180 JavaScript tests, both 100-question audits and the prefix browser suite. Verified 62 comparison shortcuts and all 92 pages. The 72 catalog inputs gave the same snapshot with both line endings, `777d79cc69276e6f316f6cc7835a59b003f5af8d831032ef45c18e82bf559711`.

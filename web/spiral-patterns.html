@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CADENCE | Does the Sun cross spiral arms?</title>
+<link rel="stylesheet" href="style.css">
+<header><a href="index.html">CADENCE</a><nav><a href="galactic.html">Galactic orbit</a><a href="guides/spiral-patterns.html">Methods and sources</a><a href="guides/">All guides</a></nav></header>
+<main class="observatory">
+<h1>Does the Sun cross spiral arms?</h1>
+<p>Set the speed of a star and a spiral pattern independently. A pair of rotating disks shows the consequence of giving every radius the same angular speed or letting each radius move with the stars.</p>
+<p><a href="#arms">Spiral arms</a> · <a href="#nodes">Ascending nodes</a></p>
+<section id="arms" class="comparison">
+<h2>One starting spiral, two histories</h2>
+<p>The gold star follows a circular orbit in both disks. At time zero the two spirals coincide. Teal traces material moving with local stars. Blue rotates as a single pattern. Times are relative to the chosen starting picture, with positive time going forward.</p>
+<form id="arms-form" aria-controls="arms-results">
+<div class="quick-grid">
+<label>Star radius (kpc) <input name="radius" type="number" value="8.15" min="5" max="11" step="any" required></label>
+<label>Circular speed (km/s) <input name="speed" type="number" value="236" min="160" max="280" step="any" required></label>
+<label>Pattern rate (km/s/kpc) <input name="pattern" type="number" value="20" min="0" max="60" step="any" required></label>
+<label>Number of arms <input name="arms" type="number" value="4" min="1" max="6" step="1" required></label>
+<label>Initial pitch (°) <input name="pitch" type="number" value="14" min="8" max="40" step="any" required></label>
+<label>First arm ahead at start (°) <input name="phase" type="number" value="15" min="-180" max="180" step="any" required></label>
+</div>
+<button>Compare spirals</button> <span role="status">Loading…</span>
+</form>
+<div id="arms-results" hidden>
+<p id="arms-summary"></p>
+<div class="controls"><label for="disk-time">Time from start (million years)</label><input type="range" id="disk-time" min="-500" max="500" step="1" value="0"><button type="button" id="disk-time-play">Play</button></div><p id="disk-state"></p><div class="quick-grid"><div><h3>Material arms</h3><canvas id="material" width="1000" height="325" aria-label="A logarithmic pattern winds up with the differential rotation of a disk"></canvas></div><div><h3>Rigid pattern</h3><canvas id="rigid" width="1000" height="325" aria-label="A constant pattern speed preserves arm shape as the gold star orbits"></canvas></div></div><p id="arm-state"></p><div class="table-scroll result-rows reader-results" tabindex="0" aria-label="Calculation results"><table><thead><tr><th>Rigid pattern</th><th>Time (Myr)</th><th>Position (°)</th><th>Arm</th></tr></thead><tbody id="crossings"></tbody></table></div><p><a id="arms-csv" download>Save model crossings within ±500 Myr</a> · <a id="shear-csv" download>Save angular rates by radius</a></p>
+</div>
+<p>Try <a href="?speed=240&amp;radius=8&amp;pattern=30#arms">exact corotation</a> or <a href="?pattern=40#arms">faster arms</a>. The dotted pink ring marks corotation when it fits this view. The starting phase and fixed-speed histories are illustrative. No event here is dated evidence of an encounter.</p>
+<p><a href="guides/spiral-patterns.html#q232">Does the Sun pass through different spiral arms or travel along with one arm?</a> · <a href="guides/spiral-patterns.html#q261">Why don’t spiral arms wind up as the inner galaxy revolves faster than the outer parts?</a> · <a href="guides/spiral-patterns.html#q252">Would corotation between stars and a spiral pattern leave a dark ring in a galaxy?</a></p>
+</section>
+<section id="nodes" class="comparison">
+<h2>Which way does the node move?</h2>
+<p>A star circles the center while oscillating through the disk. A northbound crossing defines the ascending node. Count azimuth counterclockwise, looking down from above, and track the difference between the orbital and vertical phases.</p>
+<form id="nodes-form" aria-controls="nodes-results">
+<div class="quick-grid">
+<label>Orbital rate Ω (km/s/kpc) <input name="omega" type="number" value="30" min="5" max="80" step="any" required></label>
+<label>Vertical rate ν (km/s/kpc) <input name="nu" type="number" value="40" min="5" max="100" step="any" required></label>
+</div>
+<button>Trace crossings</button> <span role="status">Loading…</span>
+</form>
+<div id="nodes-results" hidden>
+<p id="nodes-summary"></p>
+<div class="controls"><label for="node-time">Vertical cycles × 100</label><input type="range" id="node-time" min="0" max="400" step="1" value="100"><button type="button" id="node-time-play">Play</button></div><p id="node-state"></p><div class="quick-grid"><div><h3>View from above</h3><canvas id="plan" width="1000" height="325" aria-label="Orbital azimuth, continuous difference phase and ascending nodes seen from above the disk"></canvas></div><div><h3>Height through time</h3><canvas id="height" width="1000" height="325" aria-label="Four cycles of vertical motion with the current height and ascending crossings"></canvas></div></div><div class="table-scroll result-rows reader-results" tabindex="0" aria-label="Calculation results"><table><thead><tr><th>Ascending crossing</th><th>Time (Myr)</th><th>Unwrapped difference (°)</th><th>Node azimuth (°)</th></tr></thead><tbody id="node-list"></tbody></table></div><p><a id="nodes-csv" download>Save model ascending crossings</a></p>
+</div>
+<p>Gold tracks the star. The teal hand follows the continuous phase difference. It coincides with the star at each ascending crossing. Try <a href="?nu=30#nodes">equal frequencies</a> or <a href="?nu=24#nodes">slower vertical motion</a>. This small-amplitude approximation follows a single orbit.</p>
+<p><a href="guides/spiral-patterns.html#q234">How do the vertical oscillation and orbital frequencies determine the direction of nodal precession in a galaxy?</a></p>
+</section>
+</main>
+<script type="module" src="spiral-patterns.js"></script>
+</html>

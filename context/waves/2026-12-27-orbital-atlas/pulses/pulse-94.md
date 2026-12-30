@@ -1,0 +1,11 @@
+# Pulse 94 — Age catalog and reproducible deep-time searches
+
+The [age browser](../../../../scripts/age_browser.py) exposes 21 source records from 13 Earth-history series plus 819 calculated brackets from 12 orbital and isotope series. The [walkthrough](../../../../guides/deep-time.md) distinguishes the ages of horizons, durations, sampling brackets, approximate chart labels and model scenarios. The [guide to sources](../../../../guides/source-review.md) explains clocks and reuse. The catalog keeps astronomical teaching variants outside its input counts.
+
+The [offline feature generator](../../../../scripts/orbital_ages.py) reads the existing La2004 solution and LR04 stack. It converts J2000 ages to a 1950 BP scale. It drops steps of 90° or more in the angle search. The two omissions occur at 1,126–1,127 and 1,681–1,682 kyr before J2000 near very low eccentricity. Peak brackets retain adjacent samples. They carry no confidence level. The [Last Glacial Maximum comparison](../../../../guides/deep-time.md#why-the-minimum-changes) combines the broad [Clark et al. interval](https://pubs.usgs.gov/publication/70036965), a 17–19 ka LR04 bracket and a 21.95–22.95 ka perihelion crossing. Minimum possible and guaranteed spans are 2,950 and 9,500 years.
+
+The [interval search](../../../../web/deep-time-search.js) preserves integer years, prevents rounding sub-year imports, keeps the original bounds when clipping, and counts each contributing record once per span. The [chart](../../../../web/deep-time-chart.js) supports display-only zoom. The [research file](../../../../web/deep-time-bundle.js) contains selected series including selected local rows, settings, original source credits when available, teaching variant ages and recomputable results. Imported files cannot borrow a current provider credit through a matching name.
+
+## Checks
+
+The [unit tests](../../../../scripts/deep-time.test.mjs) compared minimum spans against all integer endpoints in 1,000 seeded cases. For all six examples, each record’s contribution was checked by substituting that row alone. The [browser suite](../../../../scripts/check_ages.py) exercises the two search rules, record filters, URL state, credit and snapshot handling, embedded local rows, missing inputs and all 27 Galactic variants. The untuned record dates and final catalog counts follow in the next pulse.

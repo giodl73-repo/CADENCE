@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CADENCE | Oceans and ENSO</title>
+<link rel="stylesheet" href="style.css">
+<header><a href="index.html">CADENCE</a><nav><a href="tides.html">Harbor tides</a><a href="guides/ocean-questions.html">Methods and sources</a><a href="guides/">All guides</a></nav></header>
+<main>
+<h1>Oceans and ENSO</h1>
+<p>Look up a <a href="#season">season spanning two years</a>, test a <a href="#persistence">forecast baseline</a>, measure <a href="#spectrum">current variability</a> or <a href="#pressure">adjust monthly pressure</a>.</p>
+<section id="season">
+<h2>Which ENSO phase went with this season?</h2>
+<p>Start with the year of the <strong>middle month</strong>. DJF 1998 is December 1997 through February 1998. The NOAA tables use three-month means. A warm or cool episode needs at least five consecutive overlapping seasons at the respective threshold of +0.5 or −0.5 °C.</p>
+<form id="enso" aria-controls="enso-results" class="controls">
+<label>Center year <input type="number" name="year" min="1950" max="2025" value="1998" required></label>
+<label>Season <select name="season" required><option>DJF</option><option>JFM</option><option>FMA</option><option>MAM</option><option>AMJ</option><option>MJJ</option><option>JJA</option><option>JAS</option><option>ASO</option><option>SON</option><option>OND</option><option>NDJ</option></select></label>
+<label>Index <select name="index" required><option>ONI</option><option>RONI</option></select></label>
+<button>Compare seasons</button> <span role="status">Loading NOAA data…</span>
+</form>
+<div id="enso-results" hidden>
+<p id="season-title" role="status"></p>
+<p id="season-alternative"></p>
+<div class="table-scroll"><table><thead><tr><th>Index</th><th>DJF</th><th>JFM</th><th>FMA</th><th>MAM</th><th>AMJ</th><th>MJJ</th><th>JJA</th><th>JAS</th><th>ASO</th><th>SON</th><th>OND</th><th>NDJ</th></tr></thead><tbody id="season-rows"></tbody></table></div>
+<p>Values in °C, with W for warm episodes and C for cool episodes. ONI uses Niño 3.4 temperature anomalies. RONI accounts for tropical background warming and rescales the variability. NOAA uses RONI for operational ENSO monitoring. <a href="guides/ocean-questions.html#q59">Calendar and index choices</a>.</p>
+<h2 id="persistence">How well does the earlier value hold up?</h2>
+<p id="persistence-caption"></p>
+<div class="table-scroll"><table><thead><tr><th>Months between windows</th><th>Use</th><th>Correlation</th><th>Carry-forward RMSE</th><th>Zero-anomaly RMSE</th></tr></thead><tbody id="skill-rows"></tbody></table></div>
+<p>Lower root mean squared error (RMSE, °C) is better. This exercise applies a simple rule to revised historical data. It does not measure the skill of NOAA’s real-time forecasts. <a href="guides/ocean-questions.html#q54">Forecast horizons and spring</a> · <a href="data/enso-seasons.json" download>NOAA seasonal data</a></p>
+</div>
+</section>
+<section class="comparison" id="spectrum">
+<h2>How much current energy is in this frequency band?</h2>
+<p>Mooring M6, Southern Weddell Sea, nominal 506 m depth. Both velocity components were measured every two hours from February 25, 2017 to June 13, 2019. Try 0.8–1.2 cycles/day for the daily band or 1.8–2.1 for the twice-daily band.</p>
+<form id="spectral" aria-controls="spectral-results">
+<div class="quick-grid">
+<label>Samples per segment <select name="size" required><option>128</option><option>256</option><option>512</option><option selected>1024</option><option>2048</option><option>4096</option></select></label>
+<label>Low (cycles/day) <input name="low" type="number" min="0" max="6" step="any" value="1.8" required></label>
+<label>High (cycles/day) <input name="high" type="number" min="0" max="6" step="any" value="2.1" required></label>
+</div>
+<button>Measure band</button> <span role="status">Loading M6 measurements…</span>
+</form>
+<div id="spectral-results" hidden>
+<p id="band-result" role="status"></p>
+<canvas id="power-chart" width="900" height="350" aria-label="Horizontal kinetic energy density on a log scale against cycles per day. The selected band is highlighted."></canvas>
+<p id="band-detail"></p>
+<details><summary>Inspect selected bins</summary>
+<div class="table-scroll result-rows" tabindex="0" aria-label="Spectrum bins">
+<table><thead><tr><th>Cycles/day</th><th>Period (h)</th><th>East PSD</th><th>North PSD</th><th>KE density</th></tr></thead><tbody id="band-rows"></tbody></table>
+</div></details>
+</div>
+<p>Density in (m/s)² per cycle/day. The shaded interval marks the selected bin centers. A peak can have multiple causes. <a href="guides/ocean-questions.html#q57">Welch spectrum and aliasing</a>.</p>
+<p>Adapted 506 m subset from Darelius, E., Janout, M. A., Fer, I. and Sallée, J.-B. (2024), <a href="https://doi.org/10.1594/PANGAEA.964717">Current velocity data from mooring M6</a>, PANGAEA, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. <a href="data/m6-velocity.json" download>Download paired readings</a>.</p>
+</section>
+<section class="comparison" id="pressure">
+<h2>How much of the pressure signal tracks ENSO?</h2>
+<p>Try a synthetic monthly series built with a known ONI coefficient of 1.5 hPa/°C at a three-month lag. The fit uses the first two thirds, skips two months, then checks later months against a trend and seasonal baseline. Choose the lag before evaluating the holdout.</p>
+<form id="adjust" aria-controls="adjust-results">
+<details><summary>Use my own monthly data in this tab</summary>
+<label for="record">Paste 72–900 consecutive months from 1951–2025. One YYYY-MM,hPa per line, no header. Clean gaps, instrumental drift and tide aliasing before fitting.</label>
+<textarea id="record" rows="6" placeholder="1990-01,101.5&#10;1990-02,102.2" spellcheck="false" autocomplete="off"></textarea>
+<p>Leave blank for the synthetic example. Pasted readings stay in this tab and are excluded from the URL. A shared link opens the synthetic example.</p></details>
+<div class="controls">
+<label>Pressure predictor <select name="predictor" required><option>ONI</option><option>RONI</option></select></label>
+<label>ENSO leads by (months) <input name="lag" type="number" min="0" max="12" value="3" required></label>
+<button>Fit and check</button> <span role="status">Loading predictor…</span>
+</div></form>
+<div id="adjust-results" hidden>
+<p id="fit-result" role="status"></p>
+<p id="fit-check"></p>
+<p>Only the fitted slope times the lagged index is subtracted. The adjusted values keep the intercept, trend and seasonal cycle. Removing a linear association cannot isolate every ENSO effect.</p>
+<a id="fit-download" download="monthly-pressure-adjustment.csv">Download monthly results</a>
+<details><summary>Inspect the fit and held-out data</summary>
+<div class="table-scroll result-rows" tabindex="0" aria-label="Pressure adjustment">
+<table><thead><tr><th>Month</th><th>Subset</th><th>Input hPa</th><th>Lagged °C</th><th>Subtract hPa</th><th>Adjusted hPa</th></tr></thead><tbody id="fit-rows"></tbody></table>
+</div></details>
+</div>
+<p><a href="guides/ocean-questions.html#q58">Assumptions, controls and uncertainty</a></p>
+</section>
+</main>
+<script type="module" src="ocean-lab.js"></script>
+</html>

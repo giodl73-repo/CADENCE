@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CADENCE | Through the Milky Way</title>
+<link rel="stylesheet" href="style.css">
+<header><a href="index.html">CADENCE</a><nav><a href="galactic.html">Galactic orbit</a><a href="star-lab.html">Star lab</a><a href="guides/galactic-frames.html">Methods and sources</a><a href="guides/">All guides</a></nav></header>
+<main class="observatory">
+<h1>Through the Milky Way</h1>
+<p>Travel with four nearby stars, then compare Earth’s changing orientation with the Galactic disk and the Sun’s direction of travel.</p>
+<p><a href="#orbits">3D orbits</a> · <a href="#directions">Poles and planes</a> · <a href="#turns">Rotation times</a></p>
+<section id="orbits" class="comparison">
+<h2>Fly with the Sun</h2>
+<p>Trace the same five bodies around the Galactic center or ride along with the Sun. Change the camera angle to see depth. The axes keep the same orientation in both frames.</p>
+<form id="orbits-form" aria-controls="orbits-results">
+<div class="quick-grid">
+<label>Time range <select name="span"><option value="disk">±275 million years</option><option value="near">±500 thousand years</option></select></label>
+</div>
+<button>Load tracks</button> <span role="status">Loading…</span>
+</form>
+<div id="orbits-results" hidden>
+<div class="quick-grid">
+<label>View from <select id="center"><option value="galaxy">Galactic center</option><option value="sun">Sun</option></select></label>
+<label>Highlight <select id="highlight"><option>Sun</option><option>Alpha Centauri A</option><option>Sirius</option><option>Vega</option><option>Regulus</option></select></label>
+</div>
+<div class="controls"><label for="position">Time relative to J1991.25 · midpoint is present</label><input id="position" type="range" min="-550" max="550" value="0" step="1"> <button type="button" id="position-play">Play</button></div>
+<button type="button" id="present">Return to catalog epoch</button>
+<p id="track-time"></p>
+<canvas id="neighborhood" width="900" height="340" aria-label="Projected three-dimensional Galactic orbits with depth-sorted stars, grid rings and highlighted trail"></canvas>
+<p id="track-scale"></p>
+<div class="quick-grid">
+<div class="controls"><label for="azimuth">Camera rotation (°)</label><input id="azimuth" type="range" min="-180" max="180" value="16" step="1"></div>
+<div class="controls"><label for="elevation">View above disk (°)</label><input id="elevation" type="range" min="-90" max="90" value="46" step="1"></div>
+</div>
+<div class="table-scroll result-rows" tabindex="0" aria-label="Current distances in the Galactic model"><table><thead><tr><th>Object</th><th>From Sun (pc)</th><th>From center (kpc)</th><th>Height (pc)</th></tr></thead><tbody id="track-rows"></tbody></table></div>
+<p>Choose ±500 thousand years and the Sun view to separate the neighbors. In that view the small tilted ring marks the J2000 ecliptic at exaggerated size and fixed orientation. A parsec (pc) is about 3.26 light-years. One kpc is 1,000 pc.</p>
+<p><a id="track-csv" download>Download absolute and Sun-relative positions</a></p>
+</div>
+<p>XHIP starting positions and velocities, integrated in MWPotential2014. Long paths illustrate the model. Binary motion, uncertain velocities, encounters and evolution of the Galaxy limit historical interpretation. <a href="galactic.html">Change the Galactic potential for the Sun</a>.</p>
+<p><a href="guides/galactic-frames.html#q174">Can a 3D animation show the Sun moving with nearby stars while it orbits the Galaxy?</a> · <a href="guides/galactic-frames.html#q175">Is the Sun orbiting with or against the general rotation of the Milky Way?</a></p>
+</section>
+<section id="directions" class="comparison">
+<h2>Earth’s orientation in Galactic space</h2>
+<p>Follow the mean orbital plane and the two ends of the spin axis separately. The standard Galactic plane and the Sun’s present Galactocentric velocity are held fixed.</p>
+<form id="directions-form" aria-controls="directions-results">
+<div class="quick-grid">
+<label>First Julian epoch <input type="number" name="begin" value="-10000" min="-10000" max="9975" step="25" required></label>
+<label>Last Julian epoch <input type="number" name="end" value="10000" min="-9975" max="10000" step="25" required></label>
+</div>
+<button>Compare orientations</button> <span role="status">Loading…</span>
+</form>
+<div id="directions-results" hidden>
+<div class="controls"><label for="epoch">Read a Julian epoch</label><input id="epoch" type="range" min="-10000" max="10000" value="2000" step="25"> <button type="button" id="epoch-play">Play</button></div>
+<p id="pole-result"></p>
+<canvas id="gal-angle" width="900" height="340" aria-label="Acute angle between ecliptic of date and conventional Galactic plane"></canvas>
+<p id="plane-range"></p>
+<canvas id="gal-spin" width="900" height="340" aria-label="Angles from the Galactocentric direction of travel to Earth’s mean north and south poles"></canvas>
+<p id="spin-range"></p>
+<p><a id="angle-csv" download>Download all epochs in this interval</a></p>
+</div>
+<p><a href="guides/galactic-frames.html#q171">How was the Galactic plane defined when dust obscures much of the disk?</a> · <a href="guides/galactic-frames.html#q172">How does the angle between the ecliptic and Galactic plane evolve?</a> · <a href="guides/galactic-frames.html#q173">Which of Earth’s poles points more nearly along the Sun’s motion around the Galaxy?</a></p>
+</section>
+<section id="turns" class="comparison">
+<h2>How many turns?</h2>
+<p>Try a disk whose stars at different radii all have the same circular speed. Choose a time interval and compare how far the rings turn.</p>
+<form id="turns-form" aria-controls="turns-results">
+<div class="quick-grid">
+<label>Circular speed (km/s) <input type="number" name="speed" value="230" min="150" max="300" step="any" required></label>
+<label>Time (billion years) <input type="number" name="elapsed" value="1" min="0.01" max="14" step="any" required></label>
+</div>
+<button>Compare rings</button> <span role="status">Loading…</span>
+</form>
+<div id="turns-results" hidden>
+<p id="momentum"></p>
+<div class="table-scroll result-rows" tabindex="0" aria-label="Circular periods and completed fractions of a turn"><table><thead><tr><th>Radius (kpc)</th><th>Time per turn (Myr)</th><th>Turns in interval</th></tr></thead><tbody id="turn-rows"></tbody></table></div>
+<p>These are circular test orbits in a static disk. The 3D tracks above include vertical and radial motion.</p>
+</div>
+<p><a href="guides/galactic-frames.html#q176">Does it make sense to count how many turns the Milky Way has completed?</a> · <a href="guides/galactic-frames.html#q179">Does the Milky Way itself orbit a larger central object?</a></p>
+</section>
+</main>
+<script type="module" src="galactic-frames.js"></script>
+</html>

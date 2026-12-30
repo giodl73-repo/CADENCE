@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CADENCE | The sky by date</title>
+<link rel="stylesheet" href="style.css">
+<header><a href="index.html">CADENCE</a><nav><a href="night-sky.html">Planet visibility</a><a href="solar-time.html">Solar time</a><a href="guides/local-observing.html">Methods and sources</a><a href="guides/">All guides</a></nav></header>
+<main class="observatory">
+<h1>The sky by date</h1>
+<p>Use a fixed UTC offset in hours, positive to the east. Each experiment has its own site. All assume an unobstructed sea-level horizon with no daylight-saving changes.</p>
+<p><a href="#day">Midnight Sun</a> · <a href="#matches">Same Sun position</a> · <a href="#lunar">Moonrise table</a> · <a href="#annual">Yearly extremes</a></p>
+<section id="day" class="comparison">
+<h2>One turn of the sky</h2>
+<p>Start in Tromsø at the June solstice. Follow the Sun around the compass or lock the sky to sunrise or sunset and step the date.</p>
+<form id="day-form" aria-controls="day-results">
+<div class="quick-grid">
+<label>Latitude (° north) <input type="number" name="latitude" value="69.65" min="-89.99" max="89.99" step="any" required></label>
+<label>Longitude (° east) <input type="number" name="longitude" value="18.96" min="-180" max="180" step="any" required></label>
+<label>UTC offset (hours) <input type="number" name="zone" value="2" min="-12" max="14" step="0.25" required></label>
+<label>Local day <input type="date" name="date" value="2025-06-21" min="1900-01-01" max="2100-12-31" required></label>
+<label>Hold this time <select name="lock"><option>Clock</option><option>Sunrise</option><option>Sunset</option></select></label>
+</div>
+<button>Show sky</button> <span role="status">Loading…</span>
+</form>
+<div id="day-results" hidden>
+<div class="controls"><button id="previous" type="button">Previous day</button><button id="following" type="button">Next day</button></div>
+<p id="sky-status" role="status"></p>
+<div class="panels">
+<div><canvas id="dome" width="900" height="340" aria-label="North-up sky dome with east to the right, zenith in the center and horizon at the outer circle"></canvas>
+<div id="clock-controls"><div class="controls"><label for="sky-minute">Local time</label><input id="sky-minute" type="range" min="0" max="1439" value="0" step="1"> <button type="button" id="sky-minute-play">Play</button></div></div>
+<p id="sky-position"></p></div>
+<div><div class="table-scroll result-rows" tabindex="0" aria-label="Local sky positions"><table><thead><tr><th>Direction</th><th>Azimuth</th><th>Altitude</th></tr></thead><tbody id="objects"></tbody></table></div></div>
+</div>
+<p>The gold track shows the Sun above the horizon. The center is overhead. A body at or just below the horizon appears on the rim only at a locked sunrise or sunset. Azimuth runs clockwise from north. The table includes objects below the horizon.</p>
+</div>
+<p><a href="?latitude=51.5074&amp;longitude=-0.1278&amp;zone=0&amp;lock=Sunset&amp;date=2025-03-20#day">Step through London sunsets</a></p>
+<p><a href="guides/local-observing.html#q118">How does the midnight Sun make a full circuit for a viewer inside the Arctic Circle?</a> · <a href="guides/local-observing.html#q120">Can I advance one date at a time while keeping the sky view at local sunset or sunrise?</a></p>
+</section>
+<section id="matches" class="comparison">
+<h2>When did the Sun occupy this spot?</h2>
+<p>Set a planned local observation. Search earlier dates for the closest time on each date, testing azimuth and altitude separately.</p>
+<form id="matches-form" aria-controls="matches-results">
+<div class="quick-grid">
+<label>Latitude (° north) <input type="number" name="lat" value="51.5074" min="-89.99" max="89.99" step="any" required></label>
+<label>Longitude (° east) <input type="number" name="lon" value="-0.1278" min="-180" max="180" step="any" required></label>
+<label>UTC offset (hours) <input type="number" name="offset" value="0" min="-12" max="14" step="0.25" required></label>
+<label>Target date <input type="date" name="targetDate" value="2025-09-22" min="1900-01-01" max="2100-12-31" required></label>
+<label>Local clock <input type="time" name="clock" value="09:00" required></label>
+<label>Allowed error per angle (°) <input type="number" name="tolerance" value="0.25" min="0.01" max="15" step="any" required></label>
+<label>Previous dates <input type="number" name="back" value="365" min="1" max="366" required></label>
+</div>
+<button>Find earlier dates</button> <span role="status">Loading…</span>
+</form>
+<div id="matches-results" hidden>
+<p id="matches-summary"></p>
+<div class="table-scroll result-rows" tabindex="0" aria-label="Calculation results"><table><thead><tr><th>Earlier local time</th><th>Azimuth</th><th>Altitude</th><th>Δ azimuth</th><th>Δ altitude</th></tr></thead><tbody id="matches-rows"></tbody></table></div>
+<p><a id="matches-csv" download>Download matching times</a></p>
+</div>
+<p>This geometric search includes below-horizon positions. Near the zenith, azimuth can swing rapidly and the hourly starting grid can miss a match.</p>
+<p><a href="guides/local-observing.html#q119">Which earlier dates put the Sun at the same altitude and azimuth as a planned observation?</a></p>
+</section>
+<section id="lunar" class="comparison">
+<h2>Moonrise directions and crossing times</h2>
+<p>Use the first month to see why the Moon can appear in a different part of the sky four days later. Extend to 366 days for the CSV.</p>
+<form id="lunar-form" aria-controls="lunar-results">
+<div class="quick-grid">
+<label>Latitude (° north) <input type="number" name="moonLat" value="51.5074" min="-89.99" max="89.99" step="any" required></label>
+<label>Longitude (° east) <input type="number" name="moonLon" value="-0.1278" min="-180" max="180" step="any" required></label>
+<label>UTC offset (hours) <input type="number" name="moonZone" value="0" min="-12" max="14" step="0.25" required></label>
+<label>First local date <input type="date" name="first" value="2025-01-01" min="1900-01-01" max="2100-12-31" required></label>
+<label>Days <input type="number" name="days" value="31" min="1" max="366" required></label>
+</div>
+<button>Build moon timetable</button> <span role="status">Loading…</span>
+</form>
+<div id="lunar-results" hidden>
+<p id="lunar-summary"></p>
+<canvas id="moon-az" width="900" height="340" aria-label="Moonrise bearing relative to due east and lunar declination at the same time"></canvas>
+<p>Teal marks degrees north of east at moonrise (90° − azimuth). Gold marks topocentric declination. Each dot represents one rise.</p>
+<p><a id="lunar-csv" download>Download daily moonrise and moonset CSV</a></p>
+<div class="table-scroll result-rows" tabindex="0" aria-label="Calculation results"><table><thead><tr><th>Local date</th><th>Rise</th><th>Azimuth</th><th>Declination</th><th>Set</th><th>Azimuth</th></tr></thead><tbody id="lunar-rows"></tbody></table></div>
+</div>
+<p>Times use the upper limb, standard refraction and an unobstructed horizon. A dash means no such crossing during the local date. Multiple times on one date stay together.</p>
+<p><a href="guides/local-observing.html#q123">Why can the Moon rise in a very different direction just four days later?</a> · <a href="guides/local-observing.html#q124">Can I download a local moonrise and moonset timetable for planning observing sessions?</a></p>
+</section>
+<section id="annual" class="comparison">
+<h2>A year of sunrises, sunsets and dark skies</h2>
+<p>Find every date sharing a clock extreme. Compare the best altitude of the Galactic center during darkness with your observing limit.</p>
+<form id="annual-form" aria-controls="annual-results">
+<div class="quick-grid">
+<label>Latitude (° north) <input type="number" name="north" value="34.05" min="-89.99" max="89.99" step="any" required></label>
+<label>Longitude (° east) <input type="number" name="east" value="-118.25" min="-180" max="180" step="any" required></label>
+<label>UTC offset (hours) <input type="number" name="utc" value="-8" min="-12" max="14" step="0.25" required></label>
+<label>Local year <input type="number" name="year" value="2025" min="1900" max="2100" required></label>
+<label>Sun at or below <select name="darkness"><option value="-18">−18° · astronomical</option><option value="-12">−12° · nautical</option><option value="-6">−6° · civil</option></select></label>
+<label>Minimum Galactic center altitude (°) <input type="number" name="minimum" value="10" min="0" max="90" step="any" required></label>
+</div>
+<button>Search the year</button> <span role="status">Loading…</span>
+</form>
+<div id="annual-results" hidden>
+<p id="annual-summary"></p>
+<div class="table-scroll result-rows" tabindex="0" aria-label="Calculation results"><table><thead><tr><th>Event</th><th>Local time</th><th>All dates sharing that minute</th></tr></thead><tbody id="extremes"></tbody></table></div>
+<p><a id="annual-csv" download>Download all local dates and sky samples by day</a></p>
+<p id="milky-summary"></p>
+<canvas id="gc-height" width="900" height="340" aria-label="Highest sampled altitude of Sagittarius A* while the Sun is below the chosen limit"></canvas>
+<p>The dashed line is the observing limit. Gaps indicate days with no dark sample. Times use the middle of each 20-minute bin. The direction of Sagittarius A* marks the Galactic center. Seeing the Milky Way also depends on clouds, sky brightness and moonlight.</p>
+</div>
+<p><a href="guides/local-observing.html#q177">Is the Galactic center visible in the night sky for only half the year?</a> · <a href="guides/local-observing.html#q199">Which dates have the earliest and latest sunrises and sunsets in a whole year?</a></p>
+</section>
+</main>
+<script src="vendor/astronomy-engine-2.1.19.js"></script>
+<script type="module" src="sky-calendar.js"></script>
+</html>

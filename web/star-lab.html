@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CADENCE | Stars across time and space</title>
+<link rel="stylesheet" href="style.css">
+<header><a href="index.html">CADENCE</a><nav><a href="stars.html">Big Dipper</a><a href="solar-motion.html">Solar motion</a><a href="guides/star-questions.html">Methods and sources</a><a href="guides/">All guides</a></nav></header>
+<main>
+<h1>Stars across time and space</h1>
+<p>Change the <a href="#map">epoch of a star map</a>, move to <a href="#parallax">another planet</a>, <a href="#motion">rotate proper motions</a> or <a href="#error">propagate an uncertainty</a>.</p>
+<section id="map">
+<h2>What happened to Orion’s Belt?</h2>
+<p>The left panel shows seven stars in Orion. The right panel magnifies their individual displacements from J1991.25, all starting at the same origin. East is left and north is up. The table separates a star’s motion in a fixed frame from the effect of Earth’s precessing grid.</p>
+<form id="epoch" aria-controls="epoch-results" class="controls">
+<label>Julian epoch (step 25 years) <input name="epoch" type="number" min="-10000" max="10000" step="25" value="-1000" required></label>
+<button>Reconstruct positions</button> <span role="status">Loading catalog and Rust model…</span>
+</form>
+<div id="epoch-results" hidden>
+<p id="epoch-change" role="status"></p>
+<div class="panels">
+<div><h2>Orion in a fixed frame</h2><canvas id="orion" width="550" height="500" aria-label="Orion projected onto a tangent plane at the selected epoch"></canvas></div>
+<div><h2>Motion from each starting point</h2><canvas id="arrows" width="620" height="500" aria-label="Tangent plane displacements of seven stars, measured in arcseconds"></canvas></div>
+</div>
+<div class="table-scroll"><table><thead><tr><th>Belt pair</th><th>J1991.25</th><th>Selected epoch</th><th>Change (arcsec)</th></tr></thead><tbody id="pair-rows"></tbody></table></div>
+<details><summary>Coordinates and proper-motion errors for all 12 stars</summary>
+<div class="table-scroll" tabindex="0" aria-label="Propagated coordinates and error scales">
+<table><thead><tr><th>Star · HIP</th><th>Fixed RA, Dec (°)</th><th>Mean of date RA, Dec (°)</th><th>Shift (arcsec)</th><th>PM error scale (arcsec)</th></tr></thead><tbody id="sky-rows"></tbody></table>
+</div>
+<p>The last column is elapsed time times the quadrature sum of the two proper-motion errors. It excludes position, distance and velocity uncertainties, orbital accelerations and systematics. It is a scale for one star, not an interval for a pair.</p></details>
+</div>
+<p>Epoch 0 corresponds to 1 BCE. This straight-line experiment uses XHIP positions at J1991.25 and velocities held constant. Binary motion and acceleration can invalidate extrapolations, especially over millennia. <a href="guides/star-questions.html#q81">Reconstructing an ancient sky</a> · <a href="guides/star-questions.html#q91">Orion’s Belt</a> · <a href="data/stellar-frames.json" download>Catalog subset and rotations</a></p>
+</section>
+<section id="parallax" class="comparison">
+<h2>What changes when you move?</h2>
+<p>Compare the same instant from Earth’s center and another observing point. The plot isolates the effect of Earth’s own motion over the following Julian year by holding the star fixed.</p>
+<form id="view" aria-controls="view-results">
+<div class="quick-grid">
+<label>Star <select name="star" id="star" required><option>Sirius</option></select></label>
+<label>Second viewpoint <select name="body" required><option>Mercury</option><option>Venus</option><option>Mars</option><option>Jupiter</option><option>Saturn</option><option>Uranus</option><option selected>Neptune</option><option>Barycenter</option></select></label>
+<label>Year <input name="year" type="number" min="1900" max="2099" value="2026" required></label>
+<label>Month (first day at 00 UT) <input name="month" type="number" min="1" max="12" value="1" required></label>
+</div>
+<button>Change viewpoint</button> <span role="status">Loading model…</span>
+</form>
+<div id="view-results" hidden>
+<p id="star-gap" role="status"></p>
+<div class="panels">
+<div><h2>Earth’s parallax track</h2><canvas id="parallax-chart" width="540" height="460" aria-label="Annual offset from the barycentric direction in milliarcseconds. Gold marks the starting day."></canvas>
+<label>Sample along Earth’s orbit <input type="range" id="sample" min="0" max="360" value="0"></label><p id="sample-label" role="status"></p></div>
+<div><h2>Change from Earth at the starting instant</h2>
+<div class="table-scroll"><table><thead><tr><th>Star</th><th>Offset (mas)</th></tr></thead><tbody id="offset-rows"></tbody></table></div></div>
+</div>
+</div>
+<p>1,000 milliarcseconds (mas) = 1 arcsecond. The origin is the direction from the Solar System barycenter. These are geometric differences, excluding aberration, refraction, bending of light and the star’s binary orbit. <a href="guides/star-questions.html#q80">Sirius’s annual wiggle</a> · <a href="guides/star-questions.html#q85">Moving around the Solar System</a></p>
+</section>
+<section id="motion" class="comparison">
+<h2>From equatorial to Galactic motion</h2>
+<p>Use right ascension and declination in ICRS at one epoch. The initial example is Sirius in XHIP. For Gaia, use pmra directly. It already includes cos δ.</p>
+<form id="rotate" aria-controls="rotate-results">
+<div class="quick-grid">
+<label>RA (°) <input name="ra" type="number" min="0" max="360" step="any" value="101.28854105" required></label>
+<label>Declination (°) <input name="dec" type="number" min="-90" max="90" step="any" value="-16.71314306" required></label>
+<label>μα* (mas/yr) <input name="pmra" type="number" min="-100000" max="100000" step="any" value="-546.01" required></label>
+<label>μδ (mas/yr) <input name="pmdec" type="number" min="-100000" max="100000" step="any" value="-1223.07" required></label>
+</div>
+<button>Rotate motion</button> <span role="status"></span>
+</form>
+<div id="rotate-results" hidden><p id="rotated" role="status"></p></div>
+<p><a href="guides/star-questions.html#q83">Matrix, tangent basis and velocity conversion</a></p>
+</section>
+<section id="error" class="comparison">
+<h2>How quickly does a position uncertainty grow?</h2>
+<p>This single-coordinate example uses illustrative errors. Include the position–proper motion correlation for the same coordinate. Negative time moves toward the past.</p>
+<form id="errors" aria-controls="error-results">
+<div class="quick-grid">
+<label>Position σ (mas) <input name="position" type="number" min="0" max="100000" step="any" value="0.1" required></label>
+<label>Proper motion σ (mas/yr) <input name="motion" type="number" min="0" max="100000" step="any" value="0.05" required></label>
+<label>Correlation <input name="correlation" type="number" min="-1" max="1" step="any" value="-0.5" required></label>
+<label>Years from catalog epoch <input name="elapsed" type="number" min="-10000" max="10000" value="10" step="any" required></label>
+</div>
+<button>Propagate uncertainty</button> <span role="status"></span>
+</form>
+<div id="error-results" hidden><p id="sigma" role="status"></p></div>
+<p>Parallax and the rest of the astrometric covariance matrix are omitted in this two-parameter illustration. <a href="guides/star-questions.html#q82">Reading Gaia errors</a></p>
+</section>
+</main>
+<script src="vendor/astronomy-engine-2.1.19.js"></script>
+<script type="module" src="star-lab.js"></script>
+</html>
