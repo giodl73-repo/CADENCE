@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CADENCE | Tides and ocean currents</title>
+<link rel="stylesheet" href="style.css">
+<header><a href="index.html">CADENCE</a><nav><a href="tides.html">Harbor tides</a><a href="ocean-lab.html">Oceans and ENSO</a><a href="guides/tides-and-currents.html">Methods and sources</a><a href="guides/">All guides</a></nav></header>
+<main class="observatory">
+<h1>Tides and ocean currents</h1>
+<p>Try a definition of perigean spring tides, build an ideal ocean, convert weather indices to a phase or count where a measured current flows.</p>
+<p><a href="#perigee">Perigee and phase</a> · <a href="#equilibrium">Ideal ocean</a> · <a href="#rmm">MJO phase</a> · <a href="#rose">Current rose</a></p>
+<section id="perigee" class="comparison">
+<h2>Perigean spring tides</h2>
+<p>Count New and Full Moons close in time to lunar perigee. Then check that same timing rule against a separate year of harbor data.</p>
+<form id="perigee-form" aria-controls="perigee-results">
+<div class="quick-grid">
+<label>First year <input type="number" name="first" value="2001" min="1900" max="2100" required></label>
+<label>Last year <input type="number" name="last" value="2030" min="1900" max="2100" required></label>
+<label>Within this many hours <input type="number" name="hours" value="36" min="0" max="120" step="any" required></label>
+<label>2025 station <select name="station"><option value="8443970">Boston</option><option value="9414290">San Francisco</option></select></label>
+</div>
+<button>Apply the timing rule</button> <span role="status">Loading…</span>
+</form>
+<div id="perigee-results" hidden>
+<p id="perigee-summary"></p>
+<p><a id="perigee-csv" download>Download every phase and nearest perigee</a></p>
+<details><summary>Show qualifying pairs</summary><div class="table-scroll result-rows" tabindex="0" aria-label="Calculation results"><table><thead><tr><th>Phase</th><th>Phase (UT)</th><th>Perigee (UT)</th><th>Phase minus perigee (h)</th><th>Perigee (km)</th></tr></thead><tbody id="pairs"></tbody></table></div></details>
+<h3>2025 harbor check</h3>
+<p id="gauge-summary"></p>
+<div class="table-scroll result-rows" tabindex="0" aria-label="Calculation results"><table><thead><tr><th>Complete windows</th><th>Count</th><th>Mean observed range</th><th>Mean predicted range</th></tr></thead><tbody id="gauge-groups"></tbody></table></div>
+<p>For each phase, find the largest 24-hour range centered within five days of phase. A star marks an incomplete window excluded from the group averages. The two means use the same set of complete windows.</p>
+<div class="table-scroll result-rows" tabindex="0" aria-label="Calculation results"><table><thead><tr><th>2025 phase (UT)</th><th>Within limit</th><th>Offset (h)</th><th>Observed (m)</th><th>Predicted (m)</th></tr></thead><tbody id="gauge"></tbody></table></div>
+</div>
+<p><a href="tides.html">Inspect the hourly harbor values</a></p>
+<p><a href="guides/tides-and-currents.html#q131">How often do perigean spring tides occur under a stated timing rule?</a> · <a href="guides/tides-and-currents.html#q132">Why do some Gulf of Mexico locations get one high tide on a lunar day?</a></p>
+</section>
+<section id="equilibrium" class="comparison">
+<h2>A still ocean on a sphere</h2>
+<p>Move the Moon north or south and compare latitudes on a water-covered rigid Earth. This curve is the lunar equilibrium height relative to the global mean. It omits currents, basins and continents.</p>
+<div class="controls"><label for="latitude">Site latitude (°)</label><input id="latitude" type="range" min="-90" max="90" value="45" step="1"></div>
+<div class="controls"><label for="declination">Moon declination (°)</label><input id="declination" type="range" min="-29" max="29" value="20" step="1"></div>
+<div class="controls"><label for="distance">Moon distance (km)</label><input id="distance" type="range" min="356000" max="407000" value="384400" step="100"></div>
+<p id="equilibrium-summary" role="status">Loading the Rust model…</p>
+<canvas id="equilibrium-plot" width="900" height="340" aria-label="Lunar equilibrium height in centimeters versus local hour angle"></canvas>
+<p>Zero and 360° mark upper passage. At 180° the Moon is on the opposite meridian. Gold dashes show zero height. Try latitude 90° and compare the range.</p>
+<p><a href="guides/tides-and-currents.html#q135">On a water-covered spherical Earth, how would tidal amplitude vary with latitude?</a> · <a href="guides/tides-and-currents.html#q134">How much does dry land move in response to lunar tides?</a></p>
+</section>
+<section id="rmm" class="comparison">
+<h2>The eight phases of the MJO</h2>
+<p>The Madden–Julian Oscillation index is a point on two axes. The angle selects a phase. Distance from the center measures amplitude. Inside the unit circle the signal is weak.</p>
+<form id="rmm-form" aria-controls="rmm-results">
+<div class="quick-grid">
+<label>RMM1 <input type="number" name="x" value="-1.2625265" min="-10" max="10" step="any" required></label>
+<label>RMM2 <input type="number" name="y" value="-0.0032033" min="-10" max="10" step="any" required></label>
+</div>
+<button>Find phase and amplitude</button> <span role="status">Loading…</span>
+</form>
+<div id="rmm-results" hidden>
+<p id="rmm-summary"></p>
+<canvas id="rmm-plot" width="900" height="340" aria-label="RMM1 horizontally and RMM2 vertically, with eight labeled sectors and a unit circle"></canvas>
+<p id="rmm-check"></p>
+<div class="table-scroll result-rows" tabindex="0" aria-label="Calculation results"><table><thead><tr><th>Bureau date</th><th>RMM1</th><th>RMM2</th><th>Published phase</th><th>Calculated phase</th><th>Amplitude</th></tr></thead><tbody id="checks"></tbody></table></div>
+</div>
+<p><a href="guides/tides-and-currents.html#q136">How do I recover Madden–Julian Oscillation phase from RMM1 and RMM2?</a></p>
+</section>
+<section id="rose" class="comparison">
+<h2>Where does the current flow?</h2>
+<p>Measure the direction toward which water moved at mooring M6, nominal depth 506 m in the southern Weddell Sea. Each observation represents one two-hour sample. North is up.</p>
+<form id="rose-form" aria-controls="rose-results">
+<div class="quick-grid">
+<label>Calendar month <select name="month"><option value="1">January</option><option value="2">February</option><option value="3" selected>March</option><option value="4">April</option><option value="5">May</option><option value="6">June</option><option value="7">July</option><option value="8">August</option><option value="9">September</option><option value="10">October</option><option value="11">November</option><option value="12">December</option></select></label>
+<label>Source year <select name="year"><option value="0">All available</option><option>2017</option><option>2018</option><option>2019</option></select></label>
+<label>Minimum speed (cm/s) <input type="number" name="speed" value="0" min="0" max="100" step="any" required></label>
+</div>
+<button>Group velocity samples</button> <span role="status">Loading…</span>
+</form>
+<div id="rose-results" hidden>
+<p id="rose-summary"></p>
+<canvas id="current-rose" width="900" height="340" aria-label="Flow-to compass rose split into 16 directions. Radius is percent of retained observations."></canvas>
+<p>Radius shows percent of retained samples. From the center outward, the speed bands in cm/s are teal below 10, gold 10 to under 20, pink 20 to under 30, blue 30 and up.</p>
+<div class="table-scroll result-rows" tabindex="0" aria-label="Calculation results"><table><thead><tr><th>Month</th><th>Valid samples</th><th>Full-month slots</th><th>Mean east (cm/s)</th><th>Mean north (cm/s)</th></tr></thead><tbody id="month-support"></tbody></table></div>
+<p>The monthly means use all valid pairs before the speed cut. Calendar labels follow the source clock, whose time zone is unspecified.</p>
+<p><a id="rose-csv" download>Download direction and speed counts</a></p>
+<details><summary>Read all compass sectors</summary><div class="table-scroll result-rows" tabindex="0" aria-label="Calculation results"><table><thead><tr><th>Toward</th><th>Under 10</th><th>10–20</th><th>20–30</th><th>30+</th><th>Share</th></tr></thead><tbody id="sectors"></tbody></table></div></details>
+<h3>Daily and monthly flow in the full record</h3>
+<canvas id="mean-flow" width="900" height="340" aria-label="Eastward velocity daily in teal and calendar monthly in gold with selected months marked"></canvas>
+<p>Compare short fluctuations in teal with monthly means in gold. Dashed verticals mark the selected months. Negative velocities are westward. Edge months have partial coverage.</p>
+<p><a id="months-csv" download>Download the monthly means and coverage</a></p>
+</div>
+<p><a href="https://doi.pangaea.de/10.1594/PANGAEA.964717">Darelius, Janout, Fer and Sallée (2024)</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · Selected depth, rebinned directions and averaged velocities.</p>
+<p><a href="guides/tides-and-currents.html#q139">Where can I get current data frequent enough for a monthly ocean-current rose?</a> · <a href="guides/tides-and-currents.html#q140">What distinguishes interannual, intra-annual and intraseasonal variability in ocean records?</a></p>
+</section>
+</main>
+<script src="vendor/astronomy-engine-2.1.19.js"></script>
+<script type="module" src="ocean-rhythms.js"></script>
+</html>

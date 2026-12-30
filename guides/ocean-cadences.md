@@ -1,5 +1,7 @@
 # Annual ocean-current cadences
 
+[Look up ENSO seasons, calculate a current spectrum or test a bottom-pressure adjustment](../ocean-lab.html). The [ocean questions guide](ocean-questions.md) also covers high and low water, lunar transit timing and atmospheric tides.
+
 OCEANIA tracks the geography and source evidence for currents. CADENCE can compare when specific current properties recur, how the timing differs between basins or depths, and how those phases line up with other seasonal series. The measured quantity matters. Direction, core speed, width and branching latitude can peak in different months for the same current.
 
 | Current or region | Cadence to compare | Available starting evidence |

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CADENCE | Historical skies and calendars</title>
+<link rel="stylesheet" href="style.css">
+<header><a href="index.html">CADENCE</a><nav><a href="calendars.html">Calendars</a><a href="star-lab.html">Star lab</a><a href="guides/historical-clocks.html">Methods and sources</a><a href="guides/">All guides</a></nav></header>
+<main class="observatory">
+<h1>Historical skies and calendars</h1>
+<p>Check how the sky changes when you move the observer, change a sight line, or write the same day under another calendar rule.</p>
+<p><a href="#paths">Solar paths</a> · <a href="#survey">Sighting test</a> · <a href="#reform">Bogotá comparison</a> · <a href="#dates">Date exchange</a></p>
+<section id="paths" class="comparison">
+<h2>The Sun seen from eight planets</h2>
+<p>Begin on January 1. Follow the Sun for one return in fixed J2000 ecliptic longitude as seen from each planet’s center. The named regions are IAU constellations.</p>
+<form id="paths-form" aria-controls="paths-results">
+<div class="quick-grid">
+<label>Starting year <input type="number" name="start" value="2000" min="1900" max="2035" required></label>
+</div>
+<button>Trace all eight paths</button> <span role="status">Loading…</span>
+</form>
+<div id="paths-results" hidden>
+<label>Trace a planet <select id="world"><option>Mercury</option><option>Venus</option><option>Earth</option><option>Mars</option><option>Jupiter</option><option>Saturn</option><option>Uranus</option><option>Neptune</option></select></label>
+<div class="controls"><label for="orbit">Position through the selected orbit</label><input id="orbit" type="range" min="0" max="1024" value="0" step="1"> <button type="button" id="orbit-play">Play</button></div>
+<p id="solar-location"></p>
+<canvas id="solar-belt" width="900" height="340" aria-label="Ecliptic latitude of the geometric Sun against longitude for Earth and the selected observer"></canvas>
+<p>Gold shows the selected planet. Teal follows Earth. The vertical marker shows the Sun’s current longitude in this example.</p>
+<div class="table-scroll result-rows" tabindex="0" aria-label="Comparison with the Sun’s path from Earth"><table><thead><tr><th>View from</th><th>Earth days</th><th>Regions</th><th>Additional to Earth</th><th>Missing</th></tr></thead><tbody id="path-rows"></tbody></table></div>
+<p id="path-notes"></p>
+<div class="table-scroll result-rows" tabindex="0" aria-label="Successive visits along the selected path"><table><thead><tr><th>Region</th><th>From UT</th><th>Until UT</th><th>Earth days</th></tr></thead><tbody id="boundary-rows"></tbody></table></div>
+<p><a id="path-csv" download>Download all eight crossing sequences</a></p>
+</div>
+<p>The start and end can divide a visit into two rows. A region can recur. The scan can miss very short crossings. The model omits light-time, aberration and the Sun’s finite disk.</p>
+<p><a href="guides/historical-clocks.html#q113">Would an observer on a different planet see the Sun pass through different constellations?</a></p>
+</section>
+<section id="survey" class="comparison">
+<h2>Could a building face a rising star?</h2>
+<p>Try a hypothetical opening measured clockwise from true north. Follow a star across Julian epochs, then check its position when the solstice Sun’s center reaches a flat geometric horizon.</p>
+<form id="survey-form" aria-controls="survey-results">
+<div class="quick-grid">
+<label>Star <select name="star"><option>Sirius</option><option>Vega</option><option>Rigel</option><option>Betelgeuse</option><option>Regulus</option><option>Alpha Centauri A</option></select></label>
+<label>Site latitude (° north) <input type="number" name="latitude" value="30" min="-77" max="77" step="any" required></label>
+<label>Opening azimuth (°) <input type="number" name="azimuth" value="110" min="0" max="180" step="any" required></label>
+<label>Half-width (°) <input type="number" name="width" value="0.25" min="0" max="20" step="any" required></label>
+<label>Horizon altitude (°) <input type="number" name="horizon" value="0" min="-2" max="30" step="any" required></label>
+<label>Try horizon ± (°) <input type="number" name="uncertainty" value="2" min="0" max="5" step="any" required></label>
+<label>Solstice sunrise <select name="season"><option>June</option><option>December</option></select></label>
+</div>
+<button>Check directions</button> <span role="status">Loading…</span>
+</form>
+<div id="survey-results" hidden>
+<div class="controls"><label for="era">Read an astronomical year · 0 means 1 BCE</label><input id="era" type="range" min="-6000" max="2000" value="-1000" step="25"> <button type="button" id="era-play">Play</button></div>
+<p id="sight-position"></p>
+<canvas id="sight" width="900" height="340" aria-label="Rising azimuth at the central and two alternative horizon heights"></canvas>
+<p>Teal follows the entered horizon. Gold and pink try the two alternate heights. Dashed horizontal lines show the edges of the opening. Blank portions have no such crossing.</p>
+<p id="sight-count"></p>
+<p id="solstice-check"></p>
+<p><a id="sight-csv" download>Download the three horizon tests and simultaneous positions</a></p>
+</div>
+<p>This is a geometry check. Atmosphere, twilight, construction history and independent dating matter when evaluating intent. All three horizons apply to the stellar crossing. The solar horizon stays at zero.</p>
+<p><a href="guides/historical-clocks.html#q195">How can precession help date an alignment built into an ancient structure?</a></p>
+</section>
+<section id="reform" class="comparison">
+<h2>Did the sky jump in 1582?</h2>
+<p>Compare the same local date label in 1582 and 1583 with a chosen number of elapsed days. The example uses Bogotá and a fixed modern offset as a controlled experiment.</p>
+<form id="reform-form" aria-controls="reform-results">
+<div class="quick-grid">
+<label>Month <input type="number" name="month" value="6" min="1" max="12" required></label>
+<label>Day <input type="number" name="day" value="16" min="1" max="31" required></label>
+<label>Local hour <input type="number" name="hour" value="19" min="0" max="23" required></label>
+<label>Minute <input type="number" name="minute" value="30" min="0" max="59" required></label>
+<label>Hours east of UT <input type="number" name="zone" value="-5" min="-12" max="14" step="0.25" required></label>
+<label>Latitude (° north) <input type="number" name="lat" value="4.71" min="-89" max="89" step="any" required></label>
+<label>Longitude (° east) <input type="number" name="lon" value="-74.07" min="-180" max="180" step="any" required></label>
+<label>Elapsed days <input type="number" name="elapsed" value="365" min="1" max="730" required></label>
+</div>
+<button>Compare calendar rules</button> <span role="status">Loading…</span>
+</form>
+<div id="reform-results" hidden>
+<p id="jump-result"></p>
+<div class="table-scroll result-rows" tabindex="0" aria-label="Date labels, elapsed time and Galactic equator horizon azimuth"><table><thead><tr><th>Comparison</th><th>Reform label</th><th>JD (UT1)</th><th>From start (d)</th><th>Sidereal angle °</th><th>East crossing °</th></tr></thead><tbody id="jump-rows"></tbody></table></div>
+<p id="jump-check"></p>
+<canvas id="jump-plot" width="900" height="340" aria-label="Eastern horizon azimuth around the two dates from the continuous Julian date"></canvas>
+</div>
+<p>The reform rule goes directly from Julian October 4 to Gregorian October 15. Actual local adoption differed. Azimuth is measured eastward from north. <a href="https://github.com/Stellarium/stellarium/issues/3464">Original Stellarium report</a>.</p>
+<p><a href="guides/historical-clocks.html#q196">Why does the simulated Galactic equator appear to jump between 1582 and 1583?</a></p>
+</section>
+<section id="dates" class="comparison">
+<h2>Store a historical date with its rule</h2>
+<p>Use astronomical years. Year 0 means 1 BCE, year −1 means 2 BCE. The Julian day starts at noon UT1. The offset describes a local clock held a fixed amount ahead of UT1.</p>
+<form id="dates-form" aria-controls="dates-results">
+<div class="quick-grid">
+<label>Calendar <select name="calendar"><option value="Julian">Proleptic Julian</option><option value="Gregorian">Proleptic Gregorian</option><option value="Reform1582">October 1582 switch</option></select></label>
+<label>Year <input type="number" name="y" value="1582" min="-4712" max="9999" required></label>
+<label>Month <input type="number" name="m" value="10" min="1" max="12" required></label>
+<label>Day <input type="number" name="d" value="4" min="1" max="31" required></label>
+<label>Hour <input type="number" name="h" value="12" min="0" max="23" required></label>
+<label>Minute <input type="number" name="min" value="0" min="0" max="59" required></label>
+<label>Hours east of UT <input type="number" name="east" value="0" min="-12" max="14" step="0.25" required></label>
+</div>
+<button>Encode and check</button> <span role="status">Loading…</span>
+</form>
+<div id="dates-results" hidden>
+<p id="round-trip"></p>
+<pre id="date-json" tabindex="0" aria-label="Calendar record as JSON"></pre>
+<p><a id="date-file" download>Download this dated record as JSON</a></p>
+</div>
+<p>The record is a CADENCE exchange example. Preserve the original evidence and any dating uncertainty separately. <a href="https://aa.usno.navy.mil/data/JulianDate">Check the U.S. Naval Observatory converter</a>.</p>
+<p><a href="guides/historical-clocks.html#q197">How can dates in the Julian calendar be stored without being mistaken for Gregorian dates?</a></p>
+</section>
+</main>
+<script src="vendor/astronomy-engine-2.1.19.js"></script>
+<script type="module" src="historical-sky.js"></script>
+</html>

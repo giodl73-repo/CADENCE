@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CADENCE | Solar time and the seasons</title>
+<link rel="stylesheet" href="style.css">
+<header><a href="index.html">CADENCE</a><nav><a href="guides/earth-time.html">Orbits and dates</a><a href="guides/solar-sky.html">Solar time and visibility</a><a href="guides/">All guides</a></nav></header>
+<main>
+<h1>Solar time and the seasons</h1>
+<p>Compare the Sun with a steady clock, follow the shortest days at a site, or <a href="#ancient">look for ancient aphelia near the December solstice</a>.</p>
+<section>
+<form id="solar-config" aria-controls="solar-results">
+<div class="quick-grid">
+<label>Year <input name="year" type="number" value="2022" min="1900" max="2100" required></label>
+<label>Latitude (° north) <input name="latitude" type="number" value="51.48" min="-90" max="90" step="any" required></label>
+<label>Longitude (° east) <input name="longitude" type="number" value="0" min="-180" max="180" step="any" required></label>
+<label>Fixed offset from UT (hours) <input name="zone" type="number" value="0" min="-12" max="14" step="0.25" required></label>
+</div>
+<button>Calculate year</button>
+<span role="status">Loading the orbital and solar models…</span>
+</form>
+</section>
+<div id="solar-results" hidden>
+<div class="panels">
+<section id="analemma">
+<h2>Analemma at Greenwich mean noon</h2>
+<canvas id="analemma-chart" width="480" height="440" aria-label="Solar declination against apparent minus mean solar time, with a comparison curve and selected day"></canvas>
+<p class="timeline-key"><span>Ephemeris</span><span class="lunar-gold">Comparison</span></p>
+<label>Compare with <select id="solar-curve"><option value="both">USNO approximation</option><option value="tilt">Tilt alone</option><option value="ellipse">Eccentricity alone</option></select></label>
+<div class="controls"><label for="solar-day">Day</label><input type="range" id="solar-day" min="0" max="364" value="43"></div>
+<p id="solar-day-value" role="status"></p>
+<p id="sun-extremes"></p>
+</section>
+<section id="season-events">
+<h2>What marks each season?</h2>
+<div class="table-scroll"><table>
+<thead><tr><th>Solar longitude</th><th>Modeled UT</th><th>Local time</th></tr></thead>
+<tbody id="season-rows"></tbody>
+</table></div>
+<p>Local times use the selected fixed offset throughout the year.</p>
+<h2>Distance from the Sun</h2>
+<div class="table-scroll"><table>
+<thead><tr><th>Extremum</th><th>Earth center</th><th>Earth–Moon barycenter</th></tr></thead>
+<tbody id="apsis-rows"></tbody>
+</table></div>
+<p>JPL DE441 geometric extrema in barycentric dynamical time (TDB). Times are shown to the minute.</p>
+<p id="apsis-difference"></p>
+</section>
+</div>
+<section class="comparison" id="daylight">
+<h2>Daylight near the winter solstice</h2>
+<p id="daylight-status"></p>
+<div class="table-scroll"><table>
+<thead><tr><th>Local date of sunrise</th><th>Sunrise</th><th>Following sunset</th><th>Daylight</th><th>Above shortest</th></tr></thead>
+<tbody id="daylight-rows"></tbody>
+</table></div>
+<p>Rise and set assume a level sea horizon and standard refraction. The last column compares unrounded durations to the shortest complete interval. Tenths of seconds show how the calculation works. Local conditions can change the order of the days. A dash indicates a missing crossing within the search window.</p>
+</section>
+</div>
+<section class="comparison" id="ancient">
+<h2>Aphelion near the December solstice</h2>
+<p>Search 10,001 BCE through 2026 CE. This comparison uses geometric solar longitude in the mean frame of date and an Earth-center distance maximum. Both instants use TDB.</p>
+<div class="controls"><label for="ancient-hours">Maximum gap</label><input id="ancient-hours" type="range" min="0" max="48" value="24" step="1"><output for="ancient-hours" id="ancient-threshold"></output></div>
+<p id="ancient-summary" role="status"></p>
+<div class="table-scroll"><table>
+<thead><tr><th>Year</th><th>Solstice JD</th><th>Aphelion JD</th><th>Aphelion minus solstice</th></tr></thead>
+<tbody id="ancient-matches"></tbody>
+</table></div>
+<p>Showing up to ten most recent matches. JD is Julian date. The long-term precession frame, lunar orbit and definition of solstice affect the result. <a href="guides/earth-time.html#q3">Check the dating limits and rerun the search</a>.</p>
+</section>
+</main>
+<script src="vendor/astronomy-engine-2.1.19.js"></script>
+<script type="module" src="solar-time.js"></script>
+</html>

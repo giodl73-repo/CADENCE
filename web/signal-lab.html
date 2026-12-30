@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CADENCE | Variable stars and pulsar signals</title>
+<link rel="stylesheet" href="style.css">
+<header><a href="index.html">CADENCE</a><nav><a href="clock-lab.html">Earth clocks</a><a href="guides/signal-lab.html">Methods and sources</a><a href="guides/">All guides</a></nav></header>
+<main class="observatory">
+<h1>Variable stars and pulsar signals</h1>
+<p>A change in brightness, a clock’s instability and a delayed radio pulse ask different questions of a time series. Start with NASA measurements or a test signal whose answer is known.</p>
+<p><a href="#star">Light curve</a> · <a href="#allan">Allan deviation</a> · <a href="#pulse">Pulsar search</a> · <a href="#bands">Frequency bands</a></p>
+<section id="star" class="comparison">
+<h2>A brightness change in T Coronae Borealis</h2>
+<p>Inspect TESS Sector 51 from 2022. The first part sets a median reference. Later readings count as brighter when the magnitude falls. A gap ends a run. This example uses a threshold chosen after looking at the data.</p>
+<form id="star-form" aria-controls="star-results">
+<details><summary>Try your own photometry</summary>
+<p>Supply two columns, time in days and magnitude in a single band. A header is optional. Remove upper limits and flagged samples. Up to 50,000 rows. Use tabs, commas or spaces. Times must increase. Only the settings travel with a shared link. The file stays in your tab.</p>
+<label>Local text file <input id="star-file" type="file" accept=".csv,.tsv,.txt,text/plain,text/csv"></label>
+<button id="star-reset" type="button">Use example</button>
+<a id="star-sample" download>Save the TESS example (TSV)</a></details>
+<div class="quick-grid">
+<label>Reference duration (days) <input name="baseline" type="number" value="1" min="0.000001" max="100000" step="any" required></label>
+<label>Break after a gap (days) <input name="gap" type="number" value="0.1" min="0.000001" max="100000" step="any" required></label>
+<label>Brightening (magnitudes) <input name="threshold" type="number" value="0.08" min="0.00001" max="50" step="any" required></label>
+<label>Consecutive samples <input name="repeats" type="number" value="3" min="1" max="50000" step="1" required></label>
+</div>
+<button>Check changes</button> <span role="status">Loading…</span>
+</form>
+<div id="star-results" hidden>
+<p id="star-summary"></p>
+<canvas id="magnitudes" width="1000" height="325" aria-label="Relative brightening and threshold, with breaks at gaps"></canvas><p id="star-info"></p><h3>Observing gaps</h3><div class="table-scroll result-rows reader-results" tabindex="0" aria-label="Calculation results"><table><thead><tr><th>Last time</th><th>Next time</th><th>Gap (days)</th></tr></thead><tbody id="gaps"></tbody></table></div><h3>Runs above threshold</h3><div class="table-scroll result-rows reader-results" tabindex="0" aria-label="Calculation results"><table><thead><tr><th>Start</th><th>End</th><th>Brightest time</th><th>Brightening (mag)</th><th>Samples</th></tr></thead><tbody id="changes"></tbody></table></div><p><a id="star-csv" download>Save all candidate runs</a></p>
+</div>
+<p>This page checks a snapshot. No monitor runs after you leave. See <a href="https://britastro.org/section_information_/variable-stars-section-overview/baavss-alert-group">how to join BAAVSS alerts</a> and <a href="https://aavso.org/blog/no-it-didnt-erupt-yet-how-aavso-is-vetting-t-crb-data/">how AAVSO verifies reports</a>.</p>
+<p><a href="guides/signal-lab.html#q209">How can I track a variable star such as T Coronae Borealis and get alerts for unusual changes?</a> · <a href="guides/signal-lab.html#q284">Does a star have to vary periodically or more than once to count as variable?</a></p>
+</section>
+<section id="allan" class="comparison">
+<h2>Compare timing stability</h2>
+<p>The benchmark integrates nine published frequency values scaled by 10⁻¹². A timing residual is a time offset from a model. Use one value per evenly spaced epoch. Breaks split the series into separate runs.</p>
+<form id="allan-form" aria-controls="allan-results">
+<details><summary>Try your own clock or pulsar residuals</summary>
+<p>Use two columns, elapsed seconds and residual seconds, with an optional header. Set the nominal spacing below. Spacings more than one part per million away start new runs. Up to 50,000 rows. Use tabs, commas or spaces. Times must increase. Only the settings travel with a shared link. The file stays in your tab.</p>
+<label>Local text file <input id="allan-file" type="file" accept=".csv,.tsv,.txt,text/plain,text/csv"></label>
+<button id="allan-reset" type="button">Use example</button>
+<a id="allan-sample" download>Save NIST benchmark phase (TSV)</a></details>
+<div class="quick-grid">
+<label>Sample spacing (s) <input name="step" type="number" value="1" min="0.000001" max="100000000" step="any" required></label>
+<label>Largest averaging factor <input name="factor" type="number" value="32" min="1" max="16384" step="1" required></label>
+</div>
+<button>Measure stability</button> <span role="status">Loading…</span>
+</form>
+<div id="allan-results" hidden>
+<p id="allan-summary"></p>
+<canvas id="stability" width="1000" height="325" aria-label="Overlapping Allan deviation as a function of averaging time"></canvas><div class="table-scroll result-rows reader-results" tabindex="0" aria-label="Calculation results"><table><thead><tr><th>Factor</th><th>Interval (s)</th><th>Triples</th><th>Fractional deviation</th></tr></thead><tbody id="deviations"></tbody></table></div><p><a id="allan-csv" download>Save Allan deviations</a></p>
+</div>
+<p>The example is sampled every second. Use a different spacing with your own data. A few overlapping triples can give a fragile result. No timing fit, drift removal or uncertainty weighting is applied.</p>
+<p><a href="guides/signal-lab.html#q221">How do I compute Allan deviation from pulsar timing observations for comparison with clocks?</a></p>
+</section>
+<section id="pulse" class="comparison">
+<h2>Find a pulse across radio channels</h2>
+<p>This simulated recording contains a 500 ms pulse with dispersion measure (DM) 24 pc cm⁻³. Low radio frequencies arrive later. Search 41 delays × 41 periods and compare the folded signals with the slider.</p>
+<form id="pulse-form" aria-controls="pulse-results">
+<details><summary>Try your own channelized voltages</summary>
+<p>Use a header starting with seconds followed by 2–32 distinct channel centers in MHz. Each row has elapsed seconds and one real voltage per channel. Uniform spacing, no gaps, up to 20,000 rows. A single unlabeled voltage stream lacks this information. Use tabs, commas or spaces. Times must increase. Only the settings travel with a shared link. The file stays in your tab.</p>
+<label>Local text file <input id="pulse-file" type="file" accept=".csv,.tsv,.txt,text/plain,text/csv"></label>
+<button id="pulse-reset" type="button">Use example</button>
+<a id="pulse-sample" download>Save the simulated voltages (TSV)</a></details>
+<div class="quick-grid">
+<label>First period (ms) <input name="periodLow" type="number" value="480" min="0.0032" max="10000000" step="any" required></label>
+<label>Period step (ms) <input name="periodStep" type="number" value="1" min="0.00001" max="100000" step="any" required></label>
+<label>First DM <input name="dmLow" type="number" value="0" min="0" max="10000" step="any" required></label>
+<label>DM step <input name="dmStep" type="number" value="1" min="0.00001" max="1000" step="any" required></label>
+</div>
+<button>Search trials</button> <span role="status">Loading…</span>
+</form>
+<div id="pulse-results" hidden>
+<p id="pulse-summary"></p>
+<p id="trial-details"></p><canvas id="grid" width="1000" height="325" aria-label="Fold score across trial periods and dispersion measures. Brighter is more concentrated."></canvas><p id="focus-label"></p><div class="controls"><label for="focus">Trial DM row</label><input type="range" id="focus" min="0" max="40" step="1" value="24"><button type="button" id="focus-play">Play</button></div><canvas id="fold" width="1000" height="325" aria-label="Folded intensity at the selected DM compared with the best fit, versus phase"></canvas><p id="trial-warnings"></p><p><a id="grid-csv" download>Save all trial scores</a> · <a id="fold-csv" download>Save all folded profiles at the best period</a></p>
+</div>
+<p>The cross marks the best score. The horizontal line follows your DM. In the lower plot, gold is the best profile and teal the current trial. The score is the fraction of sample variance captured by 32 phase bins. A grid maximum alone does not establish a detection.</p>
+<p><a href="guides/signal-lab.html#q285">How can I recover a pulsar’s period and dispersion measure from sampled telescope voltages?</a></p>
+</section>
+<section id="bands" class="comparison">
+<h2>Which gravitational waves fit the observing window?</h2>
+<p>Compare the inverse span and nominal sampling limit of a regular pulsar record with bands used by interferometers. A decade on the chart is a tenfold change in frequency.</p>
+<form id="bands-form" aria-controls="bands-results">
+<div class="quick-grid">
+<label>Observing span (years) <input name="years" type="number" value="15" min="1" max="100" step="any" required></label>
+<label>Time between visits (days) <input name="spacing" type="number" value="14" min="0.01" max="365" step="any" required></label>
+</div>
+<button>Compare windows</button> <span role="status">Loading…</span>
+</form>
+<div id="bands-results" hidden>
+<p id="bands-summary"></p>
+<canvas id="waves" width="1000" height="325" aria-label="Illustrative bands for pulsar timing, planned LISA, proposed missions and ground-based interferometers in hertz"></canvas><div class="table-scroll result-rows reader-results" tabindex="0" aria-label="Calculation results"><table><thead><tr><th>Technique</th><th>Frequency (Hz)</th><th>Status</th></tr></thead><tbody id="wave-table"></tbody></table></div>
+</div>
+<p>Teal marks the sample window or ground band. Gold marks a planned mission and pink marks proposals. These broad guides omit strain sensitivity, irregular sampling, timing-model fits and source strength.</p>
+<p><a href="guides/signal-lab.html#q243">How could comparing many pulsar signals reveal gravitational waves, and what sets the detectable frequencies?</a> · <a href="guides/signal-lab.html#q253">What frequency gaps remain between pulsar timing and ground or space interferometers?</a></p>
+</section>
+</main>
+<script type="module" src="signal-lab.js"></script>
+</html>

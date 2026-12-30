@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CADENCE | Follow a tidal crest</title>
+<link rel="stylesheet" href="style.css">
+<header><a href="index.html">CADENCE</a><nav><a href="ocean-rhythms.html">Ocean rhythms</a><a href="guides/tidal-motion.html">Methods and sources</a><a href="guides/">All guides</a></nav></header>
+<main class="observatory">
+<h1>Follow a tidal crest</h1>
+<p>Why does high water sweep around a basin while a buoy barely moves? Play an ideal tide, then check the speed of the pattern and the water at the white ring.</p>
+<p><a href="#channel">Two shores and a spring tide</a> · <a href="#galway">Galway tide test</a></p>
+<section id="channel" class="comparison">
+<h2>Two shores and a spring tide</h2>
+<p>A lunar (M2) and a solar (S2) wave travel along each shore. Their periods differ. Start with the two in step at the western edge. The opposing pair is strongest at the other shore. Reduce it to zero for a one-way wave.</p>
+<form id="channel-form" aria-controls="channel-results">
+<div class="quick-grid">
+<label>Uniform depth (m) <input name="depth" type="number" value="100" min="20" max="5000" step="any" required></label>
+<label>Latitude (° north) <input name="lat" type="number" value="45" min="-85" max="85" step="any" required></label>
+<label>North–south width (km) <input name="width" type="number" value="600" min="10" max="5000" step="any" required></label>
+<label>Westbound amplitude ratio <input name="west" type="number" value="0.8" min="0" max="1" step="any" required></label>
+<label>S2 / M2 amplitude <input name="solar" type="number" value="0.45" min="0" max="0.9" step="any" required></label>
+<label>East from left edge (% map) <input name="along" type="number" value="8" min="0" max="100" step="any" required></label>
+<label>North from bottom (% map) <input name="across" type="number" value="45" min="0" max="100" step="any" required></label>
+</div>
+<button>Set channel</button> <span role="status">Loading…</span>
+</form>
+<div id="channel-results" hidden>
+<p id="channel-summary"></p>
+<div class="controls"><label for="hour">Hours from alignment</label><input type="range" id="hour" min="0" max="355" step="0.25" value="0"><button type="button" id="hour-play">Play</button></div>
+<p><button type="button" id="spring">Spring · 0 h</button> <button type="button" id="neap">Neap · 177.25 h</button></p>
+<p id="station"></p>
+<canvas id="crest" width="1000" height="325" aria-label="Water height in a channel, with contours of equal oscillation phase and a marked station"></canvas>
+<p>Gold is high, blue is low. White traces zero phase, black traces opposite phase. The white ring marks your station. Click the map to move it. North is up. Distances in the two directions use different scales.</p>
+<div class="table-scroll result-rows reader-results" tabindex="0" aria-label="Calculation results"><table><thead><tr><th>At the ring</th><th>Height (m)</th><th>Water east (m/s)</th><th>Phase speed (km/h)</th><th>Phase heading</th></tr></thead><tbody id="motions"></tbody></table></div>
+<h3>Station height over a spring–neap cycle</h3>
+<canvas id="series" width="1000" height="325" aria-label="Station height in metres against elapsed hours, with the selected hour marked"></canvas>
+<p><a id="tide-export" download>Download station CSV at 15-minute steps</a></p>
+</div>
+<p>Teaching model with straight shores and constant depth. Excludes friction, end walls, winds and local bathymetry. A phase direction can become undefined when the amplitude or phase gradient vanishes. For measured ranges, try the <a href="tides.html">harbor comparison</a>.</p>
+<p><a href="guides/tidal-motion.html#q217">Why do tidal crests on a map move in different directions and sometimes faster than Earth turns?</a></p>
+</section>
+<section id="galway" class="comparison">
+<h2>Can a single high tide keep time for 15 years?</h2>
+<p>Choose a measured Galway Port high from January 2009 and repeat the principal lunar semidiurnal cycle (M2). Compare with later gauge peaks. The default holds out all subsequent highs for 15 years. Try a common test start in February when comparing reference choices.</p>
+<form id="galway-form" aria-controls="galway-results">
+<div class="quick-grid">
+<label>January high (1–56) <input name="anchor" type="number" value="1" min="1" max="56" step="1" required></label>
+<label>Acceptable error (minutes) <input name="tolerance" type="number" value="15" min="1" max="180" step="1" required></label>
+<label>Check either side of peak <select name="window"><option value="Three">3 hours</option><option value="Short">2½ hours</option><option value="Long">3½ hours</option></select></label>
+<label>Start testing <select name="holdout"><option value="Next">After chosen high</option><option value="February">2009-02-01 for every anchor</option></select></label>
+</div>
+<button>Test the clock</button> <span role="status">Loading…</span>
+</form>
+<div id="galway-results" hidden>
+<p id="galway-summary"></p>
+<canvas id="tide-errors" width="1000" height="325" aria-label="Signed error of the predicted high waters in minutes since 2009, with acceptance boundaries"></canvas><p id="galway-extreme"></p><div class="table-scroll result-rows reader-results" tabindex="0" aria-label="Calculation results"><table><thead><tr><th>Year</th><th>Highs</th><th>Within limit</th><th>Median signed (min)</th><th>Median absolute (min)</th><th>Worst (min)</th></tr></thead><tbody id="tide-stats"></tbody></table></div><p><a id="galway-csv" download>Save prediction and measurement pairs</a> · <a id="galway-sweep" download>Compare all 56 anchors from February</a></p>
+</div>
+<p>Positive means the measured peak came later. A missing reading can disqualify a peak. Sky and sea conditions both affect this test. The <a href="https://erddap.marine.ie/erddap/tabledap/IrishNationalTideGaugeNetwork.html">Marine Institute gauge data</a> are for retrospective study here. Use official forecasts for navigation.</p>
+<p><a href="guides/tidal-motion.html#q229">Can one observed high tide anchor predictions within 15 minutes for 15 years in western Ireland?</a></p>
+</section>
+</main>
+<script type="module" src="tidal-motion.js"></script>
+</html>

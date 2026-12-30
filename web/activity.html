@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CADENCE | Meteor showers, sunspots and reversals</title>
+<link rel="stylesheet" href="style.css">
+<header><a href="index.html">CADENCE</a><nav><a href="solar-motion.html">Solar motion</a><a href="observing-cadences.html">Local showers</a><a href="guides/meteor-activity.html">Methods and sources</a><a href="guides/">All guides</a></nav></header>
+<main class="observatory">
+<h1>Meteor showers, sunspots and reversals</h1>
+<p>Explore where a shower can be seen, how activity changes near maximum, and how magnetic changes are measured on the Sun and Earth.</p>
+<p><a href="#radiant">Perseid map</a> · <a href="#shower">Meteor rates</a> · <a href="#sunspots">Sunspots</a> · <a href="#reversal">Reversal duration</a> · <a href="#pole">Virtual pole</a></p>
+<section id="radiant" class="comparison">
+<h2>Where is the Perseid radiant in darkness?</h2>
+<p>Move through an August day. Teal shows favorable geometry and deeper teal indicates a lower radiant. Blue-gray is too light. Dark navy is dark enough but the radiant misses your cutoff.</p>
+<form id="radiant-form" aria-controls="radiant-results">
+<div class="quick-grid">
+<label>August date (UT) <input type="date" name="date" min="1900-01-01" max="2100-12-31" value="2025-08-12" required></label>
+<label>Site latitude (° north) <input type="number" name="latitude" value="34" min="-90" max="90" step="any" required></label>
+<label>Site longitude (° east) <input type="number" name="longitude" value="-116" min="-180" max="180" step="any" required></label>
+<label>Radiant at least (°) <input type="number" name="minimum" value="20" min="0" max="90" step="any" required></label>
+<label>Sun at or below <select name="dark"><option value="-18">−18°</option><option value="-12">−12°</option><option value="-6">−6°</option></select></label>
+</div>
+<button>Map the sky</button> <span role="status">Loading…</span>
+</form>
+<div id="radiant-results" hidden>
+<canvas id="world" width="900" height="340" aria-label="World map of radiant altitude where the Sun meets the chosen darkness limit. Gold marks the site."></canvas>
+<div class="controls"><label for="quarter">Time in 15-minute UT steps</label><input id="quarter" type="range" min="0" max="95" value="36" step="1"> <button type="button" id="quarter-play">Play</button></div>
+<p id="radiant-status" role="status"></p>
+<canvas id="altitudes" width="900" height="340" aria-label="Radiant altitude in teal and Sun altitude in gold at the site against UT"></canvas>
+<p id="radiant-count"></p>
+<p><a id="radiant-csv" download>Download site samples</a></p>
+</div>
+<p>The curve uses a fixed nominal peak radiant. This map omits weather, glare, moonlight and shower strength. <a href="observing-cadences.html">Include the Moon in a local check</a>. Coastlines from Natural Earth.</p>
+<p><a href="guides/meteor-activity.html#q164">Where on Earth can an observer see the Perseids?</a></p>
+</section>
+<section id="shower" class="comparison">
+<h2>The nights around maximum</h2>
+<p>Compare two 2003 reports from Japan. Day zero is the highest reported daily zenithal hourly rate (ZHR) in each example. Missing exposure stays blank.</p>
+<form id="shower-form" aria-controls="shower-results">
+<div class="quick-grid">
+<label>Visual report <select name="shower"><option>Geminids</option><option>Perseids</option></select></label>
+<label>Rate definition <select name="metric"><option value="zhr">Published ZHR</option><option value="rate">Count per effective hour</option></select></label>
+<label>Minimum observer-hours <input type="number" name="minHours" value="0" min="0" max="100" step="any" required></label>
+</div>
+<button>Compare nights</button> <span role="status">Loading…</span>
+</form>
+<div id="shower-results" hidden>
+<p id="retained"></p>
+<canvas id="profile" width="900" height="340" aria-label="Reported meteor rate by night relative to the highest published daily ZHR. Blank dates have no retained data."></canvas>
+<div class="table-scroll result-rows" tabindex="0" aria-label="Calculation results"><table><thead><tr><th>Night ends (Japan)</th><th>Day</th><th>Hours</th><th>Meteors</th><th>Count/h</th><th>ZHR ± error</th><th>Selected rate vs day 0</th></tr></thead><tbody id="profile-rows"></tbody></table></div>
+<p>Hours are rounded in the source. Gaps represent missing or filtered data. ZHR includes sky-quality and radiant-height corrections. Error is the published count-based estimate.</p>
+</div>
+<p><a href="guides/meteor-activity.html#q165">How much meteor activity remains a day or two after maximum?</a></p>
+</section>
+<section id="sunspots" class="comparison">
+<h2>Sunspot belts across solar cycles</h2>
+<p><p>Brighter gold indicates more spot area. Each column shows one solar rotation or the largest area in each band when several rotations share a pixel. Vertical lines mark the months of cycle minima from SILSO. Select a rotation to read its area-weighted mean absolute latitude.</p> Brighter gold indicates more spot area. Vertical lines mark the months of cycle minima from SILSO. Select a rotation to read its area-weighted mean absolute latitude.</p>
+<form id="sunspots-form" aria-controls="sunspots-results">
+<div class="quick-grid">
+<label>First year <input type="number" name="from" value="1874" min="1874" max="2016" required></label>
+<label>Last year <input type="number" name="to" value="2016" min="1874" max="2016" required></label>
+</div>
+<button>Draw butterfly diagram</button> <span role="status">Loading…</span>
+</form>
+<div id="sunspots-results" hidden>
+<canvas id="butterfly" width="900" height="340" aria-label="Sunspot area by heliographic latitude and Carrington rotation from NASA Marshall"></canvas>
+<div class="controls"><label for="rotation">Rotation in selection</label><input id="rotation" type="range" min="0" max="1906" value="1500" step="1"></div>
+<p id="sunspot-status" role="status"></p>
+<p id="cycle-starts"></p>
+<p><a id="sunspots-csv" download>Download rotation totals and mean absolute latitudes</a></p>
+<h3>Different ways to measure a peak</h3>
+<p>In SILSO v2, Cycle 22’s monthly number reached 284.5 in June 1989. Its smoothed series peaked at 212.5 in November 1989. The area plot above uses a different measure.</p>
+</div>
+<p>Sunspot areas from RGO and USAF/NOAA via NASA MSFC. Cycle dates from WDC-SILSO, Royal Observatory of Belgium, Brussels (CC BY-NC 4.0).</p>
+<p><a href="guides/meteor-activity.html#q167">What do the different lines and peak heights in a solar-cycle chart represent?</a> · <a href="guides/meteor-activity.html#q168">What determines where sunspots appear on the Sun?</a></p>
+</section>
+<section id="reversal" class="comparison">
+<h2>How long did one field reversal take?</h2>
+<p>Compare four records of the same Matuyama–Brunhes directional switch in Japan. The measured section and age model stay fixed. Change the hypothetical sampling rule to see what an instrument would miss.</p>
+<form id="reversal-form" aria-controls="reversal-results">
+<div class="quick-grid">
+<label>Record <select name="section"><option value="0">Yoro-Tabuchi</option><option value="1">Yanagawa and Chiba</option><option value="2">Chiba</option><option value="3">TB2 sediment core</option></select></label>
+<label>Sampling interval (cm) <input type="number" name="spacing" value="10" min="0.01" max="300" step="any" required></label>
+<label>Assumed deposition (m/kyr) <input type="number" name="rate" value="0.9" min="0.01" max="10" step="any" required></label>
+</div>
+<button>Compare resolutions</button> <span role="status">Loading…</span>
+</form>
+<div id="reversal-results" hidden>
+<p id="width"></p>
+<canvas id="durations" width="900" height="340" aria-label="Four intervals of intermediate polarity, from older to younger. Gold marks the selection."></canvas>
+<div class="table-scroll result-rows" tabindex="0" aria-label="Calculation results"><table><thead><tr><th>Section</th><th>Thickness (m)</th><th>Older (ka)</th><th>Younger (ka)</th><th>Duration (kyr)</th></tr></thead><tbody id="width-rows"></tbody></table></div>
+<p id="resolution"></p>
+<p>The reported mean duration is 1.1 ± 0.4 kyr across records. The estimated age of the midpoint is 772.9 ± 5.4 ka including chronology uncertainty. A common age shift moves both endpoints together.</p>
+</div>
+<p><a href="pole.html#reversals">Compare the much longer intervals between reversals</a></p>
+<p><a href="guides/meteor-activity.html#q169">How long does the transition during one geomagnetic reversal take?</a></p>
+</section>
+<section id="pole" class="comparison">
+<h2>From a rock direction to a virtual pole</h2>
+<p>Use a hypothetical direction measured in a rock after correcting for bedding tilt. A centered dipole is assumed. Try rotating the direction by ten degrees.</p>
+<form id="pole-form" aria-controls="pole-results">
+<div class="quick-grid">
+<label>Site latitude (° north) <input type="number" name="lat" value="35" min="-90" max="90" step="any" required></label>
+<label>Site longitude (° east) <input type="number" name="lon" value="140" min="-180" max="180" step="any" required></label>
+<label>Declination east of north (°) <input type="number" name="decl" value="10" min="-360" max="360" step="any" required></label>
+<label>Inclination down (°) <input type="number" name="incl" value="55" min="-90" max="90" step="any" required></label>
+</div>
+<button>Find virtual pole</button> <span role="status">Loading…</span>
+</form>
+<div id="pole-results" hidden>
+<p id="virtual-result"></p>
+</div>
+<p><a href="guides/meteor-activity.html#q170">Can a paleomagnetic record recover a past pole direction as well as its polarity?</a></p>
+</section>
+</main>
+<script src="vendor/astronomy-engine-2.1.19.js"></script>
+<script type="module" src="activity.js"></script>
+</html>

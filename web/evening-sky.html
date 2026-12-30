@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CADENCE | How dark is twilight?</title>
+<link rel="stylesheet" href="style.css">
+<header><a href="index.html">CADENCE</a><nav><a href="sky-calendar.html">Local sky</a><a href="guides/evening-sky.html">Methods and sources</a><a href="guides/">All guides</a></nav></header>
+<main class="observatory">
+<h1>How dark is twilight?</h1>
+<p>A clock time, a solar angle and a star you can actually see answer different questions. Try each one. Local dates use the fixed UTC offset you enter, with a clear, sea-level horizon.</p>
+<p><a href="#twilight">Twilight by season</a> · <a href="#patch">Sky brightness</a> · <a href="#empty">Empty nights</a></p>
+<section id="twilight" class="comparison">
+<h2>Minutes or degrees?</h2>
+<p>Compare one civil date with the next eleven months, keeping the day of the month when possible. The edge time uses standard refraction and the Sun’s upper limb. Angles use the geometric center.</p>
+<form id="twilight-form" aria-controls="twilight-results">
+<div class="quick-grid">
+<label>Latitude (° north) <input name="sunLat" type="number" value="40" min="-89.99" max="89.99" step="any" required></label>
+<label>Longitude (° east) <input name="sunLon" type="number" value="-74" min="-180" max="180" step="any" required></label>
+<label>UTC offset (hours) <input name="sunZone" type="number" value="-5" min="-12" max="14" step="0.25" required></label>
+<label>First date <input name="sunDay" type="date" value="2026-03-20" min="1900-01-01" max="2099-12-31" step="1" required></label>
+<label>Part of day <select name="edge"><option>Evening</option><option>Morning</option></select></label>
+<label>Minutes from rise or set <input name="wait" type="number" value="72" min="0" max="240" step="1" required></label>
+<label>Solar depression (°) <input name="angle" type="number" value="12" min="2" max="24" step="any" required></label>
+</div>
+<button>Compare the rules</button> <span role="status">Loading…</span>
+</form>
+<div id="twilight-results" hidden>
+<p id="twilight-summary"></p>
+<p id="angle-point"></p>
+<canvas id="angles" width="1000" height="325" aria-label="Solar depression at the fixed time against month, with the desired angle marked"></canvas>
+<p>Teal shows solar depression at the fixed time. Gold marks the requested angle. Negative depression means the Sun is up. Times near midnight include their dates.</p>
+<div class="table-scroll result-rows reader-results" tabindex="0" aria-label="Calculation results"><table><thead><tr><th>Date</th><th>Center at 0°</th><th>Limb event</th><th>Fixed time</th><th>Sun altitude</th><th>Angle time</th><th>Minutes from limb</th></tr></thead><tbody id="season-table"></tbody></table></div>
+</div>
+<p><a href="guides/evening-sky.html#q214">Can a fixed 72 minutes before sunrise or after sunset reliably stand in for a twilight angle?</a> · <a href="guides/evening-sky.html#q247">Does civil twilight start when the Sun’s center crosses the horizon or when its upper edge sets?</a> · <a href="guides/evening-sky.html#q202">What actually changes for an observer at the end of astronomical twilight?</a> · <a href="guides/evening-sky.html#q225">At the June solstice, is the noon Sun directly north of an observer in Brasília?</a> · <a href="guides/evening-sky.html#q256">At 35° latitude, where on the eastern horizon does the Sun rise at the winter solstice?</a></p>
+</section>
+<section id="patch" class="comparison">
+<h2>A patch of sky and a faint star</h2>
+<p>Estimate V-band brightness high in a clear sky. The default geometry places a quarter Moon 55° from the zenith. Enter azimuths clockwise from the Sun’s direction. Try your own calibrated measurement for the same patch.</p>
+<form id="patch-form" aria-controls="patch-results">
+<div class="quick-grid">
+<label>Sun below horizon (5–15°) <input name="depression" type="number" value="10" min="5" max="15" step="any" required></label>
+<label>Patch altitude (50–90°) <input name="altitude" type="number" value="90" min="50" max="90" step="any" required></label>
+<label>Patch azimuth from Sun (°) <input name="az" type="number" value="0" min="0" max="360" step="any" required></label>
+<label>Moonlight <select name="lunar"><option>Include</option><option>Exclude</option></select></label>
+<label>Moon altitude (°) <input name="moonAlt" type="number" value="35" min="5" max="90" step="any" required></label>
+<label>Moon azimuth from Sun (°) <input name="moonAz" type="number" value="82.91" min="0" max="360" step="any" required></label>
+<label>Extinction (V mag/airmass) <input name="extinction" type="number" value="0.15" min="0.05" max="0.4" step="any" required></label>
+<label>Dark patch (V mag/arcsec²) <input name="background" type="number" value="21.6" min="14" max="23" step="any" required></label>
+<label>Visual field factor <input name="factor" type="number" value="2" min="1" max="5" step="any" required></label>
+<label>Measured V mag/arcsec² (optional) <input name="measured" type="number" min="0" max="26" step="any" placeholder="Your reading"></label>
+</div>
+<button>Estimate the sky</button> <span role="status">Loading…</span>
+</form>
+<div id="patch-results" hidden>
+<p id="patch-summary"></p>
+<p id="light-budget"></p>
+<div class="table-scroll result-rows reader-results" tabindex="0" aria-label="Calculation results"><table><thead><tr><th>Extinction</th><th>Dark (nL)</th><th>Twilight (nL)</th><th>Moon (nL)</th><th>Total V mag/arcsec²</th><th>Star limit (V mag)</th></tr></thead><tbody id="photon-table"></tbody></table></div>
+<canvas id="light-chart" width="1000" height="325" aria-label="V surface magnitude by solar depression with and without the assumed Moon"></canvas>
+<p>Teal shows the sky without moonlight. Gold adds the Moon at a fixed altitude and azimuth when enabled. Larger magnitudes mean a darker sky. The vertical mark selects your solar depression.</p>
+<p id="residual"></p>
+</div>
+<p>The twilight calibration pools observations within 40° of the zenith at Paranal. Only lunar scatter and star extinction vary by viewing direction in this estimate. Clouds, sky glow near a horizon and adaptation can change the result. The field factor scales the visual threshold. Larger means less sensitive.</p>
+<p><a href="guides/evening-sky.html#q264">How can I estimate the brightness of one patch of sky as the Sun sinks below the horizon?</a> · <a href="guides/evening-sky.html#q275">How faint a star can I see in nautical twilight with a quarter Moon at least 50° away?</a></p>
+</section>
+<section id="empty" class="comparison">
+<h2>A whole night without a planet</h2>
+<p>Count a planet whenever its center clears your altitude cutoff while the Sun is below the chosen angle. Start with Mercury through Saturn, or include Uranus and Neptune. Each date refers to dusk. This is a geometry test without weather, sky brightness or a magnitude cutoff.</p>
+<form id="empty-form" aria-controls="empty-results">
+<div class="quick-grid">
+<label>Latitude (° north) <input name="nLat" type="number" value="40" min="-89.99" max="89.99" step="any" required></label>
+<label>Longitude (° east) <input name="nLon" type="number" value="-74" min="-180" max="180" step="any" required></label>
+<label>UTC offset (hours) <input name="nZone" type="number" value="-5" min="-12" max="14" step="0.25" required></label>
+<label>First dusk date <input name="nStart" type="date" value="2026-05-15" min="1900-01-01" max="2099-12-31" step="1" required></label>
+<label>Dates to test <input name="nDays" type="number" value="45" min="1" max="366" step="1" required></label>
+<label>Sun below horizon (°) <input name="dark" type="number" value="18" min="1" max="24" step="any" required></label>
+<label>Planet altitude cutoff (°) <input name="floor" type="number" value="20" min="0" max="85" step="any" required></label>
+<label>Planets <select name="group"><option value="Five">Five classical</option><option value="Seven">All seven</option></select></label>
+</div>
+<button>Search nights</button> <span role="status">Loading…</span>
+</form>
+<div id="empty-results" hidden>
+<p id="empty-summary"></p>
+<canvas id="night-chart" width="1000" height="325" aria-label="Minutes per night with at least one planet above the altitude cutoff"></canvas>
+<p>Overlapping windows count once. A dot at zero means a complete empty night. Missing dates have no complete dusk–dawn pair. Values in the table are minutes.</p>
+<p><a id="night-csv" download>Download local windows by planet</a></p>
+<div class="table-scroll result-rows reader-results" tabindex="0" aria-label="Calculation results"><table><thead><tr><th>Evening</th><th>Dusk</th><th>Dawn</th><th>Minutes covered</th><th>Minutes by planet</th></tr></thead><tbody id="night-table"></tbody></table></div>
+</div>
+<p>Compare individual planets and their rising times in the <a href="night-sky.html">night sky</a>. Keep the offset fixed or split a search at daylight-saving transitions.</p>
+<p><a href="guides/evening-sky.html#q298">How often is there an entire night from dusk to dawn when no planet can be seen?</a></p>
+</section>
+</main>
+<script src="vendor/astronomy-engine-2.1.19.js"></script>
+<script type="module" src="evening-sky.js"></script>
+</html>

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CADENCE | Which way is north?</title>
+<link rel="stylesheet" href="style.css">
+<header><a href="index.html">CADENCE</a><nav><a href="axis.html">Equinoxes</a><a href="spin-poles.html">Planet poles</a><a href="guides/reference-frames.html">Methods and sources</a><a href="guides/">All guides</a></nav></header>
+<main class="observatory">
+<h1>Which way is north?</h1>
+<p>Separate a moving equator from a moving orbit. Then measure how a fixed direction, the Sun’s torque and two nutation models look on different clocks.</p>
+<p><a href="#poles">Pole paths</a> · <a href="#torque">Seasonal torque</a> · <a href="#trail">Fixed-star trail</a> · <a href="#nutation">Nutation residuals</a></p>
+<section id="poles" class="comparison">
+<h2>Two moving poles</h2>
+<p>The teal point is the mean spin pole. Gold marks the orbital pole, the center of a frozen-orbit precession cone. The dashed circle shows the cone at that instant. Follow the solid paths to see why Earth does not trace that exact circle.</p>
+<canvas id="paths" width="900" height="340" aria-label="Orthographic view toward the north ecliptic pole of J2000, showing both pole paths and instantaneous cone"></canvas>
+<div class="controls"><label for="epoch">Julian epoch</label><input id="epoch" type="range" min="-10000" max="10000" value="2000" step="25"> <button type="button" id="epoch-play">Play</button></div>
+<p id="pole-current" role="status">Loading the pole paths…</p>
+<p>The right side magnifies orbital-pole displacement in the tangent plane. The curves cover Julian epochs −10,000 to +10,000. Use the slider for 25-year steps.</p>
+<p><a href="guides/reference-frames.html#q101">How could observations tell motion of the equator apart from motion of the ecliptic?</a> · <a href="guides/reference-frames.html#q103">What direction does Earth’s spin axis circle, and does that center stay put?</a></p>
+</section>
+<section id="torque" class="comparison">
+<h2>Solar torque through a year</h2>
+<p>Use a rigid-Earth calculation to isolate the westward precession rate driven by the Sun. Longitude starts at the March equinox. The dashed line is a time-weighted annual mean.</p>
+<form id="torque-form" aria-controls="torque-results">
+<div class="quick-grid">
+<label>Obliquity (°) <input type="number" name="tilt" value="23.44" min="1" max="89" step="any" required></label>
+<label>Eccentricity <input type="number" name="ecc" value="0.0167" min="0" max="0.1" step="any" required></label>
+<label>Sun longitude at perihelion (°) <input type="number" name="peri" value="282.9" min="0" max="360" step="any" required></label>
+</div>
+<button>Calculate solar contribution</button> <span role="status">Loading…</span>
+</form>
+<div id="torque-results" hidden>
+<p id="torque-summary"></p>
+<canvas id="rate" width="900" height="340" aria-label="Solar precession rate versus solar longitude. Peaks near both solstices."></canvas>
+<div class="table-scroll result-rows" tabindex="0" aria-label="Calculation results"><table><thead><tr><th>Solar longitude</th><th>Arcseconds per year</th><th>Multiple of mean</th></tr></thead><tbody id="rate-rows"></tbody></table></div>
+</div>
+<p>Set eccentricity to zero for a circular orbit. The Moon, elastic response and free rotation are omitted.</p>
+<p><a href="guides/reference-frames.html#q104">Does the rate of precession change between equinox and solstice?</a></p>
+</section>
+<section id="trail" class="comparison">
+<h2>A star held still against a moving grid</h2>
+<p>Fix a catalog direction in space. Follow its right ascension (RA) and declination on each epoch’s mean equator, with proper motion turned off. Add an imaginary companion to see its position angle change.</p>
+<form id="trail-form" aria-controls="trail-results">
+<div class="quick-grid">
+<label>Fixed direction <select name="star"><option>Polaris</option><option>Vega</option><option>Sirius</option><option>Regulus</option><option>Betelgeuse</option><option>Rigel</option><option>Alpha Centauri A</option></select></label>
+<label>First epoch <input type="number" name="firstEpoch" value="-10000" min="-10000" max="9975" step="25" required></label>
+<label>Last epoch <input type="number" name="lastEpoch" value="10000" min="-9975" max="10000" step="25" required></label>
+<label>Companion angle in ICRS (°) <input type="number" name="positionAngle" value="45" min="0" max="360" step="any" required></label>
+</div>
+<button>Trace the coordinates</button> <span role="status">Loading…</span>
+</form>
+<div id="trail-results" hidden>
+<p id="trail-summary"></p>
+<div class="panels"><div><h3>Declination against unwrapped RA</h3><canvas id="ra-dec" width="900" height="340" aria-label="Declination against unwrapped right ascension in degrees. Gold marks the last epoch."></canvas></div><div><h3>Position angle east of north</h3><canvas id="pa-trace" width="900" height="340" aria-label="Position angle of a fixed tangent direction as the local coordinate basis turns"></canvas></div></div>
+<p><a id="trail-csv" download>Download 25-year samples</a></p>
+<div class="table-scroll result-rows" tabindex="0" aria-label="Calculation results"><table><thead><tr><th>Julian epoch</th><th>Unwrapped RA (°)</th><th>Declination (°)</th><th>Unwrapped angle (°)</th></tr></thead><tbody id="trail-rows"></tbody></table></div>
+</div>
+<p><a href="?star=Vega&amp;firstEpoch=1900&amp;lastEpoch=2100#trail">Compare Vega, 1900 to 2100</a> · Near the pole, a tiny shift can produce a large RA change.</p>
+<p><a href="guides/reference-frames.html#q105">What track would a fixed star trace in right ascension and declination as the equator precesses?</a> · <a href="guides/reference-frames.html#q107">How does changing celestial north alter the measured position angle of a double star?</a></p>
+</section>
+<section id="nutation" class="comparison">
+<h2>IAU 2000A and 2000B side by side</h2>
+<p>Choose a component at 00:00 Terrestrial Time each day. The upper plot uses arcseconds. The lower plot magnifies B minus A in milliarcseconds (mas).</p>
+<form id="nutation-form" aria-controls="nutation-results">
+<div class="quick-grid">
+<label>First TT date <input type="date" name="begin" value="2024-01-01" min="1990-01-01" max="2035-12-31" required></label>
+<label>Last TT date <input type="date" name="end" value="2024-12-31" min="1990-01-01" max="2035-12-31" required></label>
+<label>Component <select name="component"><option value="psi">Nutation in longitude</option><option value="epsilon">Nutation in obliquity</option></select></label>
+</div>
+<button>Compare daily series</button> <span role="status">Loading…</span>
+</form>
+<div id="nutation-results" hidden>
+<p id="nutation-summary"></p>
+<h3>2000A (teal) and 2000B (gold dashed)</h3>
+<canvas id="series" width="900" height="340" aria-label="Both nutation series in arcseconds"></canvas>
+<h3>Residual B − A (teal) and estimated pole separation (gold)</h3>
+<canvas id="residual" width="900" height="340" aria-label="Selected component difference and combined pole displacement in milliarcseconds"></canvas>
+<p id="pole-diff"></p>
+<p><a id="nutation-csv" download>Download both models and residuals</a></p>
+</div>
+<p><a href="?begin=1990-01-01&amp;end=2035-12-31#nutation">Use all 16,801 days</a> · A difference between theories measures their agreement. Observed pole offsets require Earth orientation data.</p>
+<p><a href="guides/reference-frames.html#q106">How large is the difference between the IAU 2000A and 2000B nutation series?</a> · <a href="guides/reference-frames.html#q108">How can Python retrieve Earth orientation data for an observer’s inertial position and velocity?</a></p>
+</section>
+</main>
+<script type="module" src="orientation.js"></script>
+</html>

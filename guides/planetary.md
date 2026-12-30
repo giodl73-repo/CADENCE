@@ -24,6 +24,8 @@ Axial precession moves the north celestial pole against the stars. Polaris is ne
 
 Astrological ages connect the slow drift of the March equinox against the stars with culturally defined zodiac eras. Twelve equal 30-degree sectors give an average segment of roughly 2,150 years in a constant-rate model. Actual astronomical constellations have unequal boundaries, and the ecliptic crosses Ophiuchus as well as the twelve traditional zodiac constellations. An age boundary therefore needs a declared zodiac convention and origin. An astronomical boundary crossing can be computed from a specified constellation map. The cultural interpretation is a separate catalog claim. [IAU constellation boundaries](https://iau.org/IAU/IAU/Astronomy-FAQs/Constellations.aspx), [IAU astronomy glossary on the zodiac](https://www.astro4edu.org/resources/glossary/term/391/)
 
+[Jump to 6500 CE](../axis.html?years=4500&origin=24) to see the difference. In this schematic model, 4,500 years after J2000, the March equinox falls in **Sagittarius** using IAU boundaries and **Capricorn** using equal sectors with the example 24° origin. Change the sector origin. The constellation stays fixed for that date. The model uses constant precession and fixed obliquity, so treat the readout as an illustration of the conventions.
+
 ## When did X, Y and Z last overlap?
 
 [Animate the north celestial pole and March equinox](../axis.html). The schematic fixes the obliquity at 23.44° and the period at 25,772 years. It uses fixed coordinates for the reference stars. Set the longitude origin for the equal 30° zodiac sectors and compare the resulting sector with the separate IAU constellation lookup. [SIMBAD Polaris](https://simbad.harvard.edu/simbad/sim-id?Ident=Polaris) · [SIMBAD Thuban](https://simbad.harvard.edu/simbad/sim-id?Ident=Thuban) · [NASA PDS Vega coordinates](https://pds.nasa.gov/services/search/search?f.facet_instrument.facet.prefix=&f.facet_investigation.facet.prefix=&q=)
@@ -53,6 +55,8 @@ Share links retain event selections, cutoff, tolerance and any linked sky or cal
 The refresh script at scripts/refresh-sky-history.py records the source URL for every row. [USNO phases and seasons API](https://aa.usno.navy.mil/data/api), [Espenak and Meeus solar eclipse catalog](https://eclipse.gsfc.nasa.gov/SEcat5/SE2001-2100.html), [Espenak and Meeus lunar eclipse catalog](https://eclipse.gsfc.nasa.gov/LEcat5/LE2001-2100.html)
 
 ## Why familiar stars return
+
+[Reconstruct Orion’s Belt, change planets and rotate proper motions](../star-lab.html) or read the [stellar motion questions](star-questions.md).
 
 Earth's rotation brings stars back to the same point in the local sky after about 23 hours 56 minutes. At the same civil clock time, that is roughly four minutes earlier each night. Earth's orbit changes which direction faces away from the Sun at night, so seasonal star patterns return around the same time each year. Which stars stay above the horizon throughout the night or year depends on latitude. [NASA skywatching FAQ](https://science.nasa.gov/skywatching/faq/)
 

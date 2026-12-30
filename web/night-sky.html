@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CADENCE | The local sky</title>
+<link rel="stylesheet" href="style.css">
+<header><a href="index.html">CADENCE</a><nav><a href="conjunctions.html">Conjunctions</a><a href="guides/solar-sky.html">Worked examples</a><a href="guides/">All guides</a></nav></header>
+<main>
+<h1>The local sky</h1>
+<p>Try <a href="?date=2024-06-03&amp;latitude=50.08&amp;longitude=14.42&amp;offset=2&amp;minute=250">Prague’s six-planet morning</a>, <a href="?date=2019-01-20&amp;latitude=49&amp;longitude=0&amp;offset=0&amp;minute=310">Venus above Jupiter at 49° N</a> or <a href="#moonrise">Full Moon rising near sunset</a>.</p>
+<section>
+<form id="sky-location" aria-controls="local-results">
+<div class="quick-grid">
+<label>Local date <input name="date" type="date" min="1900-01-01" max="2100-12-31" value="2024-06-03" required></label>
+<label>Latitude (° north) <input name="latitude" type="number" min="-90" max="90" step="any" value="50.08" required></label>
+<label>Longitude (° east) <input name="longitude" type="number" min="-180" max="180" step="any" value="14.42" required></label>
+<label>Fixed offset from UT (hours) <input name="offset" type="number" min="-12" max="14" step="0.25" value="2" required></label>
+<label>Minimum planet altitude (°) <input name="altitude" type="number" min="0" max="90" step="any" value="5" required></label>
+<label>Maximum Sun altitude (°) <select name="twilight"><option value="-6">−6 · civil twilight</option><option value="-12">−12 · nautical twilight</option><option value="-18">−18 · astronomical twilight</option><option value="0">0 · horizon</option></select></label>
+</div>
+<button>Calculate sky</button> <span role="status">Computing the horizon…</span>
+</form>
+</section>
+<div id="local-results" hidden>
+<section class="comparison">
+<h2>Planet heights across the day</h2>
+<canvas width="850" height="360" id="sky-heights" aria-label="Planet and Sun altitude over 24 local hours with the selected time marked"></canvas>
+<div class="controls"><label for="sky-minute">Local time</label><input id="sky-minute" type="range" min="0" max="1435" value="250" step="5"><output id="sky-clock" for="sky-minute"></output></div>
+<p id="sky-now" role="status"></p>
+<div class="table-scroll"><table><thead><tr><th>Planet</th><th>Altitude</th><th>Azimuth</th><th>Magnitude</th><th>Sun separation</th><th>Local window</th></tr></thead><tbody id="planet-rows"></tbody></table></div>
+<p>Windows show five-minute samples meeting both altitude limits. A faint object can be above the horizon in bright twilight. Magnitudes are modeled before atmospheric dimming. Lower values are brighter.</p>
+<p id="vertical-gap"></p>
+</section>
+<section class="comparison" id="moonrise">
+<h2>Full Moon rising near sunset</h2>
+<p id="rise-summary"></p>
+<div class="table-scroll"><table><thead><tr><th>Full Moon</th><th>Nearest sunset</th><th>Moonrise nearest sunset</th><th>Minutes after sunset</th></tr></thead><tbody id="rise-rows"></tbody></table></div>
+<p>All times use your fixed offset year-round. Each horizon event is sought within 24 hours either way. Missing events appear as a dash. Rise and set use standard refraction at sea level. Planet altitudes use a geometric horizon.</p>
+</section>
+</div>
+</main>
+<script src="vendor/astronomy-engine-2.1.19.js"></script>
+<script type="module" src="night-sky.js"></script>
+</html>

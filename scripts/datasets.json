@@ -1,19 +1,854 @@
 [
-  {"file":"cadence-history.tsv","source":"../guides/history.html","coverage":"Selected historical reports and dated cadence records","clock":"ISO dates and inclusive date ranges","reuse":"Review each cited source"},
-  {"file":"cloud-crust-samples.json","source":"../guides/solar-galactic.html#testing-the-published-pacific-crust-slices","coverage":"Selected VA13/2-237KD drill-hole slices from two profiles","clock":"Model kyr before present, fitted from published sample concentrations","reuse":"Adapted from Koll et al. (2025), CC BY 4.0"},
-  {"file":"eclipses-five-millennia.tsv","source":"../guides/eclipse-geometry.html","coverage":"NASA five-millennium solar and lunar catalogues","clock":"Catalog calendar converted to overlap ISO dates","reuse":"Review notices and attribution"},
-  {"file":"galactic-potentials.json","source":"../guides/galactic-cadences.html#published-potential-comparison","coverage":"0–550 Ma model trajectories and calculated events","clock":"Myr before the adopted present phase point","reuse":"CADENCE numerical outputs; credit the input models"},
-  {"file":"galaxy-rotation.json","source":"../guides/galactic-cadences.html","coverage":"Selected measured galaxy rotation curves","clock":"Radius and speed; derived periods","reuse":"Review upstream table terms"},
-  {"file":"harbor-tides-2025.json","source":"../guides/ocean-cadences.html#harbor-tides-and-the-moon","coverage":"NOAA verified hourly heights and hourly tide predictions for Boston and San Francisco, 2025","clock":"UTC hours; heights in integer millimeters relative to local MLLW","reuse":"NOAA CO-OPS data; preserve station and datum attribution"},
-  {"file":"local-group.json","source":"../guides/galactic-cadences.html","coverage":"Selected Local Group trajectories or scenarios","clock":"Model time relative to present","reuse":"Review source terms"},
-  {"file":"m6-westward-months.tsv","source":"../guides/ocean-cadences.html#m6-westward-flow-and-the-june-solstice","coverage":"Strong westward monthly means at M6 nominal 228 m, 2018–2020","clock":"Inclusive source calendar months; source timezone unspecified","reuse":"Darelius et al. (2024), PANGAEA.964717, CC BY 4.0; OCEANIA aggregation and CADENCE threshold"},
-  {"file":"modeled-events.tsv","source":"../guides/planetary.html#modeled-event-archive","coverage":"Finite modeled planetary, lunar and seasonal events","clock":"Proleptic Gregorian UTC dates","reuse":"Review Astronomy Engine notice and derived output"},
-  {"file":"omni-sector-shifts.tsv","source":"../guides/solar-galactic.html#near-earth-magnetic-sector-shifts-in-2024","coverage":"Persistent daily IMF polarity transitions in 2023–2025","clock":"Adjacent UTC day pairs from hourly OMNI records","reuse":"NASA OMNI Hourly Data, CC0 1.0; cite SPDF and contributors"},
-  {"file":"saros-land.json","source":"../guides/saros-map.html","coverage":"Simplified geographic land outlines","clock":"Static WGS84 longitude and latitude","reuse":"Natural Earth public-domain inputs; preserve attribution"},
-  {"file":"saros-map.json","source":"../guides/saros-map.html","coverage":"Three selected solar Saros families","clock":"Catalog time and geographic longitude/latitude","reuse":"Review NASA catalog notices"},
-  {"file":"sky-history.tsv","source":"../guides/planetary.html","coverage":"Selected planetary and lunar calendar events","clock":"Source dates converted to UTC","reuse":"Review each cited source"},
-  {"file":"solar-barycenter.json","source":"../guides/solar-galactic.html","coverage":"Sampled solar motion from JPL Horizons","clock":"Ephemeris time and source frame","reuse":"Review JPL data notices"},
-  {"file":"spin-poles.json","source":"../guides/spin-poles.html","coverage":"Selected planetary spin solutions","clock":"Source epochs and reference frames","reuse":"Review underlying publications"},
-  {"file":"spratt-lisiecki-v2.tsv","source":"../guides/ice-ages.html","coverage":"Sea-level stack version 2 with confidence limits","clock":"Thousands of years before 1950","reuse":"Review source attribution and license"},
-  {"file":"trappist-timings.json","source":"../guides/exoplanet-transits.html","coverage":"Published TRAPPIST-1 observed transit timings","clock":"Barycentric dynamical timing","reuse":"Review source table terms"}
+  {
+    "file": "binary-minima.json",
+    "title": "Eclipsing binary minima",
+    "topic": "Stars and galaxies",
+    "kind": "Catalog",
+    "coverage": "Twenty selected eclipsing binaries. TIDAK elements and GCVS visual ranges with a separate Algol example",
+    "clock": "HJD reference epoch and period in days, J2000 equatorial degrees, V magnitude range",
+    "source": "../guides/light-curves.html#q181",
+    "explorer": "light-curves.html#minima",
+    "refresh": "scripts/refresh-photometry.py",
+    "origins": [
+      "suhora"
+    ],
+    "reuse": "Selected linear timing elements, coordinates and visual ranges. Check table reuse for all providers."
+  },
+  {
+    "file": "photometry.json",
+    "title": "Kepler stellar light curves",
+    "topic": "Stars and galaxies",
+    "kind": "Observation",
+    "coverage": "Kepler DR25 Q1–4 PDCSAP relative flux of KIC 9832227 and KIC 8644288, with quality and baseline cuts",
+    "clock": "BJD TDB − 2454833 and parts per million from unity",
+    "source": "../guides/light-curves.html#q183",
+    "explorer": "light-curves.html#fold",
+    "refresh": "scripts/refresh-photometry.py",
+    "origins": [
+      "kepler"
+    ],
+    "reuse": "CADENCE removed flagged samples, normalized the flux and kept two targets. Cite the Kepler mission and MAST."
+  },
+  {
+    "file": "neighborhood.json",
+    "title": "Five Galactic trajectories",
+    "topic": "Stars and galaxies",
+    "kind": "Model",
+    "coverage": "Sun and four XHIP neighbors, two time ranges in MWPotential2014",
+    "clock": "Myr from J1991.25, Galactocentric pc, km/s",
+    "source": "../guides/galactic-frames.html#q174",
+    "explorer": "galactic-frames.html#orbits",
+    "refresh": "scripts/refresh-neighborhood.py",
+    "origins": [
+      "galpy",
+      "xhip"
+    ],
+    "reuse": "Derived trajectories with XHIP starting states. Keep the frame and potential alongside the stellar data credits."
+  },
+  {
+    "file": "butterfly.json",
+    "title": "Sunspot latitude and solar cycles",
+    "topic": "Sun and magnetism",
+    "kind": "Observation",
+    "coverage": "NASA MSFC spot areas for Carrington rotations 275 through 2181, with starts of cycles 12–24 from the existing monthly archive",
+    "clock": "Approximate rotation midpoint, 1874–2016. Area in millionths of a hemisphere in 50 equal sine-latitude bins",
+    "source": "../guides/meteor-activity.html#q168",
+    "explorer": "activity.html#sunspots",
+    "refresh": "scripts/refresh-butterfly.py",
+    "origins": [
+      "hathaway",
+      "silso"
+    ],
+    "reuse": "Combines latitude bins with SILSO cycle boundaries. Keep the SILSO noncommercial condition and check the area archive separately."
+  },
+  {
+    "file": "climate-records.json",
+    "title": "Climate and orbit through two million years",
+    "topic": "Climate",
+    "kind": "Mixed",
+    "coverage": "LR04 and La2004 to 2 Ma, NGRIP century means, LGMR anomalies, PAGES2k ensemble changes, GISTEMP and NOAA monthly CO₂ through 2025",
+    "clock": "LR04 ka BP, La2004 kyr from J2000, NGRIP years b2k, LGMR 200-year BP bins, CE yearly or monthly values. °C, ppm, ‰ and radians",
+    "source": "../guides/climate-records.html#q148",
+    "explorer": "climate-records.html#timeline",
+    "refresh": "scripts/refresh-climate-records.py",
+    "origins": [
+      "lr04",
+      "la04",
+      "ngrip",
+      "lgmr",
+      "pages",
+      "gistemp",
+      "co2"
+    ],
+    "reuse": "Seven sources with separate credits and digests. Follow the LR04 grant for that subset and review the remaining records individually."
+  },
+  {
+    "file": "rmm-checks.json",
+    "title": "Madden–Julian Oscillation phase checks",
+    "topic": "Oceans and weather",
+    "kind": "Observation",
+    "coverage": "Bureau of Meteorology daily RMM cross-check, June 1974 to December 2025, eight examples from 2024–25",
+    "clock": "Daily labels, dimensionless RMM1, RMM2 and amplitude, eight angular sectors",
+    "source": "../guides/tides-and-currents.html#q136",
+    "explorer": "ocean-rhythms.html#rmm",
+    "refresh": "scripts/refresh-rmm.py",
+    "origins": [
+      "bom"
+    ],
+    "reuse": "Credit the Bureau, IRI and Wheeler & Hendon. Confirm the terms for the selected near-boundary samples."
+  },
+  {
+    "file": "orientation.json",
+    "title": "Nutation and orbital pole directions",
+    "topic": "Earth and time",
+    "kind": "Model",
+    "coverage": "16,801 daily IAU 2000A values and 2000B differences for 1990–2035, 801 ecliptic poles",
+    "clock": "TT midnight, microarcseconds. ICRS unit vectors at Julian epochs −10000 through +10000 in 25-year steps",
+    "source": "../guides/reference-frames.html#q106",
+    "explorer": "orientation.html#nutation",
+    "refresh": "scripts/refresh-orientation.py",
+    "origins": [
+      "erfa"
+    ],
+    "reuse": "PyERFA 2.0.1.5 model outputs. Preserve model references and the time scale."
+  },
+  {
+    "file": "eclipse-records.json",
+    "title": "Eclipse types, durations and contact intervals",
+    "topic": "Moon and eclipses",
+    "kind": "Ephemeris",
+    "coverage": "NASA GSFC 2001–2100 solar and lunar eclipses, Saros labels, types and lunar contact intervals",
+    "clock": "TD and modeled UT time strings, ΔT in s, durations in minutes",
+    "source": "../guides/eclipse-records.html#q128",
+    "explorer": "eclipse-records.html#rank",
+    "refresh": "scripts/refresh-eclipse-records.py",
+    "origins": [
+      "eclipses"
+    ],
+    "reuse": "Selected and converted NASA entries. Credit Fred Espenak and Jean Meeus."
+  },
+  {
+    "file": "mars-crossings.json",
+    "title": "Mars crossings of Deneb Algedi and six comparison stars",
+    "topic": "Planets",
+    "kind": "Ephemeris",
+    "coverage": "1000–2999 CE, 10,122 crossings across seven target directions and two additional definitions",
+    "clock": "JD TDB, J2000 longitude or right ascension, proleptic Gregorian dates",
+    "source": "../guides/planet-geometry.html#q154",
+    "explorer": "planet-groups.html#mars-star",
+    "refresh": "scripts/refresh-mars-crossings.py",
+    "origins": [
+      "jpl",
+      "xhip"
+    ],
+    "reuse": "Crossings calculated from DE441 and selected XHIP stellar paths. Review the catalog terms for derived events."
+  },
+  {
+    "file": "pleiades.json",
+    "title": "Venus near the Pleiades in the eighth century",
+    "topic": "Planets",
+    "kind": "Ephemeris",
+    "coverage": "Venus minima relative to Alcyone, 701–800 CE, plus two November 756 dates",
+    "clock": "JD TDB, Gregorian and Julian labels, degrees",
+    "source": "../guides/planet-geometry.html#q152",
+    "explorer": "planet-groups.html#pleiades",
+    "refresh": "scripts/refresh-pleiades.py",
+    "origins": [
+      "jpl",
+      "xhip"
+    ],
+    "reuse": "Distances calculated using DE441 and XHIP 17702. Distinguish the ephemeris from the stellar catalog."
+  },
+  {
+    "file": "stellar-frames.json",
+    "title": "Stellar motion and rotating reference frames",
+    "topic": "Stars and galaxies",
+    "kind": "Mixed",
+    "coverage": "Twelve XHIP stars and ICRS to mean-of-date rotations every 25 Julian years, −10000 to +10000",
+    "clock": "J1991.25, angles in degrees and mas, velocities in mas/yr and km/s",
+    "source": "../guides/star-questions.html#q81",
+    "explorer": "star-lab.html#motion",
+    "refresh": "scripts/refresh-stellar-frames.py",
+    "origins": [
+      "xhip",
+      "erfa"
+    ],
+    "reuse": "Twelve XHIP measurements and computed rotations. Verify the catalog extracts separately from the numerical routines."
+  },
+  {
+    "file": "solar-counts.json",
+    "title": "When the barycenter is outside the Sun",
+    "topic": "Sun and magnetism",
+    "kind": "Ephemeris",
+    "coverage": "Sun center relative to the Solar System barycenter, astronomical years −10000 to 2100",
+    "clock": "Counts of daily TDB samples at 00 and 12, proleptic Gregorian years",
+    "source": "../guides/star-questions.html#q89",
+    "explorer": "solar-motion.html#radius",
+    "refresh": "scripts/refresh-solar-counts.py",
+    "origins": [
+      "jpl"
+    ],
+    "reuse": "Annual counts computed from the DE441 ephemeris using two sampling times."
+  },
+  {
+    "file": "enso-seasons.json",
+    "title": "El Niño and La Niña season indices",
+    "topic": "Oceans and weather",
+    "kind": "Observation",
+    "coverage": "NOAA CPC historical ONI v5 and RONI tables for center years 1950–2025",
+    "clock": "Overlapping three-month means by center month, degrees Celsius",
+    "source": "../guides/ocean-questions.html#q59",
+    "explorer": "ocean-lab.html#season",
+    "refresh": "scripts/refresh-ocean-examples.py",
+    "origins": [
+      "cpc"
+    ],
+    "reuse": "Reorganized NOAA CPC ONI and RONI tables. Preserve index versions and seasonal definitions."
+  },
+  {
+    "file": "m6-velocity.json",
+    "title": "M6 ocean currents at 506 m",
+    "topic": "Oceans and weather",
+    "kind": "Observation",
+    "coverage": "M6, Southern Weddell Sea, nominal 506 m, February 2017 to June 2019",
+    "clock": "Two-hourly paired cm/s readings, time zone unspecified",
+    "source": "../guides/ocean-questions.html#q57",
+    "explorer": "ocean-lab.html#spectrum",
+    "refresh": "scripts/refresh-ocean-examples.py",
+    "origins": [
+      "m6"
+    ],
+    "reuse": "Darelius et al. (2024), PANGAEA.964717, CC BY 4.0. Paired velocity components selected and converted by CADENCE."
+  },
+  {
+    "file": "lunar-sites.json",
+    "title": "Lunar geometry at three observing sites",
+    "topic": "Moon and eclipses",
+    "kind": "Ephemeris",
+    "coverage": "Greenwich, San Francisco and Sydney in 2026, two-hourly samples after sky cuts",
+    "clock": "UT hours from January 1, degrees, km, percent",
+    "source": "../guides/moon-questions.html#q45",
+    "explorer": "lunar-windows.html#limb",
+    "refresh": "scripts/refresh-lunar-sites.py",
+    "origins": [
+      "jpl"
+    ],
+    "reuse": "Selected Horizons observer samples with local observing cuts. Credit NASA/JPL Solar System Dynamics."
+  },
+  {
+    "file": "lunar-windows.json",
+    "title": "Lunar declination turns and shadow windows",
+    "topic": "Moon and eclipses",
+    "kind": "Ephemeris",
+    "coverage": "Monthly declination turns and umbral eligibility windows with midpoints in 1900–2100",
+    "clock": "UT days from 1970-01-01, geocentric of date",
+    "source": "../guides/moon-questions.html#q39",
+    "explorer": "lunar-windows.html#turns",
+    "refresh": "scripts/refresh-lunar-windows.mjs",
+    "origins": [
+      "ae"
+    ],
+    "reuse": "Calculated with Astronomy Engine 2.1.19. Preserve date and frame conventions."
+  },
+  {
+    "file": "saros-pairs.json",
+    "title": "Spacing between Saros eclipses",
+    "topic": "Moon and eclipses",
+    "kind": "Ephemeris",
+    "coverage": "21 pairs of solar eclipses in five Saros families",
+    "clock": "Catalog TD dates and modeled UT differences",
+    "source": "../guides/moon-questions.html#q37",
+    "explorer": "lunar-windows.html#pairs",
+    "refresh": "scripts/refresh-saros-pairs.py",
+    "origins": [
+      "eclipses"
+    ],
+    "reuse": "Differences calculated between selected NASA eclipse entries. Credit Espenak and Meeus."
+  },
+  {
+    "file": "regulus-windows.json",
+    "title": "Venus and Jupiter near Regulus",
+    "topic": "Planets",
+    "kind": "Ephemeris",
+    "coverage": "Venus, Jupiter barycenter and Regulus, 2 BCE through 2015 CE, five angular thresholds",
+    "clock": "Hourly samples in TDB Julian dates",
+    "source": "../guides/planet-questions.html#q63",
+    "explorer": "planet-returns.html#regulus",
+    "refresh": "scripts/refresh-regulus.py",
+    "origins": [
+      "jpl",
+      "xhip"
+    ],
+    "reuse": "Calculated with DE441 and XHIP 49669. Review stellar catalog use separately."
+  },
+  {
+    "file": "earth-apsides.json",
+    "title": "Earth’s perihelion and aphelion against the seasons",
+    "topic": "Earth and time",
+    "kind": "Ephemeris",
+    "coverage": "Sun-centered Earth and EMB extrema 1900–2100, near-solstice aphelia for astronomical years −10000 to 2026",
+    "clock": "TDB, proleptic Gregorian years, long-term mean ecliptic of date",
+    "source": "../guides/earth-time.html#q3",
+    "explorer": "solar-time.html#ancient",
+    "refresh": "scripts/refresh-apsides.py",
+    "origins": [
+      "jpl",
+      "erfa"
+    ],
+    "reuse": "Extrema and solar longitude calculated from DE441 and ERFA. Preserve the time-scale and calendar labels."
+  },
+  {
+    "file": "cadence-history.tsv",
+    "title": "Eclipse reports, comets, calendars, sunspots and tidal peaks",
+    "topic": "Earth and time",
+    "kind": "Mixed",
+    "coverage": "Eight solar eclipse reports from 709 BCE to 1715 CE, six Halley perihelia, monthly sunspot extrema, leap days and selected tide peaks.",
+    "clock": "ISO dates and inclusive date ranges",
+    "source": "../guides/history.html",
+    "explorer": "overlap.html",
+    "archive": "default",
+    "refresh": "scripts/refresh-cadence-history.py",
+    "origins": [
+      "qufu",
+      "changan",
+      "babylon",
+      "annals",
+      "novgorod",
+      "reichersberg",
+      "greenwich",
+      "halley",
+      "calendar",
+      "silso",
+      "coops"
+    ],
+    "reuse": "Individual dates, derived ranges and rule-generated leap days. The SILSO series carries noncommercial terms.",
+    "groups": [
+      {
+        "origin": "halley",
+        "events": [
+          "Halley perihelion"
+        ],
+        "topic": "Comets",
+        "kind": "Historical table",
+        "clock": "Selected Gregorian perihelion dates"
+      },
+      {
+        "origin": "calendar",
+        "events": [
+          "Gregorian leap day (calendar rule)"
+        ],
+        "kind": "Calendar rule",
+        "clock": "Gregorian calendar dates"
+      },
+      {
+        "origin": "silso",
+        "events": [
+          "SILSO sunspot minimum",
+          "SILSO sunspot maximum"
+        ],
+        "topic": "Sun and magnetism",
+        "kind": "Observation",
+        "clock": "Entire month of the published smoothed cycle extremum"
+      },
+      {
+        "origin": "coops",
+        "events": [
+          "San Francisco daily tidal-range peak"
+        ],
+        "topic": "Oceans and weather",
+        "kind": "Observation",
+        "clock": "Local peaks in the daily high–low range by UTC day, January 2026"
+      }
+    ]
+  },
+  {
+    "file": "cloud-crust-samples.json",
+    "title": "Pacific crust sampling and beryllium signals",
+    "topic": "Climate",
+    "kind": "Reconstruction",
+    "coverage": "Selected VA13/2-237KD drill-hole slices from two profiles",
+    "clock": "Model kyr before present, fitted from published sample concentrations",
+    "source": "../guides/solar-galactic.html#testing-the-published-pacific-crust-slices",
+    "explorer": "deep-time.html#cloud-detectability",
+    "refresh": "scripts/refresh-cloud-crust.py",
+    "origins": [
+      "koll"
+    ],
+    "reuse": "Slice geometry and uncertainties adapted from Koll et al. (2025) under CC BY 4.0. Ages use CADENCE fits."
+  },
+  {
+    "file": "eclipses-five-millennia.tsv",
+    "title": "Five millennia of solar and lunar eclipses",
+    "topic": "Moon and eclipses",
+    "kind": "Ephemeris",
+    "coverage": "NASA solar and lunar eclipse catalogues, 2000 BCE to 3000 CE",
+    "clock": "Greatest eclipse in modeled Universal Time, converted to proleptic Gregorian calendar dates",
+    "source": "../guides/eclipse-geometry.html",
+    "explorer": "overlap.html?deep=1",
+    "archive": "deep",
+    "refresh": "scripts/refresh-deep-eclipses.py",
+    "origins": [
+      "eclipses"
+    ],
+    "reuse": "Selected and converted NASA catalog dates. Distinguish predicted UT from a historical observation."
+  },
+  {
+    "file": "galactic-potentials.json",
+    "title": "Sun crossing the Galactic disk",
+    "topic": "Stars and galaxies",
+    "kind": "Model",
+    "coverage": "0–550 Ma model trajectories and calculated events",
+    "clock": "Myr before the adopted present phase point",
+    "source": "../guides/galactic-cadences.html#published-potential-comparison",
+    "explorer": "galactic.html#published-potentials",
+    "refresh": "scripts/refresh-galactic-potentials.py",
+    "origins": [
+      "galpy"
+    ],
+    "reuse": "CADENCE simulations from two fixed potentials. Credit the model and frame providers."
+  },
+  {
+    "file": "galaxy-rotation.json",
+    "title": "Galaxy rotation curves",
+    "topic": "Stars and galaxies",
+    "kind": "Observation",
+    "coverage": "Selected measured galaxy rotation curves",
+    "clock": "Radius and speed; derived periods",
+    "source": "../guides/galactic-cadences.html",
+    "explorer": "galactic.html#galaxy-rotation",
+    "refresh": "scripts/refresh-galaxy-rotation.py",
+    "origins": [
+      "sparc"
+    ],
+    "reuse": "Three columns from three galaxies in the SPARC mass-model release. Check the table terms."
+  },
+  {
+    "file": "harbor-tides-2025.json",
+    "title": "Observed and predicted harbor tides",
+    "topic": "Oceans and weather",
+    "kind": "Mixed",
+    "coverage": "NOAA verified hourly heights and hourly tide predictions for Boston and San Francisco, 2025",
+    "clock": "UTC hours; heights in integer millimeters relative to local MLLW",
+    "source": "../guides/ocean-cadences.html#harbor-tides-and-the-moon",
+    "explorer": "tides.html#lag",
+    "refresh": "scripts/refresh-harbor-tides.py",
+    "origins": [
+      "coops"
+    ],
+    "reuse": "Converted NOAA CO-OPS heights and predictions to millimeters. Preserve station, datum, source and year."
+  },
+  {
+    "file": "local-group.json",
+    "title": "Milky Way and Andromeda scenarios",
+    "topic": "Stars and galaxies",
+    "kind": "Model",
+    "coverage": "Selected Local Group trajectories or scenarios",
+    "clock": "Model time relative to present",
+    "source": "../guides/galactic-cadences.html",
+    "explorer": "galactic.html#local-group",
+    "refresh": "scripts/refresh-local-group.py",
+    "origins": [
+      "sawala"
+    ],
+    "reuse": "Two sets of eight modeled separations sampled from calculations with the authors’ verified notebook."
+  },
+  {
+    "file": "m6-westward-months.tsv",
+    "title": "Strong westward months at M6, 228 m",
+    "topic": "Oceans and weather",
+    "kind": "Observation",
+    "coverage": "Strong westward monthly means at M6 nominal 228 m, 2018–2020",
+    "clock": "Inclusive calendar months with no source time zone specified",
+    "source": "../guides/ocean-cadences.html#m6-westward-flow-and-the-june-solstice",
+    "explorer": "overlap.html?ocean=m6",
+    "archive": "ocean",
+    "refresh": "scripts/refresh-ocean-m6.py",
+    "origins": [
+      "m6"
+    ],
+    "reuse": "Darelius et al. (2024), PANGAEA.964717, CC BY 4.0. OCEANIA monthly aggregation with a CADENCE westward-speed threshold."
+  },
+  {
+    "file": "modeled-events.tsv",
+    "title": "Planetary, lunar and seasonal dates",
+    "topic": "Planets",
+    "kind": "Ephemeris",
+    "coverage": "Planetary, lunar and seasonal events from 1900–2100",
+    "clock": "Proleptic Gregorian UTC dates",
+    "source": "../guides/planetary.html#modeled-event-archive",
+    "explorer": "overlap.html?modeled=1",
+    "archive": "modeled",
+    "refresh": "scripts/refresh-modeled-events.cjs",
+    "origins": [
+      "ae"
+    ],
+    "reuse": "CADENCE date calculations from the pinned Astronomy Engine version.",
+    "groups": [
+      {
+        "origin": "ae",
+        "events": [
+          "New Moon (ephemeris)",
+          "First Quarter (ephemeris)",
+          "Last Quarter (ephemeris)",
+          "Full Moon (ephemeris)",
+          "Moon perigee (ephemeris)",
+          "Moon apogee (ephemeris)",
+          "Moon ascending node (ephemeris)",
+          "Moon descending node (ephemeris)"
+        ],
+        "topic": "Moon and eclipses"
+      },
+      {
+        "origin": "ae",
+        "events": [
+          "Earth perihelion (ephemeris)",
+          "Earth aphelion (ephemeris)",
+          "March equinox (ephemeris)",
+          "June solstice (ephemeris)",
+          "September equinox (ephemeris)",
+          "December solstice (ephemeris)"
+        ],
+        "topic": "Earth and time"
+      }
+    ]
+  },
+  {
+    "file": "omni-sector-shifts.tsv",
+    "title": "Interplanetary magnetic sector shifts",
+    "topic": "Sun and magnetism",
+    "kind": "Observation",
+    "coverage": "Persistent daily IMF polarity transitions in 2023–2025",
+    "clock": "Adjacent UTC day pairs from hourly OMNI records",
+    "source": "../guides/solar-galactic.html#near-earth-magnetic-sector-shifts-in-2024",
+    "explorer": "overlap.html",
+    "archive": "default",
+    "refresh": "scripts/refresh-omni-sectors.py",
+    "origins": [
+      "spdf"
+    ],
+    "reuse": "CC0 hourly data from NASA SPDF and contributors, reduced to persistent daily polarity transitions."
+  },
+  {
+    "file": "saros-land.json",
+    "title": "Coastlines for the eclipse maps",
+    "topic": "Moon and eclipses",
+    "kind": "Map",
+    "coverage": "Simplified geographic land outlines",
+    "clock": "Static WGS84 longitude and latitude",
+    "source": "../guides/saros-map.html",
+    "explorer": "saros-map.html",
+    "refresh": "scripts/refresh-saros-map.py",
+    "origins": [
+      "natural-earth"
+    ],
+    "reuse": "Natural Earth public-domain land layer simplified for display."
+  },
+  {
+    "file": "saros-map.json",
+    "title": "Eclipse paths and Saros families",
+    "topic": "Moon and eclipses",
+    "kind": "Ephemeris",
+    "coverage": "Three selected solar Saros families",
+    "clock": "Catalog time and geographic longitude/latitude",
+    "source": "../guides/saros-map.html",
+    "explorer": "saros-map.html",
+    "refresh": "scripts/refresh-saros-map.py",
+    "origins": [
+      "eclipses"
+    ],
+    "reuse": "Selected central coordinates and paths from NASA Goddard. Preserve the eclipse credits."
+  },
+  {
+    "file": "sky-history.tsv",
+    "title": "Moon phases, seasons, planetary alignments and eclipses",
+    "topic": "Earth and time",
+    "kind": "Ephemeris",
+    "coverage": "USNO phases, seasons and apsides from 2001–2026, NASA eclipses from 2001–2100 and nine selected planetary dates from NAOJ in 2026.",
+    "clock": "USNO seasons in UTC, Moon phases and NASA greatest eclipses in Universal Time, NAOJ Japan times converted to UTC",
+    "source": "../guides/planetary.html",
+    "explorer": "overlap.html",
+    "archive": "default",
+    "refresh": "scripts/refresh-sky-history.py",
+    "origins": [
+      "usno",
+      "eclipses",
+      "naoj"
+    ],
+    "reuse": "Selected USNO and NASA dates plus © NAOJ planetary events from the Ephemeris Computation Office. Preserve the individual row sources.",
+    "groups": [
+      {
+        "origin": "usno",
+        "events": [
+          "New Moon",
+          "Full Moon",
+          "First Quarter",
+          "Last Quarter"
+        ],
+        "topic": "Moon and eclipses",
+        "clock": "USNO Moon phase dates in Universal Time"
+      },
+      {
+        "origin": "usno",
+        "events": [
+          "Earth perihelion",
+          "Earth aphelion",
+          "Equinox",
+          "Solstice"
+        ],
+        "clock": "USNO seasons and apsides in UTC"
+      },
+      {
+        "origin": "eclipses",
+        "events": [
+          "Lunar eclipse",
+          "Solar eclipse"
+        ],
+        "topic": "Moon and eclipses",
+        "clock": "NASA greatest-eclipse dates in Universal Time"
+      }
+    ]
+  },
+  {
+    "file": "solar-barycenter.json",
+    "title": "Sun’s monthly motion around the barycenter",
+    "topic": "Sun and magnetism",
+    "kind": "Ephemeris",
+    "coverage": "Sampled solar motion from JPL Horizons",
+    "clock": "Ephemeris time and source frame",
+    "source": "../guides/solar-galactic.html",
+    "explorer": "solar-motion.html",
+    "refresh": "scripts/refresh-solar-motion.py",
+    "origins": [
+      "jpl"
+    ],
+    "reuse": "NASA/JPL Horizons vectors reduced to the Sun’s monthly positions."
+  },
+  {
+    "file": "spin-poles.json",
+    "title": "Spin poles of eight planets",
+    "topic": "Planets",
+    "kind": "Model",
+    "coverage": "Selected planetary spin solutions",
+    "clock": "Source epochs and reference frames",
+    "source": "../guides/spin-poles.html",
+    "explorer": "spin-poles.html",
+    "refresh": "scripts/refresh-spin-poles.py",
+    "origins": [
+      "naif"
+    ],
+    "reuse": "IAU pole models extracted from NAIF’s pck00011.tpc into CADENCE JSON."
+  },
+  {
+    "file": "spratt-lisiecki-v2.tsv",
+    "title": "Late Pleistocene sea level",
+    "topic": "Climate",
+    "kind": "Reconstruction",
+    "coverage": "Sea-level stack version 2 with confidence limits",
+    "clock": "Thousands of years before 1950",
+    "source": "../guides/ice-ages.html",
+    "explorer": "compare.html#glacial-severity",
+    "download": "https://doi.pangaea.de/10.1594/PANGAEA.979830?format=textfile",
+    "origins": [
+      "pangaea-sea"
+    ],
+    "reuse": "Spratt & Lisiecki (2025), PANGAEA.979830, CC BY 3.0. Original tabular release with source metadata."
+  },
+  {
+    "file": "trappist-timings.json",
+    "title": "TRAPPIST-1 measured transit times",
+    "topic": "Stars and galaxies",
+    "kind": "Observation",
+    "coverage": "Published TRAPPIST-1 observed transit timings",
+    "clock": "Barycentric dynamical timing",
+    "source": "../guides/exoplanet-transits.html",
+    "explorer": "exoplanet-transits.html#measured-transits",
+    "refresh": "scripts/refresh-trappist-timings.py",
+    "origins": [
+      "ducrot"
+    ],
+    "reuse": "Selected epoch, midpoint and uncertainty columns. Added the published time offset to restore BJD TDB."
+  },
+  {
+    "file": "earth-history.json",
+    "title": "Earth history, glaciation and cloud encounters",
+    "topic": "Earth history",
+    "kind": "Published ages",
+    "coverage": "Selected published age estimates, episodes, chart ages and trajectory scenarios from the Last Glacial Maximum to the Hirnantian.",
+    "clock": "Million years ago (Ma) on each publication’s chronology",
+    "source": "../guides/deep-time.html",
+    "explorer": "deep-time.html",
+    "ages": true,
+    "curated": "Selected source ages in web/data/earth-history.json. Retain the original study, bounds and evidence type.",
+    "origins": [
+      "renne",
+      "schoene",
+      "burgess",
+      "hutchinson",
+      "opher",
+      "wallner",
+      "haug",
+      "clarkMpt",
+      "vannier",
+      "ics",
+      "clarkLgm"
+    ],
+    "reuse": "The intervals describe different quantities. Review the relevant publication for each entry. No chart or article figures are included."
+  },
+  {
+    "file": "orbital-ages.json",
+    "title": "Orbital events, sunlight and marine isotopes",
+    "topic": "Glaciation",
+    "kind": "Calculated ages",
+    "coverage": "Orbital and isotope features and five calculations of sunlight at 65° N over two million years. Bounds retain the native sampling intervals.",
+    "clock": "Ma before 1950 CE. La2004 ages from J2000 are reduced by 50 years.",
+    "source": "../guides/deep-time.html#orbital-features",
+    "explorer": "deep-time.html",
+    "ages": true,
+    "refresh": "scripts/refresh-orbital-ages.py",
+    "origins": [
+      "la04",
+      "lr04"
+    ],
+    "reuse": "Derived from the packaged orbital solution and benthic isotope stack. Credit both when comparing them and preserve the LR04 attribution license."
+  },
+  {
+    "file": "lr04-untuned.json",
+    "title": "LR04 features on a sedimentation chronology",
+    "topic": "Glaciation",
+    "kind": "Alternate chronology",
+    "coverage": "The same 48 isotope highs and 50 lows selected on the original two-million-year age scale.",
+    "clock": "Alternative LR04 ages in Ma before 1950 CE, derived by matching the original rows in Lisiecki (2010).",
+    "source": "../guides/deep-time.html#changing-the-chronology",
+    "explorer": "deep-time.html?example=cycles&chronology=untuned",
+    "ages": true,
+    "refresh": "scripts/lr04_untuned.py",
+    "origins": [
+      "lr04Untuned"
+    ],
+    "reuse": "The original isotope measurements remain unchanged. The second chronology uses a separate conversion table. Credit the LR04 stack and age-model publication."
+  },
+  {
+    "file": "cave-ages.json",
+    "title": "Chinese caves and Devils Hole 2 isotope features",
+    "topic": "Cave climate",
+    "kind": "Regional climate proxies",
+    "coverage": "52 highs and lows in the Chinese monsoon composite and 28 Nevada features, each Nevada feature supplied with two types of bounds.",
+    "clock": "Ma before 1950 CE. U–Th and U-series chronologies. Bounds distinguish neighboring samples from the reported age uncertainty.",
+    "source": "../guides/deep-time.html#cave-records",
+    "explorer": "deep-time.html?example=caves",
+    "ages": true,
+    "refresh": "scripts/cave_ages.py",
+    "origins": [
+      "cheng2016",
+      "wendt2025"
+    ],
+    "reuse": "Credit both NOAA/WDS studies and the original publications. Keep the two age conventions separate. Check rights for the Devils Hole 2 data before redistribution."
+  },
+  {
+    "file": "glacial-onsets.json",
+    "title": "North Atlantic glacial termination onsets and joint age histories",
+    "topic": "Glaciation",
+    "kind": "Published onset limits",
+    "coverage": "Six full glacial terminations and a nine-event alternative including three starred events, 17.5 to 629.4 ka. Each has 1,000 age estimates at fixed composite depths.",
+    "clock": "Table 1 ages in ka, interpreted relative to 1950 CE. Each model shares an age-depth history across events. Calendar year resolution is computational.",
+    "source": "../guides/deep-time.html#glacial-termination-onsets",
+    "explorer": "deep-time.html?example=terminations",
+    "ages": true,
+    "refresh": "scripts/glacial_ages.py",
+    "origins": [
+      "hobart2023"
+    ],
+    "reuse": "Retain credit to Hobart and coauthors and to the Zenodo data release under CC BY 4.0. Document the interpolation and rounding. The six events within the expanded selection are repeated."
+  },
+  {
+    "file": "halley-passes.json",
+    "title": "Halley and the Hipparcos stars",
+    "topic": "Occultations",
+    "kind": "Calculated closest approaches",
+    "coverage": "47 track minima within 150,000 km in projection, 4 to 14 April 1986. One Australian site, 1,756 Hipparcos entries at V ≤ 10.",
+    "clock": "UTC at closest approach. JPL Horizons 1P/Halley solution 75, five-minute astrometric samples interpolated with moving stars from J1991.25, retrieved 2026-12-29.",
+    "source": "../guides/disk-events.html#q228",
+    "explorer": "disk-events.html#comet",
+    "refresh": "scripts/halley-encounters.py",
+    "origins": [
+      "jpl",
+      "hip1997"
+    ],
+    "reuse": "Derived track minima, HIP identifiers and V magnitudes. Retain ESA, CDS VizieR and JPL credits. Confirm redistribution terms for this selection."
+  },
+  {
+    "file": "gulf-approaches.json",
+    "title": "Jupiter with Venus and Mercury over the Persian Gulf",
+    "topic": "Planetary conjunctions",
+    "kind": "DE441 apparent directions",
+    "coverage": "Three eight-day windows centered on geocentric minima below 10° in 4 BCE (Venus) and 2 BCE (Mercury). Earth observer with selectable latitude, longitude and ΔT.",
+    "clock": "TT Julian dates, astronomical years −3 and −1. Skyfield 1.55, solar light deflection, JPL DE441 barycenters, equator and equinox of date. Compressed with degree 12 Chebyshev polynomials.",
+    "source": "../guides/return-search.html#q281",
+    "explorer": "return-search.html#gulf",
+    "refresh": "scripts/refresh-gulf.py",
+    "origins": [
+      "jpl"
+    ],
+    "reuse": "Credit NASA/JPL SSD, Park et al. (2021), DE441 and Skyfield. Calculated from a local DE441 excerpt on 2026-12-29. No ephemeris kernel is distributed."
+  },
+  {
+    "file": "earth-rotation.json",
+    "title": "Daily rotation of Earth",
+    "topic": "Earth orientation",
+    "kind": "IERS C04 measurements",
+    "coverage": "23,709 daily samples from 1962-01-01 to 2026-11-29 inclusive. Length of day, UT1 minus UTC and formal errors. No gaps in this snapshot.",
+    "clock": "00:00 UTC. Signed differences in units of 0.1 microsecond, one row per calendar date.",
+    "source": "../guides/clock-lab.html#q233",
+    "explorer": "clock-lab.html#rotation",
+    "refresh": "scripts/refresh-rotation.py",
+    "origins": [
+      "iersc04"
+    ],
+    "reuse": "Credit IERS Earth Orientation Centre, Paris Observatory. Four columns of the 20u24 C04 0h file were repacked on 2026-12-29. Check redistribution terms before release."
+  },
+  {
+    "file": "tcrb.json",
+    "title": "T Coronae Borealis in TESS Sector 51",
+    "topic": "Variable stars",
+    "kind": "Relative photometry",
+    "coverage": "7,644 of 17,707 two-minute samples in 2022. TIC 462607643. Quality flag zero, finite time, positive finite corrected flux.",
+    "clock": "Barycentric TDB days relative to JD 2457000. Magnitudes relative to the median retained PDCSAP flux.",
+    "source": "../guides/signal-lab.html#q209",
+    "explorer": "signal-lab.html#star",
+    "refresh": "scripts/refresh-tcrb.py",
+    "origins": [
+      "tess51"
+    ],
+    "reuse": "NASA TESS mission, SPOC at NASA Ames. Data obtained from MAST at STScI. Credit TESS and the archive in reuse. Converted to relative magnitude, times and values rounded."
+  },
+  {
+    "file": "giant-disks.json",
+    "title": "Jupiter and Saturn globe overlap checks",
+    "topic": "Planetary conjunctions",
+    "kind": "Apparent directions from DE441",
+    "coverage": "Geocentric minima below 5° during 7500–7599 TT. Two twelve-hour windows centered on model overlaps in 7541, one offset every five minutes.",
+    "clock": "Proleptic Gregorian labels in TT. Apparent J2000 east and north offsets of system barycenters. Fixed polar and equatorial angular radii at each minimum. No rings.",
+    "source": "../guides/disk-events.html#q216",
+    "explorer": "disk-events.html#giants",
+    "refresh": "scripts/giant-disks.py",
+    "origins": [
+      "jpl"
+    ],
+    "reuse": "Calculated with Skyfield from NASA/JPL SSD DE441 and NASA planetary fact sheets. Credit Park et al. (2021) and Skyfield. No ephemeris file included."
+  },
+  {
+    "file": "galway-highs.json",
+    "title": "Testing a single tide clock at Galway Port",
+    "topic": "Ocean tides",
+    "kind": "Sampled high waters",
+    "coverage": "January 2009 to January 2024, Galway Port. Highs extracted using three windows from 1,329,468 quality-flag 1 observations. January 2009 supplies 56 possible reference highs.",
+    "clock": "UTC minutes since 1970-01-01. Observations sampled at 5 or 6 minutes. Windows crossing breaks over 7 minutes excluded.",
+    "source": "../guides/tidal-motion.html#q229",
+    "explorer": "tidal-motion.html#galway",
+    "refresh": "scripts/galway-highs.py",
+    "origins": [
+      "irishgauges"
+    ],
+    "reuse": "Marine Institute Ireland, Irish National Tide Gauge Network (CC BY 4.0). Selected Galway Port QC 1 observations. Derived times of sampled local maxima only, calculated 2026-12-29."
+  }
 ]

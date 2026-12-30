@@ -4,7 +4,7 @@ Precession changes an orientation. To identify a cadence, ask which direction mo
 
 | Motion | What to track | Timescale and coverage |
 |---|---|---|
-| Earth's orbital-plane precession, also called precession of the ecliptic | Orbital normal or ascending-node longitude relative to a declared fixed plane | Multiple secular terms. A prominent nodal band is near 70 kyr in one published analysis. The orbital-pole explorer shows La2010a in the invariant frame. |
+| Earth's orbital-plane precession, also called precession of the ecliptic | Orbital normal or ascending-node longitude relative to a declared fixed plane | Multiple secular terms. A prominent nodal band is near 70 kyr in one published analysis. [Orbital pole](../pole.html) shows La2010a in the invariant frame. |
 | Earth's forced nutation | Periodic celestial-pole displacement about the mean precession path | The leading term follows the 18.6-year lunar nodal cycle. The lunar app shows the moving nodes; Earth's pole response awaits a separate trace. |
 | Lunar apsidal precession | Rotation of the Moon's perigee direction about Earth | About 8.85 years. The lunar guide covers it; the lunar app currently animates the nodes. |
 | Lunar spin-axis precession | Lunar spin pole about the ecliptic normal, coupled to the orbit pole in the Moon's Cassini state | About 18.6 years, sharing the nodal period. This moves a different axis and can be drawn in the lunar explorer. |
@@ -131,7 +131,7 @@ For a comparison across all six choices, rank each shift under each phase and to
 | Cadence | Observable to add | First comparison |
 | --- | --- | --- |
 | Tidal changes in Earth’s rotation rate | [Measured length-of-day spectrum](../pole.html#length-of-day) | Recover the fortnightly and monthly terms from one daily file. A tide-corrected comparison would require the IERS zonal tide model. [IERS C04](https://hpiers.obspm.fr/eop-pc/products/combined/C04.html) · [IERS tidal rotation conventions](https://iers-conventions.obspm.fr/content/chapter8/icc8.pdf) |
-| Lunar libration | [Libration longitude and latitude](../libration.html), with characteristic periods of about 27.55 and 27.12 days | Compare the exposed lunar edges at modeled Full Moons. [NASA longitude visualization](https://science.nasa.gov/svs/moon-essentials-libration-in-longitude/) · [NASA latitude visualization](https://science.nasa.gov/svs/moon-essentials-libration-in-latitude/) |
+| Lunar libration | [Libration longitude and latitude](../libration.html), with characteristic periods of about 27.55 and 27.21 days | Compare the exposed lunar edges at modeled Full Moons. [NASA longitude visualization](https://science.nasa.gov/svs/moon-essentials-libration-in-longitude/) · [NASA latitude visualization](https://science.nasa.gov/svs/moon-essentials-libration-in-latitude/) |
 | Free core nutation | Celestial pole offsets relative to the conventional precession–nutation model | Compare the celestial-frame signal with the terrestrial-frame Chandler spectrum. [IERS Earth orientation conventions](https://iers-conventions.obspm.fr/content/chapter5/icc5.pdf) |
 
 ## Measuring length of day

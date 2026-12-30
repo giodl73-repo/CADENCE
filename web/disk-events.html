@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CADENCE | What crossed the disk?</title>
+<link rel="stylesheet" href="style.css">
+<header><a href="index.html">CADENCE</a><nav><a href="eclipse-records.html">Eclipse records</a><a href="guides/disk-events.html">Methods and sources</a><a href="guides/">All guides</a></nav></header>
+<main class="observatory">
+<h1>What crossed the disk?</h1>
+<p>A transit puts a smaller object in front. An occultation hides something behind it. Compare contacts, misses and visibility at a site. Year ranges include both endpoints and select events by peak. Times use the proleptic Gregorian calendar and a UT approximation.</p>
+<p><a href="#overlap">Simultaneous events</a> · <a href="#solar">Behind the Sun</a> · <a href="#star">Aldebaran</a> · <a href="#comet">Halley’s track</a> · <a href="#energy">Energy and parallax</a> · <a href="#giants">Jupiter and Saturn</a></p>
+<section id="overlap" class="comparison">
+<h2>Mercury transit during solar totality</h2>
+<p>Compare the span of a Mercury transit anywhere on Earth with the span of totality anywhere on Earth, including the total part of a hybrid eclipse. A shared interval would trigger a second test at your chosen location.</p>
+<form id="overlap-form" aria-controls="overlap-results">
+<div class="quick-grid">
+<label>First year <input name="crossFrom" type="number" value="1701" min="1601" max="2300" step="1" required></label>
+<label>Last year <input name="crossTo" type="number" value="1800" min="1601" max="2300" step="1" required></label>
+<label>Latitude (° north) <input name="crossLat" type="number" value="51.48" min="-89.99" max="89.99" step="any" required></label>
+<label>Longitude (° east) <input name="crossLon" type="number" value="0" min="-180" max="180" step="any" required></label>
+</div>
+<button>Intersect the intervals</button> <span role="status">Loading…</span>
+</form>
+<div id="overlap-results" hidden>
+<p id="overlap-summary"></p>
+<div class="table-scroll result-rows reader-results" tabindex="0" aria-label="Calculation results"><table><thead><tr><th>Transit start UT</th><th>Transit end UT</th><th>Nearest total phase UT</th><th>Gap (days)</th><th>Overlap (min)</th><th>At site (min)</th></tr></thead><tbody id="crossings"></tbody></table></div>
+<a id="overlap-csv" download>Save the interval pairs</a> <a id="cross-tsv" download>Transit and nearest eclipse TSV for Find overlaps</a>
+</div>
+<p>Rows start with the shortest gap. An empty search applies only to these years. <a href="?crossFrom=1601&amp;crossTo=2300#overlap">Search all seven centuries</a>. The long search can take several seconds.</p>
+<p><a href="guides/disk-events.html#q242">When did a Mercury transit last overlap a total solar eclipse?</a></p>
+</section>
+<section id="solar" class="comparison">
+<h2>When the Sun hides a planet</h2>
+<p>Search far-side conjunctions from Earth’s center. A partial event covers only part of the disk. A full event includes a time when the whole planet is hidden. The calculation treats each planet as a sphere without rings.</p>
+<form id="solar-form" aria-controls="solar-results">
+<div class="quick-grid">
+<label>Planet <select name="hidePlanet"><option>All</option><option>Mercury</option><option>Venus</option><option>Mars</option><option>Jupiter</option><option>Saturn</option><option>Uranus</option><option>Neptune</option></select></label>
+<label>First year <input name="hideFrom" type="number" value="2020" min="1601" max="2300" step="1" required></label>
+<label>Last year <input name="hideTo" type="number" value="2035" min="1601" max="2300" step="1" required></label>
+</div>
+<button>Find solar occultations</button> <span role="status">Loading…</span>
+</form>
+<div id="solar-results" hidden>
+<p id="solar-summary"></p>
+<div class="table-scroll result-rows reader-results" tabindex="0" aria-label="Calculation results"><table><thead><tr><th>Body</th><th>Coverage</th><th>First overlap UT</th><th>Fully hidden UT</th><th>Last overlap UT</th><th>Deepest margin (″)</th></tr></thead><tbody id="hidden-disks"></tbody></table></div>
+<a id="hide-csv" download>Save contacts and angular sizes</a> <a id="solar-tsv" download>Solar contacts TSV for Find overlaps</a>
+<h3>Closest approach per body</h3><div class="table-scroll result-rows reader-results" tabindex="0" aria-label="Calculation results"><table><thead><tr><th>Body</th><th>Closest UT</th><th>Center distance (′)</th><th>Limb gap (″)</th></tr></thead><tbody id="nearest-disks"></tbody></table></div>
+</div>
+<p>Negative limb gap means overlap. Near zero, compare with an independent high-precision ephemeris. These are geometric calculations only.</p>
+<p><a href="guides/disk-events.html#q290">When does the Sun hide a planet from Earth, and where can I find a list of such events?</a></p>
+</section>
+<section id="star" class="comparison">
+<h2>Did a planet cover Aldebaran?</h2>
+<p>Move HIP 21421 from its catalog epoch, then compare it with the apparent disk of each planet. Surface parallax is included even below the horizon. Positive limb gaps are misses.</p>
+<form id="star-form" aria-controls="star-results">
+<div class="quick-grid">
+<label>Latitude (° north) <input name="starLat" type="number" value="51.48" min="-89.99" max="89.99" step="any" required></label>
+<label>Longitude (° east) <input name="starLon" type="number" value="0" min="-180" max="180" step="any" required></label>
+<label>Planet <select name="starPlanet"><option>All</option><option>Mercury</option><option>Venus</option><option>Mars</option><option>Jupiter</option><option>Saturn</option><option>Uranus</option><option>Neptune</option></select></label>
+<label>First year <input name="starFrom" type="number" value="2000" min="1601" max="2300" step="1" required></label>
+<label>Last year <input name="starTo" type="number" value="2030" min="1601" max="2300" step="1" required></label>
+</div>
+<button>Find closest passes</button> <span role="status">Loading…</span>
+</form>
+<div id="star-results" hidden>
+<p id="star-summary"></p>
+<div class="table-scroll result-rows reader-results" tabindex="0" aria-label="Calculation results"><table><thead><tr><th>Planet</th><th>Closest UT</th><th>Site gap (″)</th><th>Earth-center gap at same time (″)</th><th>Planet altitude</th><th>Sun altitude</th></tr></thead><tbody id="star-gaps"></tbody></table></div>
+<a id="star-csv" download>Save nearest passes</a>
+</div>
+<p>One result per planet. Use the full <a href="?starFrom=1601&amp;starTo=2300#star">1601–2300 Greenwich search</a> for the longer check. A different site may change both the gap and the time.</p>
+<p><a href="guides/disk-events.html#q248">Which planet last covered Aldebaran as seen from Earth, excluding the Moon?</a></p>
+</section>
+<section id="comet" class="comparison">
+<h2>Halley through a field of stars</h2>
+<p>Follow Halley over ten days in April 1986 from 31.27° S, 149.07° E at 1,100 m in Australia. Vary the radius of the solid nucleus and the much larger region of gas and dust. The altitude tests apply at closest approach.</p>
+<form id="comet-form" aria-controls="comet-results">
+<div class="quick-grid">
+<label>Nucleus radius (km) <input name="nucleus" type="number" value="6" min="1" max="12" step="any" required></label>
+<label>Coma radius (km) <input name="coma" type="number" value="60000" min="100" max="150000" step="any" required></label>
+<label>Faintest V magnitude <input name="mag" type="number" value="10" min="0" max="10" step="any" required></label>
+<label>Minimum chord time (s) <input name="seconds" type="number" value="0" min="0" max="12000" step="any" required></label>
+<label>Comet altitude at least (°) <input name="cometAlt" type="number" value="10" min="-90" max="90" step="any" required></label>
+<label>Sun below horizon by (°) <input name="sunBelow" type="number" value="12" min="-90" max="90" step="any" required></label>
+</div>
+<button>Count track crossings</button> <span role="status">Loading…</span>
+</form>
+<div id="comet-results" hidden>
+<p id="comet-summary"></p>
+<canvas id="halley" width="1000" height="325" aria-label="Projected miss distance in kilometres for filtered stars over ten UTC days, with the chosen coma boundary"></canvas>
+<p>Each point marks a star’s closest approach. The gold line is the trial coma radius. Passing inside it gives no guarantee of visible dimming. The nucleus is too small to resolve on this scale.</p>
+<div class="table-scroll result-rows reader-results" tabindex="0" aria-label="Calculation results"><table><thead><tr><th>Brightness</th><th>Selected passes</th><th>Nucleus crossings</th><th>Coma crossings</th></tr></thead><tbody id="comet-count"></tbody></table></div>
+<h3>Closest approaches after magnitude and sky cuts</h3>
+<div class="table-scroll result-rows reader-results" tabindex="0" aria-label="Calculation results"><table><thead><tr><th>HIP</th><th>V</th><th>Closest UTC</th><th>Miss (km)</th><th>Nucleus (s)</th><th>Coma (s)</th><th>Altitude / Sun (°)</th></tr></thead><tbody id="comet-rows"></tbody></table></div>
+<a id="comet-csv" download>Save the filtered encounters</a> <a id="coma-tsv" download>Coma chords TSV for Find overlaps</a>
+</div>
+<p>JPL Horizons and ESA Hipparcos via VizieR. Incomplete at faint magnitudes. Durations use constant speed through an assumed circular boundary. <a href="?cometAlt=-90&amp;sunBelow=-90#comet">Ignore sky cuts</a>.</p>
+<p><a href="guides/disk-events.html#q228">How often could an observer see a comet such as Halley cover a star in a dense Milky Way field?</a></p>
+</section>
+<section id="energy" class="comparison">
+<h2>Move the chord through the center</h2>
+<p>What if Venus or Mercury had crossed straight through the center of a uniform Sun? Freeze the angular sizes and relative speed at the peaks of their 2012 and 2016 transits. Compare a collecting area perpendicular to sunlight and two sites separated along the track.</p>
+<form id="energy-form" aria-controls="energy-results">
+<div class="quick-grid">
+<label>Collecting area (m²) <input name="area" type="number" value="1" min="0.001" max="1000000000000000" step="any" required></label>
+<label>Projected baseline (km) <input name="baseline" type="number" value="10000" min="0" max="12742" step="any" required></label>
+</div>
+<button>Integrate both transits</button> <span role="status">Loading…</span>
+</form>
+<div id="energy-results" hidden>
+<p id="energy-summary"></p>
+<canvas id="blocked" width="1000" height="325" aria-label="Parts per million of incoming solar power blocked over a hypothetical central passage"></canvas>
+<p>Teal is Venus, gold is Mercury. The curved ends include partial phases. Lost seconds express the missing energy in seconds of unobstructed sunlight.</p>
+<div class="table-scroll result-rows reader-results" tabindex="0" aria-label="Calculation results"><table><thead><tr><th>Planet</th><th>Duration (h)</th><th>Lost seconds</th><th>Collector (J)</th><th>Earth cross section (J)</th><th>Shift (″)</th><th>Time shift (s)</th></tr></thead><tbody id="integrals"></tbody></table></div>
+</div>
+<p><a href="guides/disk-events.html#q231">How much solar energy would Earth miss during a central transit of Venus?</a> · <a href="guides/disk-events.html#q258">Why did observers use rare Venus transits to measure the Solar System when Mercury transits more often?</a></p>
+</section>
+<section id="giants" class="comparison">
+<h2>Jupiter in front of Saturn in 7541</h2>
+<p>Compare ten close approaches in a century and follow two crossings in five-minute steps. JPL DE441 provides system barycenters for this distant era. The apparent globes use the inner and outer bounds of the planets’ shapes. Rings and moons are omitted.</p>
+<form id="giants-form" aria-controls="giants-results">
+<div class="quick-grid">
+<label>Near approach (TT) <select name="passage"><option value="February">17 February 7541</option><option value="June">18 June 7541</option></select></label>
+</div>
+<button>Load the encounter</button> <span role="status">Loading…</span>
+</form>
+<div id="giants-results" hidden>
+<p id="giants-summary"></p>
+<div class="controls"><label for="giant-step">Minutes from closest approach</label><input type="range" id="giant-step" min="-360" max="360" step="5" value="0"><button type="button" id="giant-step-play">Play</button></div><p id="giant-state"></p><canvas id="silhouettes" width="1000" height="325" aria-label="Saturn passing behind Jupiter, showing inner and outer apparent radii relative to Jupiter’s center"></canvas><p id="giant-limits"></p><div class="table-scroll result-rows reader-results" tabindex="0" aria-label="Calculation results"><table><thead><tr><th>Closest approach (TT)</th><th>Centers (″)</th><th>Outer radii sum (″)</th><th>Model result</th></tr></thead><tbody id="cell-giants"></tbody></table></div><p><a id="giants-table" download>Save century search</a> · <a id="giants-csv" download>Save apparent track</a></p>
+</div>
+<p>North is up, east is left. Solid circles show polar radii. The faint edges extend to equatorial radii. The time is terrestrial time, independent of how much Earth will have turned. This calculation cannot assign a local viewing time thousands of years ahead.</p>
+<p><a href="guides/disk-events.html#q216">Will Jupiter hide Saturn twice in 7541, and how often could such double events occur?</a></p>
+</section>
+</main>
+<script src="vendor/astronomy-engine-2.1.19.js"></script>
+<script type="module" src="disk-events.js"></script>
+</html>

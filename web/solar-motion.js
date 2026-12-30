@@ -1,3 +1,4 @@
+import { sunspotIntervals } from "./history-model.js";
 const get = id => document.getElementById(id);
 const month = get("solar-month");
 const play = get("solar-play");
@@ -63,6 +64,9 @@ try {
     get("solar-extrema").textContent = "Latest catalogued sunspot extrema through this sample month · minimum " + latest("minimum") + " · maximum " + latest("maximum") + ".";
   }
   get("solar-magnetic").textContent = "Sunspot activity varies over roughly 11 years. The Hale magnetic cycle spans roughly two sunspot cycles. Barycentric position and sunspot extrema are independent inputs to this comparison.";
+  const cycles = sunspotIntervals(extrema);
+  get("solar-cycles").textContent = "SILSO · " + cycles.count + " intervals between minima range from " +
+    cycles.low.toFixed(2) + " to " + cycles.high.toFixed(2) + " years, with a mean of " + cycles.mean.toFixed(2) + " years.";
   month.addEventListener("input", render);
   let timer;
   play.addEventListener("click", () => {

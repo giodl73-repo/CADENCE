@@ -7,6 +7,7 @@
 <header><a href="index.html">CADENCE</a><nav><a href="eclipse-geometry.html">Eclipse geometry</a><a href="taurids.html">Taurid cadences</a><a href="guides/observing-cadences.html">Methods and sources</a></nav></header>
 <main>
 <h1>Observing cadences</h1>
+<p><a href="#parent">Why don’t both orbital crossings produce a shower?</a></p>
 <p>Choose a site and compare when eclipses return there and when annual meteor showers meet a dark, moonless sky.</p>
 <section>
 <h2>Observing site</h2>
@@ -43,7 +44,22 @@
 <p><a id="observe-meteor-overlap">Compare this maximum with New Moon dates</a></p>
 <p>The peak is the crossing of a fixed solar longitude. Actual shower activity varies. The dark-sky check uses the geometric horizon and excludes weather and light pollution.</p>
 </section>
+<section class="comparison" id="parent">
+<h2>Where does a parent orbit cross Earth’s plane?</h2>
+<p>Choose an object and compare its two nodes with a reference circle of radius 1 AU. Leave the rotation at 0° for the published elements. Change it for a geometric experiment that rotates the ellipse within its own plane.</p>
+<form id="parent-form" class="controls" aria-controls="parent-results">
+<label>Parent body <select name="parent" required><option value="phaethon">3200 Phaethon · Geminids</option><option value="swift">109P/Swift–Tuttle · Perseids</option><option value="halley">1P/Halley · two showers</option></select></label>
+<label>Rotate perihelion (°) <input name="turn" type="number" min="-180" max="180" step="any" value="0" required></label>
+<button>Compare nodes</button> <span role="status">Loading the Rust model…</span>
+</form>
+<div id="parent-results" hidden>
+<p id="orbit-reference" role="status"></p>
+<div class="table-scroll"><table><thead><tr><th>Node</th><th>Ecliptic longitude</th><th>Heliocentric radius (AU)</th><th>Radius minus 1 AU</th></tr></thead><tbody id="node-rows"></tbody></table></div>
+</div>
+<p>The particles forming a shower have their own orbits. These parent-body snapshots neither simulate a stream nor predict Earth encounters. <a href="guides/sky-history.html#q96">Sources and geometry</a> · <a href="guides/sky-history.html#q95">Where the Perseids come from</a></p>
+</section>
 </main>
+<script type="module" src="meteor-nodes.js"></script>
 <script src="vendor/astronomy-engine-2.1.19.js"></script>
 <script type="module" src="observing-cadences.js"></script>
 </html>

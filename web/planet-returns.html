@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CADENCE | Planetary returns</title>
+<link rel="stylesheet" href="style.css">
+<header><a href="index.html">CADENCE</a><nav><a href="night-sky.html">Local sky</a><a href="conjunctions.html">Sky conjunctions</a><a href="guides/planet-questions.html">Methods and sources</a><a href="guides/">All guides</a></nav></header>
+<main>
+<h1>Planetary returns</h1>
+<p>Count <a href="#regulus">meetings with Regulus</a>, compare <a href="#mars">Mars at opposition and peak brightness</a>, or track <a href="#venus">Venus moving backward</a> and <a href="#mercury">Mercury’s changing intervals</a>.</p>
+<section id="regulus">
+<h2>Venus, Jupiter and Regulus</h2>
+<p>Each pair must fit inside the same angular limit at the same time. Count one event per continuous run of qualifying hourly samples. Year −1 means 2 BCE, and year 0 means 1 BCE.</p>
+<form id="regulus-form" aria-controls="regulus-results">
+<div class="quick-grid">
+<label>First year <input name="first" type="number" min="-1" max="2015" value="16" required></label>
+<label>Last year <input name="last" type="number" min="-1" max="2015" value="2015" required></label>
+<label>Widest pair (°) <select name="limit"><option>1</option><option>3</option><option>5</option><option>5.5</option><option selected>10</option></select></label>
+<label>Minimum Sun separation (°) <input name="elongation" type="number" min="0" max="180" value="0" step="any" required></label>
+</div>
+<button>Count encounters</button> <span role="status">Loading DE441 results…</span>
+</form>
+<div id="regulus-results" hidden>
+<p id="regulus-count" role="status"></p>
+<p>Dates refer to the sample with the smallest widest pair. The Sun filter uses the nearest of the three objects to the Sun at that sample. These geocentric angles describe geometry. A visibility test also needs a location and sky conditions.</p>
+<div class="table-scroll" style="max-height:24rem" tabindex="0" aria-label="Encounter results">
+<table><thead><tr><th>Best sample (TDB)</th><th>First to last sample</th><th>Jupiter–Regulus</th><th>Venus–Regulus</th><th>Venus–Jupiter</th><th>Nearest to Sun</th></tr></thead><tbody id="regulus-rows"></tbody></table>
+</div>
+</div>
+<p><a href="guides/planet-questions.html#q63">Reproduce the two-millennium search</a> · <a href="data/regulus-windows.json" download>Download all hourly window summaries</a></p>
+</section>
+<section class="comparison">
+<h2>Compare the next planetary returns</h2>
+<form id="return-form" aria-controls="return-results">
+<div class="controls"><label>Start year <input name="year" type="number" min="1900" max="2097" value="2018" required></label><button>Calculate encounters</button><span role="status"></span></div>
+</form>
+<p>Times below use modeled UT from Astronomy Engine 2.1.19. Opposition and inferior conjunction follow the atlas convention of equal heliocentric longitude.</p>
+</section>
+<div id="return-results" hidden>
+<section id="mars" class="comparison">
+<h2>Mars near opposition</h2>
+<p id="mars-status"></p>
+<div class="table-scroll"><table><thead><tr><th>Criterion</th><th>Modeled UT</th><th>Magnitude</th><th>Earth distance (AU)</th><th>Sun distance (AU)</th><th>Phase angle</th></tr></thead><tbody id="mars-rows"></tbody></table></div>
+<p>The search samples brightness and Earth distance every hour within 60 days of opposition. Smaller magnitudes mean brighter objects. The nearest perihelion can fall outside this interval.</p>
+</section>
+<div class="panels">
+<section id="venus">
+<h2>Venus across the sky</h2>
+<canvas width="560" height="340" id="venus-chart" aria-label="Ecliptic latitude versus relative longitude of Venus during the 120 days around inferior conjunction"></canvas>
+<p class="timeline-key"><span>Eastward</span><span class="lunar-gold">Westward</span></p>
+<div class="controls"><label for="venus-day">Day</label><input id="venus-day" type="range" min="0" max="120" value="60"></div>
+<p id="venus-position" role="status"></p>
+<p id="venus-reversal"></p>
+</section>
+<section id="mercury">
+<h2>Mercury between inferior conjunctions</h2>
+<p id="mercury-status"></p>
+<div class="table-scroll"><table><thead><tr><th>From (UT)</th><th>Through (UT)</th><th>Days</th></tr></thead><tbody id="mercury-rows"></tbody></table></div>
+</section>
+</div>
+</div>
+</main>
+<script src="vendor/astronomy-engine-2.1.19.js"></script>
+<script type="module" src="planet-returns.js"></script>
+</html>

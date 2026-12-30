@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CADENCE | Ice ages and dating</title>
+<link rel="stylesheet" href="style.css">
+<header><a href="index.html">CADENCE</a><nav><a href="compare.html">Ice-age record</a><a href="guides/climate-questions.html">Methods and sources</a><a href="guides/">All guides</a></nav></header>
+<main>
+<h1>Ice ages and dating</h1>
+<p>Change the orbit to see <a href="#sunlight">what happens to sunlight</a>. Then ask if <a href="#dates">two dated events really overlap</a>. For the longer record, <a href="compare.html">compare reconstructed sea level with orbital phases</a>.</p>
+<section id="sunlight">
+<h2>What changes when perihelion moves?</h2>
+<p>Choose a latitude, tilt and orbit. Compare the same orbit with perihelion half a turn away. Perihelion at solar longitude 90° means closest to the Sun at the June solstice, 270° at the December solstice.</p>
+<form id="flux" aria-controls="flux-results">
+<div class="quick-grid">
+<label>Latitude (° north) <input type="number" step="any" min="-90" max="90" value="65" name="latitude" required></label>
+<label>Axial tilt (°) <input type="number" step="any" min="0" max="45" value="23.44" name="tilt" required></label>
+<label>Eccentricity <input type="number" step="any" min="0" max="0.07" value="0.0167" name="eccentricity" required></label>
+<label>Solar longitude at perihelion (°) <input type="number" step="any" min="0" max="360" value="283" name="perihelion" required></label>
+</div>
+<button>Compare sunlight</button> <span role="status">Loading the Rust model…</span>
+</form>
+<div id="flux-results" hidden>
+<p id="flux-count" role="status"></p>
+<canvas id="flux-chart" width="900" height="320" aria-label="Daily mean irradiance for the selected and opposite perihelion, plotted by solar longitude starting at the March equinox"></canvas>
+<p class="timeline-key"><span>Selected orbit</span> <span class="lunar-gold">Opposite perihelion</span></p>
+<p>The horizontal axis follows solar longitude. Equal distances on it can correspond to different numbers of days. The table compares daily mean sunlight in W/m² and energy over the March to September half of the orbit in MJ/m².</p>
+<div class="table-scroll">
+<table><thead><tr><th>Change</th><th>Tilt</th><th>March</th><th>June</th><th>September</th><th>December</th><th>March–September energy</th></tr></thead><tbody id="flux-rows"></tbody></table>
+</div></div>
+<p>This top-of-atmosphere calculation holds the solar constant at 1,361 W/m². The initial orbit uses rounded modern values. No atmosphere, snow, ice-sheet dynamics or carbon cycle is simulated. <a href="guides/climate-questions.html#q18">Equations and signs</a> · <a href="guides/climate-questions.html#q19">Scenarios for future glaciation</a></p>
+</section>
+<section id="dates" class="comparison">
+<h2>Which events overlap the Younger Dryas?</h2>
+<p>Compare published ages to Greenland Stadial 1 on the GICC05 chronology. The regional markers below mix estimates of timing and durations. All have been expressed in years before 1950. Older dates have bigger numbers.</p>
+<form id="ages" aria-controls="age-results">
+<div class="quick-grid">
+<label>Your older age (yr BP) <input name="older" type="number" min="0" max="100000" value="11800" required></label>
+<label>Your younger age (yr BP) <input name="younger" type="number" min="0" max="100000" value="11600" required></label>
+<label>Greenland boundaries <select name="errors" required><option value="counting">Include counting errors</option><option value="nominal">Use central ages</option></select></label>
+</div>
+<button>Compare ages</button> <span role="status"></span>
+</form>
+<div id="age-results" hidden>
+<p id="age-summary" role="status"></p>
+<div class="table-scroll"><table><thead><tr><th>Record</th><th>Years BP</th><th>During GS-1?</th><th>Relative to onset</th><th>Relative to end</th></tr></thead><tbody id="age-rows"></tbody></table></div>
+</div>
+<p>“Entirely inside” means the whole interval fits even with the latest allowed onset and earliest end. Counting errors come from the Greenland ice layers. The other intervals retain their original meanings. The table tests compatibility of dates only. <a href="guides/climate-questions.html#q22">See sources, regional differences and dating limits</a>.</p>
+</section>
+</main>
+<script type="module" src="climate-lab.js"></script>
+</html>

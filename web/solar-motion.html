@@ -7,6 +7,7 @@
 <header><a href="index.html">CADENCE</a><nav><a href="overlap.html">Find overlaps</a><a href="guides/solar-galactic.html">Solar and Galactic guide</a></nav></header>
 <main>
 <h1>Solar motion</h1>
+<p>Measure <a href="#radius">how often the barycenter is outside the Sun</a>, compare <a href="#doppler">Doppler signals</a> or check the Sun’s <a href="guides/star-questions.html#q88">angle to the Galactic plane</a>.</p>
 <section>
 <h2>The Sun around the Solar System barycenter</h2>
 <label>Horizons sample <input type="range" id="solar-month" min="0" value="0" disabled></label>
@@ -16,10 +17,42 @@
 <p>The origin is the Solar System barycenter. The path shows ten years ending at the selected month in the J2000 ecliptic plane. The distance uses all three axes.</p>
 <p id="solar-extrema"></p>
 <p id="solar-magnetic"></p>
+<p id="solar-cycles"></p>
+<p><a href="guides/sky-history.html#q92">Why the magnetic cycle spans about 22 years</a></p>
 <p><a href="guides/solar-galactic.html#near-earth-magnetic-sector-shifts-in-2024">2023–2025 near-Earth magnetic sector shifts</a> · <a href="overlap.html?event=OMNI+IMF+sector+shift+away+from+Sun&amp;event=New+Moon&amp;before=2024-01-12&amp;days=7">Compare a shift with a new moon</a></p>
 <p><a id="solar-source" href="https://ssd.jpl.nasa.gov/horizons/">Horizons input query</a> · <a href="https://www.sidc.be/SILSO/cyclesmm">SILSO cycle extrema</a> · <a href="https://link.springer.com/article/10.1007/s41116-023-00036-z">Solar magnetic cycle review</a></p>
 </section>
-<section>
+<section class="comparison" id="radius">
+<h2>How often is the barycenter outside the Sun?</h2>
+<p>Count daily JPL DE441 samples at 00 TDB. Year 0 is 1 BCE. Choose inclusive astronomical years. The table also tests a different sampling time and two illustrative radius offsets.</p>
+<form id="radius-count" aria-controls="radius-results" class="controls">
+<label>First year <input name="first" type="number" min="-10000" max="2100" value="1750" required></label>
+<label>Last year <input name="last" type="number" min="-10000" max="2100" value="2029" required></label>
+<button>Count days</button> <span role="status">Loading daily counts…</span>
+</form>
+<div id="radius-results" hidden>
+<p id="outside-count" role="status"></p>
+<div class="table-scroll"><table><thead><tr><th>Radius (km)</th><th>Time (TDB)</th><th>Outside samples</th><th>Fraction</th></tr></thead><tbody id="radius-rows"></tbody></table></div>
+</div>
+<p><a href="solar-motion.html?first=-10000&amp;last=2100#radius">Use all 12,101 years</a> · <a href="guides/star-questions.html#q89">Method and limits</a> · <a href="data/solar-counts.json" download>Counts by year</a></p>
+</section>
+<section class="comparison" id="doppler">
+<h2>Jupiter’s signal in the Sun’s motion</h2>
+<p>Compare the Sun’s modeled barycentric velocity along a fixed sightline and along the changing line from Earth. Positive means receding. Each fit tests one specified period. No solar spectra are used.</p>
+<form id="velocity" aria-controls="velocity-results" class="controls">
+<label>First year <input name="start" type="number" min="1900" max="2081" value="1980" required></label>
+<label>Years <select name="years" required><option>20</option><option selected>40</option><option>80</option></select></label>
+<button>Compare velocities</button> <span role="status"></span>
+</form>
+<div id="velocity-results" hidden>
+<p id="fit-stats" role="status"></p>
+<canvas id="velocity-chart" width="880" height="340" aria-label="Solar velocity along the fixed line and Earth line over the selected interval"></canvas>
+<p class="timeline-key"><span>Fixed J2000 x axis</span> <span class="lunar-gold">Changing Earth line</span></p>
+<div class="table-scroll"><table><thead><tr><th>Trial period (days)</th><th>Fixed semi-amplitude (m/s)</th><th>Earth-line semi-amplitude (m/s)</th></tr></thead><tbody id="velocity-rows"></tbody></table></div>
+</div>
+<p>Five-day sampling, Astronomy Engine 2.1.19. The projected velocity excludes the observer’s velocity, the Sun’s surface activity, relativity and light-time effects. <a href="guides/star-questions.html#q90">Why the periods change</a>.</p>
+</section>
+<section class="comparison">
 <h2>The Sun around the Milky Way</h2>
 <p><a href="galactic.html">Open the Galactic Orbit Explorer</a> to compare radial turns, midplane crossings and other galaxies.</p>
 <label>Millions of years before the reference epoch <input id="galactic-age" type="range" min="0" max="460" value="0"></label>
@@ -29,4 +62,5 @@
 </section>
 </main>
 <script type="module" src="solar-motion.js"></script>
+<script type="module" src="solar-reflex-view.js"></script>
 </html>

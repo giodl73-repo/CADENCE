@@ -4,10 +4,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CADENCE | Explore recurring events</title>
 <link rel="stylesheet" href="style.css">
+<link rel="preload" href="data/modeled-events.tsv" as="fetch" crossorigin>
 <header><strong>CADENCE</strong><nav aria-label="Main navigation"><a href="#quick-title">Quick search</a><a href="overlap.html">Full search</a><a href="guides/">Explorers and guides</a></nav></header>
 <main>
 <h1>Explore recurring events</h1>
-<p>See when events lined up, then explore the motions behind them.</p>
+<p>See when events lined up, then explore the motions behind them. <a href="guides/#questions">Browse 245 worked answers</a> or <a href="guides/#research-questions">explore 55 open questions</a>.</p>
 <section class="comparison" aria-labelledby="quick-title">
 <h2 id="quick-title">When did these events last line up?</h2>
 <form id="quick-overlap">
@@ -27,9 +28,10 @@
 <p id="quick-result" role="status">Loading the modeled event dates…</p>
 <ul id="quick-witnesses" hidden></ul>
 <p id="quick-constraint" hidden></p>
-<a id="quick-open" href="overlap.html">Open the full overlap explorer</a> · <a href="guides/overlap.html">How to read a match</a>
+<a id="quick-open" href="overlap.html">Open the full overlap explorer</a> · <a href="guides/overlap.html">How to read a match</a> · <a href="sources/">Data sources</a>
 </section>
-<p><a href="stars.html">Track the changing shape of the Big Dipper</a></p>
+<p><a href="sources/?view=events">Choose event series from other archives</a> · <a href="deep-time.html?example=ice#deep-findings">Compare the last glacial maximum with perihelion</a> · <a href="stars.html">Track the changing shape of the Big Dipper</a></p>
+<p>Try <a href="climate-timeline.html">building a climate timeline</a>, <a href="spin-lab.html#seasons">timing the seasons on Mars</a> or <a href="spiral-patterns.html#arms">following the Sun across spiral arms</a>.</p>
 <section aria-labelledby="controls-title">
 <h2 id="controls-title">Animate Earth’s orbit and axis</h2>
 <label for="mode">Cadence</label>
@@ -58,8 +60,11 @@
 <p>Offsets are orbital angles at the selected age. Alignment ages are schematic. For exact modern dates, use the <a href="https://aa.usno.navy.mil/data/Earth_Seasons">US Naval Observatory year-by-year tables</a>.</p>
 </section>
 <p>The values and geometry are schematic. The shaded interval uses a published age range. The model uses a modern reference epoch and treats it as equivalent to 0 ka at this display scale.</p>
-<p><a href="guides/orbits.html">Earth’s orbit guide</a> · <a href="model.rs" download>Rust source</a> · <a href="cadence.wasm" download>WebAssembly model</a></p>
+<p><a href="guides/orbits.html">Earth’s orbit guide</a> · <a href="cadence.wasm" download>WebAssembly model</a></p>
+<details><summary>Download the Rust source</summary>
+<p>Save all four files together. The <a href="model.rs" download>main module</a> uses <a href="lunation.rs" download>lunar motion</a>, <a href="spin.rs" download>planetary spin and seasons</a> and <a href="spiral.rs" download>Galactic patterns</a>. Run <code>rustc --edition 2021 --crate-type cdylib --target wasm32-unknown-unknown -O model.rs -o cadence.wasm</code> with the WebAssembly target installed.</p>
+</details>
 </main>
-<script type="module" src="app.js"></script>
 <script type="module" src="quick-overlap.js"></script>
+<script type="module" src="app.js"></script>
 </html>

@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Are we running out of questions? | CADENCE</title>
+<style>
+  :root { color-scheme: dark; font: 16px/1.5 system-ui,sans-serif; background: #0c1722; color: #e7edee; }
+  body { margin: auto; max-width: 70rem; padding: 1.6rem clamp(1rem, 4vw, 3.5rem); }
+  header, nav, form { display: flex; flex-wrap: wrap; gap: .65rem 1.25rem; }
+  header { justify-content: space-between; }
+  header strong { letter-spacing: .18em; color: #f5cc91; }
+  a { color: #a1ded7; text-underline-offset: .18em; overflow-wrap: anywhere; }
+  h1 { font: clamp(2.35rem, 5vw, 4.4rem)/1.08 Georgia,serif; margin: 1.5rem 0 .6rem; }
+  h2 { font-size: 1.4rem; margin: 1.75rem 0 .6rem; line-height: 1.28; }
+  p { max-width: 78ch; }
+  .lede { font-size: 1.14rem; color: #cedee9; }
+  .lede b, #matches { color: #f5cc91; }
+  .bars { display: grid; grid-template-columns: repeat(18,minmax(0,1fr)); gap: 2.15rem .2rem;
+          margin: 0 0 2.8rem; font-variant-numeric: tabular-nums; }
+  .bars div { position: relative; height: 8rem; display: flex; flex-direction: column;
+              align-items: center; justify-content: flex-end; gap: .15rem; border-bottom: 1px solid #54707e;
+              background: linear-gradient(transparent 49.5%,#304758 49.5% 50.5%,transparent 50.5%); }
+  .bars span { width: 64%; background: #81ccc1; border-radius: .2rem .2rem 0 0; }
+  .bars b { font-weight: 550; font-size: .95rem; background: #0c1722; padding: 0 .18rem; }
+  .bars small { position: absolute; top: 104%; color: #c0d2df; font-size: .75rem; }
+  .tables { display: grid; grid-template-columns: 1fr 1fr; gap: 0 2rem; }
+  .tables section { min-width: 0; }
+  .scroll { overflow-x: auto; }
+  table { border-collapse: collapse; font-size: .93rem; font-variant-numeric: tabular-nums; width: 100%; }
+  td, th { text-align: right; padding: .42rem .4rem; border-bottom: 1px solid #354c5e; }
+  th { color: #a1ded7; vertical-align: bottom; font-weight: 550; }
+  th:first-child, td:first-child, #paired :is(td,th):nth-child(2) { text-align: left; }
+  #growth td:first-child { white-space: nowrap; }
+  .gain { background: linear-gradient(to right, #225255 var(--gain), transparent var(--gain));
+          font-weight: 650; color: #f2fff9; }
+  summary { cursor: pointer; color: #a1ded7; }
+  details { margin: 1rem 0; color: #bdcdd9; }
+  button, select, input { padding: .5rem; border: 1px solid #547281; border-radius: .36rem;
+                           min-width: 0; background: #122331; color: inherit; font: inherit; }
+  label { display: grid; gap: .3rem; min-width: 0; flex: 1 1 11rem; }
+  form { margin-top: 1rem; align-items: end; }
+  button { background: #a1ded7; color: #0c1722; font-weight: 600; cursor: pointer; }
+  :focus-visible { outline: 3px solid #f5cc91; outline-offset: 3px; }
+  ol { padding: 0; list-style: none; margin: 0; }
+  li { border-top: 1px solid #354c5e; padding: .8rem 0; font-size: .95rem; color: #bdcdd9; }
+  li p { color: #e7edee; margin: .2rem 0; font-size: 1.02rem; }
+  li b { color: #f5cc91; }
+  @media(max-width: 66rem) { .bars { grid-template-columns: repeat(9,1fr); } .tables { grid-template-columns: 1fr; } }
+  @media(max-width: 36rem) {
+    .bars { grid-template-columns: repeat(6,1fr); }
+    .bars div { height: 6.75rem; }
+    .bars small { font-size: .68rem; }
+    table { font-size: .84rem; }
+    td, th { padding: .35rem .2rem; }
+    form { display: grid; grid-template-columns: 100%; }
+  }
+</style>
+<header><strong>CADENCE</strong><nav><a href="index.html?batch=3">New 100</a>
+<a href="index.html?batch=">All 300</a><a href="#audit">Screening log</a></nav></header>
+<main>
+<h1>Are we running out of questions?</h1>
+<p class="lede">New questions kept coming. <b>New areas of work slowed down.</b> The first 45 questions in the ranked sample covered 29 areas. The next 45 added three. Two more areas turned up in ten separately chosen community posts.</p>
+<p>We screened 361 hits from 20 searches, selected 90 questions and set aside
+<a href="?decision=Lead#matches">103 leads</a> for further review. The ten community posts bring the collection to 100. They stay outside the search rates.</p>
+<p>At screening, we put each question in one group.</p>
+<nav><a href="index.html?batch=3&amp;route=Guide#result">45 guide ideas</a>
+<a href="index.html?batch=3&amp;route=Tool#result">26 tool ideas</a>
+<a href="index.html?batch=3&amp;route=Research#result">25 research questions</a>
+<a href="index.html?batch=3&amp;route=Use+now#result">4 to try now</a></nav>
+<p>Since then we’ve covered the guide and tool requests plus two research questions.
+Browse <a href="index.html?batch=3&amp;outcome=New+addition#result">73 new additions</a>
+or <a href="index.html?batch=3&amp;outcome=Open+question#result">23 open questions</a>.</p>
+<h2>New candidates per 20 search hits</h2>
+<p>Each bar counts selected questions and provisional leads in a block of 20. The line marks ten. We looked for two consecutive blocks with two or fewer candidates each. The lowest complete block still had seven.</p>
+<div class="bars" role="group" aria-label="Candidates by search hit range in order"><!-- bars --></div>
+<p>Hit 162 supplied the 90th question. We screened the remaining 199 results under the same rules. The last hit, 361, repeated an earlier intent and falls outside the 18 full blocks.</p>
+<div class="tables">
+<section>
+<h2>How much work repeats?</h2>
+<p>The shaded bars show first appearances per 15 questions. The last column also distinguishes a new kind of work within an area, such as adding a tool after a guide.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Work areas over the first 90 questions">
+<table id="growth">
+<thead><tr><th>IDs</th><th>New areas</th><th>Areas so far</th><th>If shuffled</th><th>Area + route</th></tr></thead>
+<tbody><!-- growth --></tbody>
+</table></div>
+<p>By halfway, 29 of 32 areas had appeared, along with 39 of 54 area and route pairs. A new question in a familiar area can still call for a new calculation.</p>
+<details id="areas"><summary>Browse areas by first appearance</summary>
+<!-- areas -->
+</details>
+<details><summary>What if the order changed?</summary>
+<p>“If shuffled” is the exact mean number of areas expected in that many draws without replacement from these 90 questions. It tests ordering only. The work areas are editorial labels. Different groupings will give different totals.</p></details>
+</section>
+<section>
+<h2>Which searches still worked?</h2>
+<p>We compared each pair up to the last rank that both returned. The final two columns count candidates among those hits. Related terms turned up more in eight of ten pairs.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Candidate counts by comparable search depth">
+<table id="paired">
+<thead><tr><th>Familiar</th><th>Related</th><th>Hits each</th><th>First</th><th>Second</th></tr></thead>
+<tbody><!-- pairs --></tbody>
+<tfoot><tr><th colspan="2">Total per group</th><td>161</td><td>71</td><td>98</td></tr></tfoot>
+</table></div>
+</section>
+</div>
+<details><summary>How were these results selected?</summary>
+<p>On December 29, 2026 we requested up to 20 matches per query in relevance order from <a href="https://api.stackexchange.com/docs/advanced-search">Stack Exchange</a>. We read rank one across all ten pairs before moving to rank two and kept repeated hits. Short result lists account for the missing ranks. A source link documents a request and does not validate a scientific claim.</p>
+<p>We excluded links from the first 200, repeated hits, posts marked as duplicates, requests for an equivalent calculation, unrelated topics and ambiguous posts. We took the first 90 distinct requests, then reviewed the rest for leads. Ten separate questions came from Reddit, GitHub, Cloudy Nights, OpenAstronomy and AAVSO.</p>
+<p>The sample is intentionally varied. This test only describes these queries, forums, labels and selection rules. We did not survey users or measure how popular a request is.</p>
+</details>
+<section id="audit">
+<h2>Inspect the screening log</h2>
+<p>Follow a question number to its card or a hit number to the earlier result. The reserve leads are preliminary. Narrow the list to see where a query repeated a familiar idea.</p>
+<nav><a href="public-cadence-screening-201-300.csv" download>All 361 hits · CSV</a>
+<a href="public-cadence-requests-201-300.csv" download>All 100 questions · CSV</a></nav>
+<form id="filters">
+<label>Decision<select id="decision" name="decision"><option value="">All decisions</option></select></label>
+<label>Search query<select id="query" name="query"><option value="">All queries</option></select></label>
+<label>Words or hit number<input type="search" id="hit" name="hit" placeholder="e.g. ice, Jupiter, 146"></label>
+<button type="reset">Reset</button>
+</form>
+<p id="matches" tabindex="-1" role="status"></p>
+<ol id="ledger"><!-- ledger --></ol>
+<a href="#audit">Back to filters</a>
+</section>
+</main>
+<script>
+const form = document.getElementById("filters");
+const hits = [...document.querySelectorAll("#ledger li")];
+const url = new URL(location.href);
+const normalize = s => s.normalize("NFKD").toLowerCase().replace(/\p{M}+/gu, "");
+const notes = hits.map(item => normalize(item.textContent));
+const { decision, query, hit } = form.elements;
+for (const select of [decision, query]) {
+  const values = [...new Set(hits.map(row => row.dataset[select.id]))].sort();
+  for (const value of values) select.add(new Option(value, value));
+  if (values.includes(url.searchParams.get(select.name))) select.value = url.searchParams.get(select.name);
+}
+hit.value = url.searchParams.get("hit") || "";
+function filterHits() {
+  const text = normalize(hit.value).trim();
+  const words = text.split(/\s+/);
+  let count = 0;
+  hits.forEach((li, i) => {
+    li.hidden = (decision.value && li.dataset.decision !== decision.value)
+      || (query.value && li.dataset.query !== query.value)
+      || (/^\d{1,3}$/.test(text) ? text !== li.dataset.hit : !words.every(word => notes[i].includes(word)));
+    if (!li.hidden) count++;
+  });
+  document.getElementById("matches").textContent = count + " of " + hits.length + " hits";
+  if (location.protocol === "file:") return;
+  const address = new URL(location.href);
+  for (const [key, value] of new FormData(form)) {
+    if (value) address.searchParams.set(key, value);
+    else address.searchParams.delete(key);
+  }
+  history.replaceState(null, "", address);
+}
+form.addEventListener("input", filterHits);
+form.addEventListener("reset", () => requestAnimationFrame(filterHits));
+form.addEventListener("submit", event => { event.preventDefault(); filterHits(); });
+filterHits();
+</script>
+</html>

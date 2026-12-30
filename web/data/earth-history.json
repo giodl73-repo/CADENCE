@@ -1,0 +1,258 @@
+{
+  "chicxulub": {
+    "label": "Chicxulub impact age",
+    "topic": "Impacts",
+    "kind": "Age estimate",
+    "origin": "renne",
+    "note": "Combined argon dating uncertainty, including systematic terms. The interval bounds the impact age.",
+    "clock": "Ma ago as published, with the original age model",
+    "entries": [
+      [
+        "Haiti tektites, combined Ar–Ar age ±0.049 Ma including systematic terms",
+        65.989,
+        66.087,
+        "https://research.amnh.org/users/debel/extinction/RenneSmitEtal-Sci13-TimeScalesAtKT-text.pdf#page=2"
+      ]
+    ]
+  },
+  "kpg": {
+    "label": "K–Pg boundary age",
+    "topic": "Earth history",
+    "kind": "Age estimate",
+    "origin": "schoene",
+    "note": "Internal 95% credible interval for a dated horizon in the Denver Basin. The boundary has other estimates.",
+    "clock": "Ma ago as published, with the original age model",
+    "entries": [
+      [
+        "Denver Basin, U–Pb estimate ±0.050 Ma, internal 95% credible interval",
+        65.966,
+        66.066,
+        "https://timslab.princeton.edu/sites/g/files/toruqf2276/files/schoene-2019-science.pdf#page=2"
+      ]
+    ]
+  },
+  "deccan": {
+    "label": "Deccan high-volume pulses",
+    "topic": "Earth history",
+    "kind": "Episode duration",
+    "origin": "schoene",
+    "note": "Four estimated eruption episodes. Each range is a duration. The K–Pg comparison shares a publication.",
+    "clock": "Ma ago as published, with the original age model",
+    "entries": [
+      [
+        "Mahabaleshwar pulse, estimated duration",
+        65.5,
+        65.6,
+        "https://timslab.princeton.edu/sites/g/files/toruqf2276/files/schoene-2019-science.pdf#page=2"
+      ],
+      [
+        "Ambenali pulse, estimated duration",
+        65.8,
+        65.9,
+        "https://timslab.princeton.edu/sites/g/files/toruqf2276/files/schoene-2019-science.pdf#page=2"
+      ],
+      [
+        "Poladpur pulse, estimated duration",
+        66,
+        66.1,
+        "https://timslab.princeton.edu/sites/g/files/toruqf2276/files/schoene-2019-science.pdf#page=2"
+      ],
+      [
+        "Early seven formations, estimated duration",
+        66.15,
+        66.3,
+        "https://timslab.princeton.edu/sites/g/files/toruqf2276/files/schoene-2019-science.pdf#page=2"
+      ]
+    ]
+  },
+  "extinction": {
+    "label": "End-Permian extinction onset",
+    "topic": "Earth history",
+    "kind": "Age estimate",
+    "origin": "burgess",
+    "note": "Onset bracket from one horizon at Meishan. The duration of the extinction is a separate quantity.",
+    "clock": "Ma ago as published, with the original age model",
+    "entries": [
+      [
+        "Meishan Bed 25, U–Pb bracket for onset, ±0.037 Ma",
+        251.904,
+        251.978,
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC3948271/"
+      ]
+    ]
+  },
+  "ice": {
+    "label": "Antarctic ice-sheet interval",
+    "topic": "Glaciation",
+    "kind": "Episode duration",
+    "origin": "hutchinson",
+    "note": "A regional ice-sheet history in the western Ross Sea. Approximate interval from a synthesis.",
+    "clock": "Ma ago as published, with the original age model",
+    "entries": [
+      [
+        "Dynamic ice sheet, western Ross Sea, approximate duration",
+        32.8,
+        34,
+        "https://cp.copernicus.org/articles/17/269/2021/cp-17-269-2021.html"
+      ]
+    ]
+  },
+  "lynx": {
+    "label": "Proposed dense-cloud encounter",
+    "topic": "Interstellar medium",
+    "kind": "Trajectory model",
+    "origin": "opher",
+    "note": "One possible encounter. The wider Lynx range tests the same trajectory assumptions.",
+    "clock": "Ma ago as published, with the original age model",
+    "entries": [
+      [
+        "Possible Local Lynx cloud encounter, approximate epoch from a trajectory model",
+        2,
+        3,
+        "https://doi.org/10.1038/s41550-024-02279-8"
+      ]
+    ]
+  },
+  "lynxWide": {
+    "label": "Lynx trajectory sensitivity range",
+    "topic": "Interstellar medium",
+    "kind": "Trajectory model",
+    "origin": "opher",
+    "note": "Sensitivity range for the same proposed Lynx passage. Compare it in place of the narrower interval.",
+    "clock": "Ma ago as published, with the original age model",
+    "entries": [
+      [
+        "Wider position-crossing ages inferred from the model distance and radial velocity",
+        1.57,
+        4.2,
+        "https://doi.org/10.1038/s41550-024-02279-8"
+      ]
+    ]
+  },
+  "iron60": {
+    "label": "Marine iron-60 deposition intervals",
+    "topic": "Interstellar medium",
+    "kind": "Deposition interval",
+    "origin": "wallner",
+    "note": "Deposition of interstellar material spans time. These layers cannot on their own identify a cloud passage.",
+    "clock": "Ma ago as published, with the original age model",
+    "entries": [
+      [
+        "Younger interstellar iron-60 influx, deposit age span",
+        1.5,
+        3.2,
+        "https://doi.org/10.1038/nature17196"
+      ],
+      [
+        "Older interstellar iron-60 influx, deposit age span",
+        6.5,
+        8.7,
+        "https://doi.org/10.1038/nature17196"
+      ]
+    ]
+  },
+  "northernIce": {
+    "label": "Northern Hemisphere glaciation intensification",
+    "topic": "Glaciation",
+    "kind": "Approximate marker",
+    "origin": "haug",
+    "note": "A rounded marker for a change in glaciation. A point here does not imply an exact date.",
+    "clock": "Ma ago as published, with the original age model",
+    "entries": [
+      [
+        "Significant Northern Hemisphere glaciation, approximate literature marker",
+        2.7,
+        2.7,
+        "https://doi.org/10.1038/nature03332"
+      ]
+    ]
+  },
+  "mpt": {
+    "label": "Mid-Pleistocene Transition",
+    "topic": "Glaciation",
+    "kind": "Transition interval",
+    "origin": "clarkMpt",
+    "note": "A broad shift toward longer glacial cycles. The whole transition took many cycles.",
+    "clock": "Ma ago as published, with the original age model",
+    "entries": [
+      [
+        "Change in glacial-cycle behavior, synthesis interval",
+        0.7,
+        1.25,
+        "https://doi.org/10.1016/j.quascirev.2006.07.008"
+      ]
+    ]
+  },
+  "localCloud": {
+    "label": "Local Interstellar Cloud entry scenarios",
+    "topic": "Interstellar medium",
+    "kind": "Trajectory model",
+    "origin": "vannier",
+    "note": "Two alternative entry ages for one cloud, conditional on assumed density. They represent one possible entry.",
+    "clock": "Ma ago as published, with the original age model",
+    "entries": [
+      [
+        "LIC entry, modeled at neutral hydrogen density 0.2 per cm³",
+        0.064,
+        0.064,
+        "https://doi.org/10.3847/1538-4357/adb033"
+      ],
+      [
+        "LIC entry, modeled at neutral hydrogen density 0.1 per cm³",
+        0.124,
+        0.124,
+        "https://doi.org/10.3847/1538-4357/adb033"
+      ]
+    ]
+  },
+  "boundaries": {
+    "label": "Selected ICS boundary ages",
+    "topic": "Earth history",
+    "kind": "Chart markers",
+    "origin": "ics",
+    "note": "Four chart markers. Ranges retain the reported age uncertainties. Point labels are rounded chart ages.",
+    "clock": "Ma ago as published, with the original age model",
+    "entries": [
+      [
+        "Eocene–Oligocene, chart age",
+        33.9,
+        33.9,
+        "https://stratigraphy.org/ICSchart/ChronostratChart2024-12.pdf"
+      ],
+      [
+        "Cretaceous–Paleogene, chart age",
+        66,
+        66,
+        "https://stratigraphy.org/ICSchart/ChronostratChart2024-12.pdf"
+      ],
+      [
+        "Triassic–Jurassic, chart age ±0.2 Ma",
+        201.2,
+        201.6,
+        "https://stratigraphy.org/ICSchart/ChronostratChart2024-12.pdf"
+      ],
+      [
+        "Base Hirnantian, chart age ±0.9 Ma",
+        444.3,
+        446.1,
+        "https://stratigraphy.org/ICSchart/ChronostratChart2024-12.pdf"
+      ]
+    ]
+  },
+  "lgm": {
+    "label": "Last Glacial Maximum",
+    "topic": "Glaciation",
+    "kind": "Episode duration",
+    "origin": "clarkLgm",
+    "note": "Outer span of near-maximum ice-sheet extent. The younger end lies around 19–20 ka. Treat the 19 ka endpoint as a bound.",
+    "clock": "Reported ka ago divided by 1,000, shown in Ma",
+    "entries": [
+      [
+        "Near-maximum ice-sheet extent, 26.5 to about 19–20 ka",
+        0.019,
+        0.0265,
+        "https://pubs.usgs.gov/publication/70036965"
+      ]
+    ]
+  }
+}

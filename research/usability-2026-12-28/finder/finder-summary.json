@@ -1,0 +1,48 @@
+{
+  "sessions": 100,
+  "first": 96,
+  "first_or_related": 100,
+  "found": 100,
+  "not_direct_first": [
+    {
+      "session": 29,
+      "cohort": "Evidence-first skeptics",
+      "task": "bundle",
+      "wording": "find overlaps",
+      "expected_rank": null,
+      "related_rank": 1,
+      "top_title": "Find overlaps",
+      "top_url": "https://giodl73-repo.github.io/CADENCE/overlap.html?modeled=1&after=2000-01-01&before=2026-12-31&days=20&event=Earth+perihelion+%28ephemeris%29&event=December+solstice+%28ephemeris%29#event-result-title"
+    },
+    {
+      "session": 40,
+      "cohort": "Evidence-first skeptics",
+      "task": "baseline",
+      "wording": "find overlaps",
+      "expected_rank": null,
+      "related_rank": 1,
+      "top_title": "Find overlaps",
+      "top_url": "https://giodl73-repo.github.io/CADENCE/overlap.html?modeled=1&after=2000-01-01&before=2026-12-31&days=20&event=Earth+perihelion+%28ephemeris%29&event=December+solstice+%28ephemeris%29#event-result-title"
+    },
+    {
+      "session": 64,
+      "cohort": "Evidence-first skeptics",
+      "task": "baseline",
+      "wording": "find overlaps",
+      "expected_rank": null,
+      "related_rank": 1,
+      "top_title": "Find overlaps",
+      "top_url": "https://giodl73-repo.github.io/CADENCE/overlap.html?modeled=1&after=2000-01-01&before=2026-12-31&days=20&event=Earth+perihelion+%28ephemeris%29&event=December+solstice+%28ephemeris%29#event-result-title"
+    },
+    {
+      "session": 71,
+      "cohort": "Evidence-first skeptics",
+      "task": "baseline",
+      "wording": "find overlaps",
+      "expected_rank": null,
+      "related_rank": 1,
+      "top_title": "Find overlaps",
+      "top_url": "https://giodl73-repo.github.io/CADENCE/overlap.html?modeled=1&after=2000-01-01&before=2026-12-31&days=20&event=Earth+perihelion+%28ephemeris%29&event=December+solstice+%28ephemeris%29#event-result-title"
+    }
+  ]
+}

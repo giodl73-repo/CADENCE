@@ -9,6 +9,7 @@
 <h1>Eclipse geometry</h1>
 <p>Follow each New and Full Moon to see how lunar phase, node passage, and distance line up.</p>
 <p><a href="observing-cadences.html">Compare when solar eclipses return to a chosen site</a>.</p>
+<p><a href="#eclipse-season-search">Find the latest eclipse, perigee and equinox overlap</a>.</p>
 <section>
 <div class="controls">
 <label>Start year <input id="eclipse-geometry-year" type="number" min="1900" max="2100" step="1" value="2026" required></label>
@@ -33,6 +34,22 @@
 </div>
 <p id="eclipse-geometry-count" role="status"></p>
 <p><a id="eclipse-geometry-share">Link to this view</a> · <a id="eclipse-geometry-overlap">Send the dates to Find overlaps</a></p>
+</section>
+<section class="comparison" id="eclipse-season-search">
+<h2>When did an eclipse, perigee and equinox last overlap?</h2>
+<p>Search modeled eclipse peaks worldwide, including penumbral lunar eclipses. All three events must fall inside the selected years. The maximum span runs from the earliest event to the latest.</p>
+<form id="eclipse-geometry-season-form" class="controls">
+<label>First year <input name="firstYear" type="number" min="1900" max="2100" value="1900" required></label>
+<label>Last year <input name="lastYear" type="number" min="1900" max="2100" value="2026" required></label>
+<label>Eclipse type <select name="type" required><option value="any">Any eclipse</option><option value="solar">Solar</option><option value="total">Total solar</option><option value="lunar">Lunar</option></select></label>
+<label>Equinox <select name="month" required><option value="any">Either</option><option>March</option><option>September</option></select></label>
+<label>Maximum span (hours) <input name="hours" type="number" min="0" max="720" step="any" value="72" required></label>
+<button type="submit">Find latest overlap</button>
+</form>
+<p id="eclipse-geometry-season-status" role="status"></p>
+<p><a href="guides/moon-questions.html#q46">Does this count as a supermoon?</a> · <a href="lunar-windows.html#shadow">Measure umbral seasons</a></p>
+<ol id="eclipse-geometry-season-results"></ol>
+<p><a id="eclipse-geometry-season-link" hidden>Link to this search</a></p>
 </section>
 </main>
 <script src="vendor/astronomy-engine-2.1.19.js"></script>

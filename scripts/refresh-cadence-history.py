@@ -1,12 +1,12 @@
 """Build source-linked date ranges for historical cadence examples."""
 
 from calendar import isleap, monthrange
-from pathlib import Path
 from urllib.request import urlopen
 import json
 import re
 
-ROOT = Path(__file__).resolve().parents[1]
+from selected_calendar import write_history
+
 SILSO = "https://www.sidc.be/SILSO/cyclesmm"
 HALLEY = "https://www.rocketstem.org/wp-content/uploads/2020/03/Ice-And-Stone-2020-Week-11.pdf#page=9"
 TIDES = ("https://api.tidesandcurrents.noaa.gov/api/prod/datagetter"
@@ -57,15 +57,8 @@ def tidal_peaks():
 # Published perihelion epochs in the Gregorian part of the historical table.
 halley = ["1607-10-27", "1682-09-15", "1759-03-13", "1835-11-16", "1910-04-20", "1986-02-09"]
 rows = list(solar_cycles()) + list(tidal_peaks())
-rows.append((
-    "Babylon solar eclipse report (136 BCE)", "-000135-04-12", "-000135-04-12",
-    "https://web.astronomicalheritage.org/images/astronomicalheritage.org/thematic-study/ch07.pdf#page=2",
-))
+
 rows += [("Halley perihelion", day, day, HALLEY) for day in halley]
 rows += [("Gregorian leap day (calendar rule)", f"{year}-02-29", f"{year}-02-29", CALENDAR)
          for year in range(1584, 2101) if isleap(year)]
-rows.sort(key=lambda row: (row[1], row[0]))
-path = ROOT / "web/data/cadence-history.tsv"
-path.write_text("event\tstart\tend\tsource\n" + "".join("\t".join(row) + "\n" for row in rows),
-                encoding="utf-8", newline="\n")
-print(f"Wrote {len(rows)} date records to {path.relative_to(ROOT)}")
+print(f"Wrote {write_history(rows)} events and updated the historical report list")

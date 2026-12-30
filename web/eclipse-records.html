@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CADENCE | Eclipses by the numbers</title>
+<link rel="stylesheet" href="style.css">
+<header><a href="index.html">CADENCE</a><nav><a href="eclipse-geometry.html">Shadow geometry</a><a href="saros-map.html">Saros map</a><a href="guides/eclipse-records.html">Methods and sources</a><a href="guides/">All guides</a></nav></header>
+<main class="observatory">
+<h1>Eclipses by the numbers</h1>
+<p>Compare five millennia of modeled dates, rank the lunar eclipses of this century or create a calendar of solar eclipse peaks.</p>
+<p><a href="#counts">Global counts</a> · <a href="#rank">Lunar duration</a> · <a href="#calendar">Calendar export</a></p>
+<section id="counts" class="comparison">
+<h2>Solar or lunar — which occurs more often?</h2>
+<p>Use astronomical years, with year 0 for 1 BCE. Include all eclipse types, even penumbral lunar eclipses. A global event counts once regardless of where it could be seen.</p>
+<form id="counts-form" aria-controls="counts-results">
+<div class="quick-grid">
+<label>First year <input type="number" name="from" value="2001" min="-1999" max="3000" required></label>
+<label>Last year <input type="number" name="to" value="2100" min="-1999" max="3000" required></label>
+</div>
+<button>Count both catalogs</button> <span role="status">Loading…</span>
+</form>
+<div id="counts-results" hidden>
+<p id="count-summary"></p>
+<canvas id="rates" width="900" height="340" aria-label="Annual average solar and lunar eclipse counts for the selected years"></canvas>
+<p id="bins"></p>
+<p><a id="counts-csv" download>Download annual counts</a></p>
+</div>
+<p><a href="?from=-1999&amp;to=3000#counts">Compare all 5,000 years</a> · <a href="#calendar">Compare peaks above a local horizon</a></p>
+<p><a href="guides/eclipse-records.html#q125">Are solar or lunar eclipses rarer?</a></p>
+</section>
+<section id="rank" class="comparison">
+<h2>How long was the July 2018 eclipse?</h2>
+<p>Select any lunar eclipse in 2001–2100. Only events reaching both chosen contacts enter the ranking. Each duration spans the whole indicated interval, including any deeper phase.</p>
+<form id="rank-form" aria-controls="rank-results">
+<div class="quick-grid">
+<label>Contacts <select name="interval"><option value="total">Totality · U2 to U3</option><option value="umbra">Umbral · U1 to U4</option><option value="penumbra">Penumbral · P1 to P4</option></select></label>
+<label>Lunar eclipse (TD date) <select name="choice" required><option>2018-07-27</option></select></label>
+</div>
+<button>Compare durations</button> <span role="status">Loading…</span>
+</form>
+<div id="rank-results" hidden>
+<p id="rank-summary"></p>
+<canvas id="rank-chart" width="900" height="340" aria-label="Duration in minutes in descending order with selected lunar eclipse highlighted"></canvas>
+<p id="rank-reference"></p>
+<div class="table-scroll result-rows" tabindex="0" aria-label="Calculation results"><table><thead><tr><th>Rank</th><th>Greatest eclipse (TD)</th><th>Type</th><th>Minutes</th></tr></thead><tbody id="rank-rows"></tbody></table></div>
+<p><a id="rank-csv" download>Download ranked lunar eclipses</a></p>
+</div>
+<p>The catalog rounds durations to 0.1 minute. Equal durations share a rank. The highlighted point marks your choice when that interval exists.</p>
+<p><a href="guides/eclipse-records.html#q128">How unusual was the duration of the lunar eclipse on July 27, 2018?</a></p>
+</section>
+<section id="calendar" class="comparison">
+<h2>Solar eclipses for your calendar</h2>
+<p>Choose global peaks or local peaks with the Sun’s center above the geometric horizon. Partial phases alone can still be visible when the peak is below the horizon. The two modes make separate calendars.</p>
+<form id="calendar-form" aria-controls="calendar-results">
+<div class="quick-grid">
+<label>Scope <select name="mode"><option value="World">Global greatest eclipse</option><option value="Site">Local peak above horizon</option></select></label>
+<label>First year <input type="number" name="first" value="2027" min="2001" max="2100" required></label>
+<label>Last year <input type="number" name="last" value="2036" min="2001" max="2100" required></label>
+<label>Site latitude (° north) <input type="number" name="latitude" value="40.4168" min="-90" max="90" step="any" required></label>
+<label>Site longitude (° east) <input type="number" name="longitude" value="-3.7038" min="-180" max="180" step="any" required></label>
+</div>
+<button>Prepare calendar</button> <span role="status">Loading…</span>
+</form>
+<div id="calendar-results" hidden>
+<p id="calendar-summary"></p>
+<p><a id="calendar-ics" download>Download solar peaks (.ics)</a></p>
+<div class="table-scroll result-rows" tabindex="0" aria-label="Calculation results"><table><thead><tr><th>Scope</th><th>Peak (approx. UTC)</th><th>Solar type</th><th>Saros</th><th>Sun altitude</th></tr></thead><tbody id="calendar-rows"></tbody></table></div>
+</div>
+<p>Import the file into a separate calendar. It marks instants, rounded to minutes, with no reminders. Location applies only in site mode. Global peaks use NASA’s modeled UT. Local peaks use Astronomy Engine.</p>
+<p><a href="guides/eclipse-records.html#q198">Can I import future solar eclipses into a personal calendar?</a> · <a href="guides/eclipse-records.html#q200">Why might a lunar phase and eclipse calculator disagree with NASA tables by a minute or two?</a></p>
+</section>
+</main>
+<script src="vendor/astronomy-engine-2.1.19.js"></script>
+<script type="module" src="eclipse-records.js"></script>
+</html>

@@ -2,14 +2,14 @@
 
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta
-from pathlib import Path
 import json
 import re
 import time
 from urllib.error import URLError
 from urllib.request import urlopen
 
-ROOT = Path(__file__).resolve().parents[1]
+from selected_calendar import write_sky
+
 FIRST_YEAR, LAST_YEAR = 2001, 2026
 USNO = "https://aa.usno.navy.mil"
 NASA = "https://eclipse.gsfc.nasa.gov"
@@ -71,7 +71,4 @@ tasks.extend([(eclipse_records, ("Solar", 224)), (eclipse_records, ("Lunar", 228
 with ThreadPoolExecutor(max_workers=6) as pool:
     futures = [pool.submit(function, *args) for function, args in tasks]
     records = {record for result in futures for record in result.result()}
-output = ROOT / "web/data/sky-history.tsv"
-rows = sorted(records, key=lambda row: (row[1], row[0]))
-output.write_text("event\tdate\tsource\n" + "".join("\t".join(row) + "\n" for row in rows), encoding="utf-8", newline="\n")
-print(f"Wrote {len(rows)} dated records to {output.relative_to(ROOT)}")
+print(f"Wrote {write_sky(records)} events and updated the 2026 starter dates")

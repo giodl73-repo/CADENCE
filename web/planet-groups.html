@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CADENCE | Planet lineups and Jupiter’s moons</title>
+<link rel="stylesheet" href="style.css">
+<header><a href="index.html">CADENCE</a><nav><a href="galilean.html">Moon resonance</a><a href="planet-returns.html">Planetary returns</a><a href="guides/planet-geometry.html">Methods and sources</a><a href="guides/">All guides</a></nav></header>
+<main class="observatory">
+<h1>Planet lineups and Jupiter’s moons</h1>
+<p>Change the observer, test an eighth-century report or follow the passage of a moon and its shadow.</p>
+<p><a href="#lineup">Planet lineups</a> · <a href="#pleiades">Venus in 756</a> · <a href="#pollux">Retrograde loop</a> · <a href="#mars-star">79-year test</a> · <a href="#contacts">Jupiter’s moons</a></p>
+<section id="lineup" class="comparison">
+<h2>Five planets in one patch of sky</h2>
+<p>Pick one of four observing planets. At each sample, keep the five other planets whose widest pair is smallest. A run continues while any five fit, even if the membership changes.</p>
+<form id="lineup-form" aria-controls="lineup-results">
+<div class="quick-grid">
+<label>Observer <select name="observer"><option>Mercury</option><option>Venus</option><option selected>Earth</option><option>Mars</option></select></label>
+<label>First year <input type="number" name="from" value="2000" min="1900" max="2100" required></label>
+<label>Calendar years <input type="number" name="years" value="50" min="1" max="50" required></label>
+<label>Widest pair (°) <input type="number" name="span" value="25" min="0.01" max="180" step="any" required></label>
+<label>Sample every <select name="step"><option value="24">24 hours</option><option value="6">6 hours</option></select></label>
+</div>
+<button>Find lineups</button> <span role="status">Loading…</span>
+</form>
+<div id="lineup-results" hidden>
+<p id="lineup-summary"></p>
+<canvas id="diameter" width="900" height="340" aria-label="Smallest angular span per month. The dashed line marks the chosen limit."></canvas>
+<p>Each point is the best sample in a month. The dashed line marks your limit. The table counts runs on the full sampling grid.</p>
+<div class="table-scroll result-rows" tabindex="0" aria-label="Calculation results"><table><thead><tr><th>First sample (UT)</th><th>Last sample (UT)</th><th>Tightest (UT)</th><th>Span</th><th>Five planets</th></tr></thead><tbody id="lineup-rows"></tbody></table></div>
+<p><a id="lineup-csv" download>Download qualifying lineups</a></p>
+</div>
+<p>Geometric directions at the same modeled time, from the planet’s center. A close group can be invisible in daylight. A sample grid can skip short events.</p>
+<p><a href="guides/planet-geometry.html#q151">How often do five planets fit inside 25° as seen from an inner planet?</a></p>
+</section>
+<section id="pleiades" class="comparison">
+<h2>Venus and the Pleiades in 756 CE</h2>
+<p>Test November 26 under either calendar. Alcyone stands in for the cluster. Change the year range and cutoff for the separate list of close approaches.</p>
+<form id="pleiades-form" aria-controls="pleiades-results">
+<div class="quick-grid">
+<label>November 26 calendar <select name="calendar"><option>Julian</option><option>Gregorian</option></select></label>
+<label>Hour of that day (TDB) <input type="number" name="hour" value="12" min="0" max="23" required></label>
+<label>First year CE <input type="number" name="first" value="701" min="701" max="800" required></label>
+<label>Last year CE <input type="number" name="last" value="800" min="701" max="800" required></label>
+<label>Maximum distance (°) <input type="number" name="limit" value="3" min="0.01" max="180" step="any" required></label>
+</div>
+<button>Check the dates</button> <span role="status">Loading…</span>
+</form>
+<div id="pleiades-results" hidden>
+<p id="claim"></p>
+<p id="pleiades-summary"></p>
+<div class="table-scroll result-rows" tabindex="0" aria-label="Calculation results"><table><thead><tr><th>Gregorian (TDB)</th><th>Julian (TDB)</th><th>JD TDB</th><th>Distance from Alcyone</th></tr></thead><tbody id="pleiades-rows"></tbody></table></div>
+</div>
+<p><a href="data/pleiades.json" download>Download all minima and both hourly checks</a> · Times on the ephemeris clock are approximate. A local historical date would require more information.</p>
+<p><a href="guides/planet-geometry.html#q152">Can I check an alleged Venus–Pleiades conjunction in 756 CE and list other close approaches?</a></p>
+</section>
+<section id="pollux" class="comparison">
+<h2>Three meetings with Pollux</h2>
+<p>The height of this curve is Mars’s signed ecliptic longitude relative to a fixed Pollux. Gold dots mark changes of sign. The two dashed verticals show the reversals.</p>
+<canvas id="retrograde" width="900" height="340" aria-label="Longitude of Mars relative to Pollux from October 2024 to April 2025"></canvas>
+<div class="table-scroll result-rows" tabindex="0" aria-label="Calculation results"><table><thead><tr><th>Crossing (UT day)</th><th>Direction</th><th>Actual separation</th></tr></thead><tbody id="crossings"></tbody></table></div>
+<p><a href="guides/planet-geometry.html#q153">How can one retrograde loop produce three conjunctions with a particular star?</a></p>
+</section>
+<section id="mars-star" class="comparison">
+<h2>Does Mars repeat its meetings with a star every 79 years?</h2>
+<p>Mark the short gaps between meetings. Count the crossings in between, five times. A reader found <b>8, 7, 7, 8, 7</b> twice near Deneb Algedi. <a href="guides/planet-geometry.html#q154">See what survives a longer search</a>.</p>
+<form id="mars-form" aria-controls="mars-results">
+<div class="quick-grid">
+<label>Star and coordinate
+<select name="marsStar">
+<option value="107556">Deneb Algedi · longitude</option>
+<option value="ra">Deneb Algedi · RA</option>
+<option value="frozen">Deneb Algedi · fixed</option>
+<optgroup label="Other stars · longitude">
+<option value="26451">HIP 26451</option><option value="65474">HIP 65474</option><option value="78401">HIP 78401</option><option value="84970">HIP 84970</option><option value="90496">HIP 90496</option><option value="92855">HIP 92855</option>
+</optgroup>
+</select></label>
+<label>Years to inspect
+<select name="marsEra">
+<option value="reported">1877–2035 · original</option>
+<option value="earlier">1000–1876 · earlier</option>
+<option value="later">2036–2999 · later</option>
+<option value="entire">1000–2999 · all</option>
+</select></label>
+<label>Mark a gap of
+<select name="marsBand">
+<option value="date">543–553 calendar days</option>
+<option value="elapsed">543–553 elapsed days</option>
+<option value="wide">500–600 elapsed days</option>
+</select></label>
+<label>Retrograde loops
+<select name="marsLoop"><option value="all">Keep every crossing</option>
+<option value="middle">Keep the middle one</option></select></label>
+<label>Allow 79 sidereal years ±
+<select name="marsTolerance"><option value="1">1 day</option>
+<option selected value="7">7 days</option><option value="30">30 days</option></select></label>
+</div>
+<button>Test the pattern</button> <span role="status">Loading Mars crossings…</span>
+</form>
+<div id="mars-results" hidden>
+<a href="#mars-compare">Combine with other events ↓</a>
+<p id="mars-count"></p>
+<div id="mars-view">
+<p>Each column shows how many other crossings fell between the two marked years.</p>
+<div id="mars-pattern" aria-label="Intervening crossings for each pair of marked years" role="list"></div>
+<p id="mars-span" role="status"></p>
+<div class="controls">
+<label for="mars-index">First marked gap</label>
+<input id="mars-index" type="range" min="1" value="1" step="1">
+<output id="mars-position" for="mars-index"></output>
+</div>
+<div class="controls">
+<button id="mars-hit" type="button">Next match</button>
+<button id="mars-miss" type="button">Next exception</button>
+</div>
+</div>
+<p><a id="mars-share">Link to this test</a></p>
+<p id="mars-score" role="status"></p>
+<p>A match needs both the counts in cyclic order and a span close to 79 years. A double needs two consecutive matches with the same starting place in the pattern. Move the slider one mark at a time. Neighboring tests share dates.</p>
+<div class="table-scroll result-rows" tabindex="0" aria-label="Three time intervals">
+<table><thead><tr><th>Years</th><th>Marked gaps</th><th>Counts fit</th><th>Time fits</th><th>Both fit</th><th>Doubles</th></tr></thead><tbody id="mars-eras"></tbody></table>
+</div>
+<details id="mars-comparison">
+<summary>Compare other stars and coordinates</summary>
+<p id="mars-motion"></p>
+<p id="mars-method"></p>
+<div class="table-scroll result-rows" tabindex="0" aria-label="Other stars and definitions">
+<table><thead><tr><th>Target</th><th>Latitude</th><th>Westward</th><th>Marks</th><th>Both fit</th><th>Doubles</th></tr></thead><tbody id="mars-controls"></tbody></table>
+</div>
+<p>RA uses right ascension. Fixed holds the star at its J1991.25 barycentric position. The six comparison stars have XHIP visual magnitude ≤ 3.5 and catalog latitude within 1° of Deneb Algedi. All are viewed from Earth’s center.</p>
+</details>
+<details id="mars-list">
+<summary>Every crossing and gap</summary>
+<p>The day count compares dates at midnight on the TDB clock. Elapsed days include the fractions. Each gap belongs to its ending date. The original test includes the incoming gap to 1877. The earlier and later tests require both ends inside their own dates.</p>
+<div class="table-scroll result-rows" tabindex="0" aria-label="Mars crossings by TDB date">
+<table><thead><tr><th>Date (TDB)</th><th>Direction</th><th>Separation</th><th>Calendar days</th><th>Elapsed days</th><th>Gap</th></tr></thead><tbody id="mars-table"></tbody></table>
+</div>
+</details>
+<h3 id="mars-compare">When did other events line up with Mars?</h3>
+<div class="quick-grid">
+<label>Compare with<select id="mars-with"></select></label>
+<label>Optional third event<select id="mars-extra"><option value="">None</option></select></label>
+<label>Maximum span in days<input id="mars-days" type="number" min="0" step="1" required value="7"></label>
+</div>
+<div class="controls"><button id="mars-three" type="button">Try an eclipse and Mercury</button>
+<button id="mars-clear" type="button">Reset comparison</button></div>
+<p id="mars-coverage" role="status"></p>
+<p class="controls" id="mars-links" hidden><a id="mars-open">Compare used crossings →</a><a id="mars-marked">Compare marked gaps →</a></p>
+<p>Both links open Find overlaps for these years. Try another event or change the allowed span. The Mars dates use the TDB clock. The calendar day can differ from Universal Time near midnight.</p>
+<p class="controls"><a id="mars-csv" download>All rows (CSV)</a><a id="mars-tsv" download>Used crossings (TSV)</a><a id="mars-short" download>Marked gaps (TSV)</a></p>
+</div>
+<p>Equal longitude or right ascension in the J2000 frame still allows separation on the sky. The model uses JPL DE441 and XHIP. <a href="guides/planet-geometry.html#mars-crossing-method">Method, sources and checks</a></p>
+</section>
+<section id="contacts" class="comparison">
+<h2>Jupiter’s moons and their shadows</h2>
+<p>A transit takes a moon across Jupiter’s disk as seen from Earth. An occultation takes it behind the disk. An eclipse takes it into Jupiter’s shadow, and a shadow transit puts the moon’s dark cone on Jupiter.</p>
+<form id="contacts-form" aria-controls="contacts-results">
+<div class="quick-grid">
+<label>First UT date <input type="date" name="date" value="2025-01-25" min="1900-01-01" max="2100-12-31" required></label>
+<label>Days <input type="number" name="days" value="4" min="1" max="31" required></label>
+<label>Satellite <select name="moon"><option>All</option><option>Io</option><option>Europa</option><option>Ganymede</option><option>Callisto</option></select></label>
+</div>
+<button>Calculate contacts</button> <span role="status">Loading…</span>
+</form>
+<div id="contacts-results" hidden>
+<p id="contacts-summary"></p>
+<div class="table-scroll result-rows" tabindex="0" aria-label="Calculation results"><table><thead><tr><th>Moon</th><th>Event</th><th>First overlap (UT)</th><th>Last overlap (UT)</th><th>Duration (min)</th></tr></thead><tbody id="contacts-rows"></tbody></table></div>
+<p><a id="contacts-csv" download>Download modeled contacts</a></p>
+</div>
+<p>Approximate outer contacts rounded to a minute. Times can differ by several minutes from an almanac. Simultaneous events can hide each other. Shadow contacts use the Sun-facing limb and may be out of sight from Earth.</p>
+<p><a href="guides/planet-geometry.html#q158">When are Jupiter’s moons hidden, eclipsed or casting a shadow on the planet?</a></p>
+</section>
+</main>
+<script src="vendor/astronomy-engine-2.1.19.js"></script>
+<script type="module" src="planet-groups.js"></script>
+<script type="module" src="mars-crossings.js"></script>
+</html>

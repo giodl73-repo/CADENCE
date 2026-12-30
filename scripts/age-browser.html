@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Age series | CADENCE</title>
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../sources.css">
+<header><strong>CADENCE</strong><nav aria-label="Main navigation">
+<a href="../">Quick search</a><a href="../deep-time.html">Deep Time Overlaps</a>
+<a href="../guides/">Explorers and guides</a></nav></header>
+<main id="catalog" class="age-catalog" data-snapshot="@snapshot@">
+<div class="intro"><div><h1>Age series</h1>
+<p>Compare orbital features with ice ages, geological events and proposed cloud encounters.</p></div>
+<a href="../guides/deep-time.html">Methods and examples</a></div>
+<nav class="views" aria-label="Catalog view">
+<a href="./#files">Data files <span>@files@</span></a>
+<a href="./?view=events#events">Event series <span>@series@</span></a>
+<a id="ages-link" href="ages.html" aria-current="page">Age series <span>@ages@</span></a>
+</nav>
+<p class="coverage">@count@ records. One Ma means a million years ago. Age bounds can describe dating uncertainty, the time between samples or the duration of an episode. Check each source’s clock.</p>
+<p id="catalog-change" hidden>This link used an earlier catalog. These ages come from the current build.</p>
+<noscript>Expand a source to inspect its dates. Enable JavaScript to select series for Deep Time Overlaps.</noscript>
+<div id="filters" hidden>
+<div class="filter-grid">
+<label>Search the catalog<input type="search" id="source-query" placeholder="Ice, tilt, isotope, Lynx…"></label>
+<label>Topic<select id="source-topic"><option value="">All topics</option></select></label>
+<label>Evidence<select id="source-kind"><option value="">All types</option></select></label>
+<label>Includes age (Ma)<input id="source-age" type="number" min="0" max="550" step="0.000001" placeholder="e.g. 0.022"></label>
+<button type="button" id="reset-filters">Reset filters</button>
+</div>
+<div class="results-line"><span id="source-count" role="status"></span>
+<a id="share-view" href="ages.html">Link to this view</a></div></div>
+<div class="event-layout"><div>
+<a class="mobile-choices" id="jump-choices" href="#comparison" hidden>Review selection</a>
+<div class="examples" id="examples" hidden>
+<strong>Try a comparison</strong>
+<button type="button" data-example="ice">Last Glacial Maximum</button>
+<button type="button" data-example="cycles">Three orbital cycles</button>
+<button type="button" data-example="terminations">Glacial terminations</button>
+<button type="button" data-example="sunlight">Summer sunlight and ice loss</button>
+<button type="button" data-example="caloric">Brightest half-year, precession, tilt and ice loss</button>
+<button type="button" data-example="caves">China and Nevada caves</button>
+<button type="button" data-example="archives">Caves and marine isotopes</button>
+<button type="button" data-example="earth">Impact and volcanism</button>
+<button type="button" data-example="cloud">Cloud and iron-60</button>
+<button type="button" data-example="cloud-mpt">Cloud and ice-age transition</button>
+<button type="button" data-example="galactic">Galactic motion</button>
+</div>
+<div id="series-list">@cards@</div>
+</div>
+<aside id="comparison" aria-labelledby="comparison-title" hidden>
+<div class="panel-title"><h2 id="comparison-title" tabindex="-1">Your comparison</h2>
+<button type="button" id="clear-series">Clear</button></div>
+<p id="selection-hint">Choose at least two series. Keep your selections while filtering.</p>
+<div id="chosen-series"></div>
+<details id="age-models"><summary>Add a Galactic teaching model</summary><div id="model-options"></div></details>
+<p id="duplicate-warning"></p>
+<form id="compare-series" novalidate>
+<div class="dates">
+<label>Younger (Ma)<input id="age-younger" type="number" min="0" max="550" step="0.000001" value="0" required></label>
+<label>Older (Ma)<input id="age-older" type="number" min="0" max="550" step="0.000001" value="550" required></label>
+<label>Span (Myr)<input id="age-width" type="number" min="0" max="550" step="0.000001" value="0" required></label>
+<label>For ranges<select id="age-rule"><option value="possible">Possible</option><option value="guaranteed">Guaranteed</option></select></label>
+</div>
+<p id="age-scale"></p>
+<details><summary>Which ages count?</summary>
+<p>Possible uses any age within each range. Guaranteed requires each whole contributing range to fit. A zero span asks for the same age. The age filter above helps locate records and leaves these search bounds unchanged.</p></details>
+<p id="selection-status" role="status"></p><p id="coverage-warning" role="status"></p>
+<button id="compare-open" type="submit" disabled>Open in Deep Time Overlaps</button>
+</form>
+<a href="#ages-link" id="back-to-series">Back to series</a>
+</aside></div>
+</main>
+<script type="module" src="../age-sources.js"></script>
+</html>

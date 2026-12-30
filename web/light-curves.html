@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CADENCE | Starlight and timing</title>
+<link rel="stylesheet" href="style.css">
+<header><a href="index.html">CADENCE</a><nav><a href="star-lab.html">Star lab</a><a href="guides/light-curves.html">Methods and sources</a><a href="guides/">All guides</a></nav></header>
+<main class="observatory">
+<h1>Starlight and timing</h1>
+<p>Plan a night of variable-star observing. Then use real Kepler measurements to tell an eclipse from an alias, measure shifts in a repeating shape and look for three planets.</p>
+<p><a href="#minima">Observing window</a> · <a href="#variables">Mira stars</a> · <a href="#fold">Find a period</a> · <a href="#timing">Timing drift</a> · <a href="#transits">Kepler-18</a> · <a href="#chance">Geometry</a> · <a href="#pulsar">Pulsar timing</a></p>
+<section id="minima" class="comparison">
+<h2>Find a binary minimum</h2>
+<p>Check primary minima for 20 examples. An observing window can cross midnight. Use the fixed UTC offset in effect on your dates. Depth uses the catalog’s bright-to-faint V range as a proxy.</p>
+<form id="minima-form" aria-controls="minima-results">
+<div class="quick-grid">
+<label>First local date <input type="date" name="date" value="2026-12-29" min="2000-01-01" max="2030-12-31" required></label>
+<label>Start hour (0–23.99) <input type="number" name="hour" value="18" min="0" max="23.99" step="0.01" required></label>
+<label>Hours per window <input type="number" name="duration" value="12" min="0.1" max="24" step="0.1" required></label>
+<label>Number of nights <input type="number" name="nights" value="7" min="1" max="31" required></label>
+<label>UTC offset (h) <input type="number" name="zone" value="-8" min="-12" max="14" step="0.25" required></label>
+<label>Latitude (° north) <input type="number" name="latitude" value="34" min="-90" max="90" step="any" required></label>
+<label>Longitude (° east) <input type="number" name="longitude" value="-116" min="-180" max="180" step="any" required></label>
+<label>Shortest period (d) <input type="number" name="minPeriod" value="0" min="0" max="30" step="any" required></label>
+<label>Longest period (d) <input type="number" name="maxPeriod" value="5" min="0" max="30" step="any" required></label>
+<label>Minimum depth (mag) <input type="number" name="minDepth" value="1" min="0" max="5" step="any" required></label>
+<label>Star at least (°) <input type="number" name="altitude" value="20" min="-90" max="90" step="any" required></label>
+<label>Sun at or below <select name="darkness"><option value="-12">−12°</option><option value="-6">−6°</option><option value="-18">−18°</option><option value="90">No limit</option></select></label>
+</div>
+<button>Find minima</button> <span role="status">Loading…</span>
+</form>
+<div id="minima-results" hidden>
+<p id="minimum-result"></p>
+<div class="table-scroll result-rows" tabindex="0" aria-label="Approximate primary minima"><table><thead><tr><th>Local time</th><th>Star</th><th>Period (d)</th><th>V range</th><th>Star °</th><th>Sun °</th><th>Fit years</th></tr></thead><tbody id="minimum-rows"></tbody></table></div>
+<p><a id="minima-csv" download>Download all qualifying minima</a></p>
+</div>
+<p>Approximate planning times from linear elements at Mt. Suhora. Check <a href="https://www.as.up.krakow.pl/ephem/">recent timing residuals</a> before traveling. This checks the midpoint only. The displayed minute carries no accuracy guarantee.</p>
+<p><a href="guides/light-curves.html#q181">Which eclipsing binaries reach minimum brightness during my observing window?</a></p>
+</section>
+<section id="variables" class="comparison">
+<h2>Long-period bright and faint windows</h2>
+<p>Compare a 2026 almanac with your own observed maximum. Increase the assumed timing error to see how quickly the useful window grows.</p>
+<form id="variables-form" aria-controls="variables-results">
+<div class="quick-grid">
+<label>Mira variable <select name="variable"><option>W And</option><option>R And</option><option>R Aqr</option><option>R Aql</option><option>Chi Cyg</option><option>U Ori</option><option>R Ser</option></select></label>
+<label>Observed maximum (optional) <input type="date" min="1900-01-01" max="2100-12-31" name="recent"></label>
+<label>Starting margin (days) <input type="number" name="margin" value="14" min="0" max="180" required></label>
+<label>Additional days per cycle <input type="number" name="drift" value="7" min="0" max="90" required></label>
+</div>
+<button>Estimate extrema</button> <span role="status">Loading…</span>
+</form>
+<div id="variables-results" hidden>
+<p id="lpv-result"></p>
+<div class="table-scroll result-rows" tabindex="0" aria-label="Long-period windows"><table><thead><tr><th>Extremum</th><th>Origin</th><th>Nominal day</th><th>From</th><th>Through</th></tr></thead><tbody id="lpv-rows"></tbody></table></div>
+</div>
+<p>These margins are planning assumptions. Check <a href="https://bav-astro.eu/mira/vs_lp.php">weekly observations at BAV</a> or <a href="https://aavso.org/group/long-period-variables/">AAVSO long-period resources</a>. BAV marks theoretical values in parentheses and warns that some forecast months are stale.</p>
+<p><a href="guides/light-curves.html#q182">Where can I get updated maxima and minima for long-period variable stars?</a></p>
+</section>
+<section id="fold" class="comparison">
+<h2>Fold an eclipsing binary</h2>
+<p>KIC 9832227 from Kepler quarters 1–4. The catalog period is 0.4579485 days. Compare three proposed periods with two different tests. The repeating six-hour cut is an artificial sampling experiment.</p>
+<form id="fold-form" aria-controls="fold-results">
+<div class="quick-grid">
+<label>Trial period (days) <input type="number" name="trial" value="0.4579485" min="0.15" max="1.5" step="any" required></label>
+<label>Keep observations <select name="mask"><option value="all">All accepted measurements</option><option value="night">First six hours of each BKJD day</option></select></label>
+</div>
+<button>Fold and compare</button> <span role="status">Loading…</span>
+</form>
+<div id="fold-results" hidden>
+<p id="alias-result"></p>
+<canvas id="folds" width="900" height="340" aria-label="Relative brightness in 60 phase bins, repeated for two cycles at half, trial and double periods"></canvas>
+<p>Teal is half the trial period, gold the entered period and pink double. The horizontal axis repeats the same data. A gap means that phase bin had no samples.</p>
+<div class="table-scroll result-rows" tabindex="0" aria-label="Reduction in squared residuals compared with constant light"><table><thead><tr><th>Period (d)</th><th>Sine fit</th><th>60-bin fit</th><th>Window power</th></tr></thead><tbody id="score-rows"></tbody></table></div>
+<p id="window-result"></p>
+<div class="table-scroll result-rows" tabindex="0" aria-label="First six observed samples and their phases"><table><thead><tr><th>BKJD</th><th>ppm</th><th>Trial phase</th></tr></thead><tbody id="sample-rows"></tbody></table></div>
+<p><a id="fold-csv" download>Download accepted observations with phase</a></p>
+</div>
+<p>Scores measure how much variation a fit explains in the same samples. Different model complexities limit direct comparison between columns. BKJD means BJD on the TDB scale minus 2454833. Brightness is in parts per million (ppm) from the baseline.</p>
+<p><a href="guides/light-curves.html#q183">How do I fold brightness measurements at a trial period?</a> · <a href="guides/light-curves.html#q184">Why do two period searches disagree for the same eclipsing binary?</a></p>
+</section>
+<section id="timing" class="comparison">
+<h2>Does the eclipse shape arrive on time?</h2>
+<p>Fold the first 30 days of KIC 9832227 into a template. Shift it against each subsequent block. Start with the catalog clock. Then inject a known change into a copy of the time column.</p>
+<form id="timing-form" aria-controls="timing-results">
+<div class="quick-grid">
+<label>Add to catalog period (s) <input type="number" name="offset" value="0" min="-4" max="4" step="any" required></label>
+<label>Inject period change (s/year) <input type="number" name="change" value="0" min="-6" max="6" step="any" required></label>
+</div>
+<button>Measure timing shifts</button> <span role="status">Loading…</span>
+</form>
+<div id="timing-results" hidden>
+<p id="delay-result"></p>
+<canvas id="residuals" width="900" height="340" aria-label="Template delays relative to the first block, with straight and quadratic fits"></canvas>
+<p>Teal points are delays. Positive means late. Gold shows a constant period adjustment and pink a changing period. Injections alter the calculation in memory only.</p>
+<div class="table-scroll result-rows" tabindex="0" aria-label="Template fits and residuals"><table><thead><tr><th>Mean BKJD</th><th>Samples</th><th>Delay (s)</th><th>Correlation</th><th>After linear fit (s)</th></tr></thead><tbody id="delay-rows"></tbody></table></div>
+<p><a id="delays-csv" download>Download block timings</a></p>
+</div>
+<p>The fitted trend also responds to evolving starspots, sampling and the adopted template. It cannot establish orbital decay.</p>
+<p><a href="guides/light-curves.html#q185">Can I estimate a changing period when the folded light curve is far from sinusoidal?</a></p>
+</section>
+<section id="transits" class="comparison">
+<h2>Which dip belongs to which planet?</h2>
+<p>Compare three known signals in KIC 8644288. Shift to half the published period and see what happens to alternate predicted events. The mask excludes samples near the other planets’ nominal transits.</p>
+<form id="transits-form" aria-controls="transits-results">
+<div class="quick-grid">
+<label>Candidate <select name="planet"><option value="c">Kepler-18 c</option><option value="b">Kepler-18 b</option><option value="d">Kepler-18 d</option></select></label>
+<label>Test period <select name="factor"><option value="1">Published</option><option value="0.5">Half</option><option value="2">Double</option></select></label>
+<label>Other planets <select name="maskOthers"><option value="hide">Mask</option><option value="keep">Keep</option></select></label>
+</div>
+<button>Compare dips</button> <span role="status">Loading…</span>
+</form>
+<div id="transits-results" hidden>
+<p id="transit-result"></p>
+<canvas id="full-transit" width="900" height="340" aria-label="Mean relative flux across the complete test period, with the predicted dip at phase one half"></canvas>
+<p>One full test period. The predicted transit center is at phase 0.5.</p>
+<canvas id="transit-profiles" width="900" height="340" aria-label="Half-hour median brightness for even and odd predicted events within twelve hours of center"></canvas>
+<p>Teal marks even cycles, including zero. Gold marks odd cycles. The vertical lines bracket the published duration.</p>
+<div class="table-scroll result-rows" tabindex="0" aria-label="Median baseline minus in-transit flux"><table><thead><tr><th>Event group</th><th>Windows sampled</th><th>In-window points</th><th>Depth (ppm)</th></tr></thead><tbody id="dip-rows"></tbody></table></div>
+<p><a id="dip-csv" download>Download accepted Kepler-18 samples</a></p>
+</div>
+<p>Kepler observations from NASA via MAST. Use the <a href="https://exoplanetarchive.ipac.caltech.edu/overview/Kepler-18%20b">NASA Exoplanet Archive</a> to compare reference solutions. An odd–even check alone cannot confirm a planet.</p>
+<p><a href="guides/light-curves.html#q187">How can I identify a planet’s transit when a folded light curve contains several dips?</a> · <a href="guides/light-curves.html#q189">Can I infer a planet’s mass from a transit light curve without radial velocities?</a></p>
+</section>
+<section id="chance" class="comparison">
+<h2>Would this orbit transit?</h2>
+<p>Compare an ensemble of randomly oriented orbits with one known inclination. The argument of periastron belongs to the planet. Grazing transits count.</p>
+<form id="chance-form" aria-controls="chance-results">
+<div class="quick-grid">
+<label>Star radius (solar) <input type="number" name="rStar" value="2.05" min="0.01" max="100" step="any" required></label>
+<label>Planet radius (Jupiter) <input type="number" name="rPlanet" value="1.51" min="0.001" max="10" step="any" required></label>
+<label>Semimajor axis (AU) <input type="number" name="axis" value="0.038" min="0.0001" max="1000" step="any" required></label>
+<label>Eccentricity <input type="number" name="eccentricity" value="0.2" min="0" max="0.999" step="any" required></label>
+<label>Periastron argument (°) <input type="number" name="omega" value="90" min="-360" max="360" step="any" required></label>
+<label>Inclination (°) <input type="number" name="inclination" value="80.8" min="0" max="180" step="any" required></label>
+</div>
+<button>Check geometry</button> <span role="status">Loading…</span>
+</form>
+<div id="chance-results" hidden>
+<p id="chance-result"></p>
+</div>
+<p>Approximate conjunction geometry for spherical bodies. Inclination 90° is edge-on. Detectability also depends on depth, noise and time coverage.</p>
+<p><a href="guides/light-curves.html#q188">How can I estimate a planet’s transit probability from its stellar and orbital parameters?</a></p>
+</section>
+<section id="pulsar" class="comparison">
+<h2>A pulse clock seen from Earth</h2>
+<p>Isolate the geometric delay and first-order Doppler effect for an example fixed direction. Sample daily at 00:00 UT. Visibility of the target is unrestricted.</p>
+<form id="pulsar-form" aria-controls="pulsar-results">
+<div class="quick-grid">
+<label>Year <input type="number" name="year" value="2025" min="1900" max="2100" required></label>
+<label>Right ascension (° J2000) <input type="number" name="ra" value="0" min="0" max="360" step="any" required></label>
+<label>Declination (° J2000) <input type="number" name="dec" value="0" min="-90" max="90" step="any" required></label>
+<label>Barycentric period (ms) <input type="number" name="milliseconds" value="1000" min="0.1" max="10000" step="any" required></label>
+<label>Site latitude (° north) <input type="number" name="siteLat" value="34" min="-90" max="90" step="any" required></label>
+<label>Longitude (° east) <input type="number" name="siteLon" value="-116" min="-180" max="180" step="any" required></label>
+</div>
+<button>Compare clocks</button> <span role="status">Loading…</span>
+</form>
+<div id="pulsar-results" hidden>
+<div class="controls"><label for="sample">Read a day</label><input id="sample" type="range" min="0" max="366" value="0" step="1"></div>
+<p id="arrival-result"></p>
+<canvas id="arrival" width="900" height="340" aria-label="Geocentric geometric timing correction to the Solar System barycenter in seconds"></canvas>
+<p id="pulse-range"></p>
+<canvas id="doppler" width="900" height="340" aria-label="Orbital and full site changes in apparent period in microseconds"></canvas>
+<p>Gold shows the orbital contribution. Teal adds Earth’s spin at the same UT each day.</p>
+<p><a id="pulse-csv" download>Download 00 UT clock corrections</a></p>
+</div>
+<p>The site term varies during a single day. These daily samples cannot resolve it. Precision timing also requires clock, relativity and propagation corrections.</p>
+<p><a href="guides/light-curves.html#q186">Can Earth’s annual motion change the period we observe from a pulsar?</a></p>
+</section>
+</main>
+<script src="vendor/astronomy-engine-2.1.19.js"></script>
+<script type="module" src="light-curves.js"></script>
+</html>

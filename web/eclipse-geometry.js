@@ -1,4 +1,4 @@
-import { eclipseGeometry, geometryNames, geometryRecords } from "./eclipse-geometry-model.js";
+import { eclipseGeometry, eclipseSeasonEvents, geometryNames, geometryRecords, latestEclipseSeasonMatch } from "./eclipse-geometry-model.js";
 
 const get = id => document.getElementById("eclipse-geometry-" + id);
 const fields = ["year", "span", "phase", "node", "perigee"];
@@ -192,3 +192,45 @@ eventMenu.addEventListener("change", render);
 inspectChart(timeChart, "t");
 inspectChart(scatter, "s");
 configure();
+
+const seasonForm = get("season-form");
+const seasonStatus = get("season-status");
+const seasonResults = get("season-results");
+const seasonLink = get("season-link");
+const seasonFields = ["firstYear", "lastYear", "hours"];
+let seasonCache;
+for (const name of [...seasonFields, "type", "month"]) {
+  if (query.has(name)) seasonForm.elements.namedItem(name).value = query.get(name);
+}
+seasonForm.addEventListener("input", () => {
+  seasonResults.replaceChildren();
+  seasonLink.hidden = true;
+  seasonStatus.textContent = "Search again to update these results.";
+});
+seasonForm.addEventListener("submit", event => {
+  event.preventDefault();
+  const [firstYear, lastYear, hours] = seasonFields.map(name => seasonForm.elements.namedItem(name).valueAsNumber);
+  seasonResults.replaceChildren();
+  seasonLink.hidden = true;
+  try {
+    if (seasonCache?.firstYear !== firstYear || seasonCache?.lastYear !== lastYear) {
+      seasonCache = { firstYear, lastYear, events: eclipseSeasonEvents(Astronomy, firstYear, lastYear) };
+    }
+    const matches = latestEclipseSeasonMatch(seasonCache.events, hours,
+      seasonForm.elements.namedItem("type").value, seasonForm.elements.namedItem("month").value);
+    seasonStatus.textContent = matches.length
+      ? "Latest match spans " + ((matches.at(-1).time - matches[0].time) / (day / 24)).toFixed(2) + " hours."
+      : "No match within " + hours + " hours in " + firstYear + "–" + lastYear + ".";
+    for (const item of matches) {
+      const entry = document.createElement("li");
+      entry.textContent = item.label + " · " + stamp(item.time) + " UTC";
+      seasonResults.append(entry);
+    }
+    const params = new URLSearchParams(new FormData(seasonForm));
+    seasonLink.href = "eclipse-geometry.html?" + params + "#eclipse-season-search";
+    seasonLink.hidden = false;
+  } catch (error) {
+    seasonStatus.textContent = error.message;
+  }
+});
+if (seasonFields.every(name => query.has(name))) seasonForm.requestSubmit();

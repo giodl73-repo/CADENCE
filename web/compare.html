@@ -5,9 +5,11 @@
 <title>CADENCE | Insolation and sea level</title>
 <link rel="stylesheet" href="style.css">
 <header><strong>CADENCE</strong><nav><a href="./">Explorer</a><a href="guides/ice-ages.html">Ice-age guide</a></nav></header>
-<main>
+<main class="observatory climate-comparison">
 <h1>Insolation and sea level</h1>
 <p>Compare a numerical orbital solution with reconstructed sea level over the last 798,000 years.</p>
+<p><a href="#inspect-climate">Sunlight and sea level</a> · <a href="#summer-measures">Summer at 65° N</a> · <a href="#historical-title">Perihelion crossings</a> · <a href="#termination-title">Onsets</a> · <a href="#skipped-peaks">Skipped peaks</a> · <a href="#glacial-severity">Glacial severity</a> · <a href="#beats-title">Long cycles</a></p>
+<p><a href="climate-lab.html">Change the orbit or compare Younger Dryas dates</a> · <a href="guides/climate-questions.html#q19">When could ice sheets grow again?</a></p>
 <section class="comparison" id="termination-fit">
 <h2>Which orbital phase best matches ice-age endings?</h2>
 <p>At the published onset ages, climatic precession clusters more tightly than obliquity for this Late Pleistocene record. R measures phase clustering from 0 to 1.</p>
@@ -21,12 +23,19 @@
 </table></div>
 <p>For all nine events, the published joint uncertainty analysis found that 69% of precession draws and 94% of obliquity draws exceeded their respective phase-clustering thresholds. The comparison concerns the timing of deglaciation onsets. It does not estimate the spacing between ice ages or test how much ice was lost. <a href="https://doi.org/10.1038/s41561-023-01235-x">Hobart et al. (2023), Figure 4</a> · <a href="guides/ice-ages.html#reproducing-the-published-phase-statistic">Reproduce the phase check</a> · <a href="#termination-title">Inspect the individual events</a></p>
 </section>
-<section>
+<section class="comparison">
 <h2>Orbital input</h2>
-<p><a href="https://ssp.imcce.fr/insola/earth/online/earth/La2004/INSOLN.LA2004.BTL.ASC">Download the nominal La2004 past solution</a> from IMCCE and open it here. The file stays in your browser.</p>
+<p id="orbit-source" role="status">Loading the packaged La2004 orbit…</p>
+<p><a href="sources/?q=climate-records.json">Data and credits</a> · <a href="guides/ice-ages.html#interactive-comparison">How to read the graphs</a></p>
+<details id="extended-orbit">
+<summary>Open a local La2004 file to extend the long cycles to 8 million years</summary>
+<p><a href="https://ssp.imcce.fr/insola/earth/online/earth/La2004/INSOLN.LA2004.BTL.ASC">Download the nominal past solution from IMCCE</a>. Your selected file stays in the browser.</p>
 <label for="orbit-file">La2004 ASC file</label>
 <input id="orbit-file" type="file" accept=".asc,.txt">
-<p id="orbital-status" role="status">Choose the La2004 file to plot insolation.</p>
+<button type="button" id="packaged-orbit">Use the packaged orbit</button>
+<p id="orbit-import-status" role="status"></p>
+</details>
+<p id="orbital-status" role="status">Calculating insolation…</p>
 <div class="controls">
 <label for="latitude">Latitude (° north)</label>
 <input id="latitude" type="number" min="-90" max="90" step="1" value="65">
@@ -37,16 +46,31 @@
 </select>
 </div>
 </section>
-<section class="comparison">
+<section class="comparison" id="inspect-climate">
+<h2>Compare sunlight and sea level at the same age</h2>
+<p>Tap either plot or move the slider. Each step is 1,000 years. Ages increase to the right, starting at 1950 CE.</p>
+<div class="controls">
+<label for="climate-age">Age (ka BP)</label>
+<input type="range" id="climate-age" min="5" max="798" value="21" step="1" aria-describedby="climate-reading" disabled>
+<output id="climate-year" for="climate-age">21</output>
+</div>
+<p id="climate-reading" role="status">Loading the records…</p>
+<p>The selected age uses interpolated orbital elements and the corresponding published sea-level sample. The shaded band shows its 95% interval in meters. Dating uncertainty is separate.</p>
 <h2>Daily mean top-of-atmosphere insolation (W/m²)</h2>
-<canvas id="solar-plot" width="960" height="250" role="img" aria-label="Insolation plotted versus age in thousands of years before 1950"></canvas>
+<canvas id="solar-plot" width="960" height="250" role="img" aria-label="Insolation plotted versus age in thousands of years before 1950" aria-describedby="climate-reading"></canvas>
 <p><a href="https://doi.org/10.1051/0004-6361:20041335">Laskar et al. (2004)</a> · Solar constant 1,361 W/m²</p>
-</section>
-<section class="comparison">
 <h2>Reconstructed global sea level (m)</h2>
-<canvas id="sea-plot" width="960" height="250" role="img" aria-label="Sea-level reconstruction and 95 percent confidence interval versus age in thousands of years before 1950"></canvas>
+<canvas id="sea-plot" width="960" height="250" role="img" aria-label="Sea-level reconstruction and 95 percent confidence interval versus age in thousands of years before 1950" aria-describedby="climate-reading"></canvas>
 <p id="sea-status" role="status">Loading sea-level data…</p>
 <p><a href="https://doi.org/10.1594/PANGAEA.979830">Spratt and Lisiecki, version 2</a> · <a href="data/spratt-lisiecki-v2.tsv" download>Dataset TSV</a> · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></p>
+</section>
+<section class="comparison" id="summer-measures">
+<h2>What counts as a bright summer?</h2>
+<p>Compare six measures at 65° N. They share the age selected on the <a href="#inspect-climate">plots above</a>. Their latitude and season stay fixed when you change the upper plot.</p>
+<p id="summer-status" role="status">Calculating summer conditions…</p>
+<dl id="summer-values" hidden></dl>
+<p>On a day averaging 300 W/m², the full measure counts all 300 W/m² and the excess measure counts 25 W/m². Duration can offset brightness. These are top-of-atmosphere calculations.</p>
+<p><a href="guides/deep-time.html#summer-sunlight">See the six calculations</a> · <a href="#skipped-peaks">Count matched and skipped peaks</a> · <a href="https://doi.org/10.1126/science.1125249">Huybers (2006)</a></p>
 </section>
 <section class="comparison" aria-labelledby="historical-title">
 <h2 id="historical-title">Perihelion alignments since a selected age</h2>
@@ -59,11 +83,11 @@
 <select id="alignment-markers"><option value="all">All four</option>
 <option value="equinoxes">Equinoxes</option><option value="solstices">Solstices</option></select>
 </div>
-<p id="alignment-status" role="status">Open the La2004 file above to calculate alignments.</p>
-<table id="historical-alignments" hidden>
+<p id="alignment-status" role="status">Calculating seasonal alignments…</p>
+<div class="table-scroll"><table id="historical-alignments" hidden>
 <thead><tr><th scope="col">Marker</th><th scope="col">Exact crossing (ka BP)</th><th scope="col">Within tolerance (ka BP)</th></tr></thead>
 <tbody id="historical-rows"></tbody>
-</table>
+</table></div>
 <p>19 ka BP is the younger end of the Last Glacial Maximum interval used in the explorer. Crossings are interpolated between 1 kyr samples. The tolerance measures orbital angle. It does not express uncertainty in the ages.</p>
 </section>
 <section class="comparison" aria-labelledby="termination-title">
@@ -71,7 +95,8 @@
 <p>Onset ages and 95% confidence limits come from one North Atlantic benthic isotope stack with a chronology anchored by marine-to-speleothem tie points. <a href="https://doi.org/10.1038/s41561-023-01235-x">Hobart et al. (2023), Table 1</a></p>
 <p>Compare these same onsets with inclination in the <a href="pole.html#comparable-title">orbital-pole explorer</a>.</p>
 <label><input id="include-partial" type="checkbox"> Include partial and termination-like events</label>
-<p id="termination-status" role="status">Open the La2004 file above to calculate orbital conditions.</p>
+<p><a id="onset-histories" href="deep-time.html?example=terminations#deep-onsets">Compare these onsets across 1,000 age histories</a></p>
+<p id="termination-status" role="status">Calculating orbital conditions…</p>
 <div class="table-scroll"><table>
 <thead><tr><th scope="col">Event</th><th scope="col">Onset and age limits (ka BP)</th><th scope="col">Perihelion relative to June solstice</th><th scope="col">Phase swept across age limits</th><th scope="col">Obliquity across age limits</th><th scope="col">65° N June solstice insolation (W/m²)</th></tr></thead>
 <tbody id="termination-rows"></tbody>
@@ -80,14 +105,76 @@
 <p id="phase-comparison"></p>
 <p>Obliquity and climatic precession phases place successive peaks and troughs half a cycle apart. Climatic precession uses eccentricity times the sine of perihelion longitude. The geometric perihelion score uses the longitude itself. The 101 age-window scenarios move every event to the same relative position within its age window and illustrate timing sensitivity.</p>
 </section>
+<section class="comparison" id="skipped-peaks">
+<h2>Which summer peaks coincide with glacial endings?</h2>
+<p>Count in both directions over the last 650,000 years. A peak can be near an onset even if most other peaks have no match. <a href="guides/climate-questions.html#q30">Why do some peaks get skipped?</a></p>
+<div class="peak-settings">
+<label>Summer at 65° N<select id="peak-measure"></select></label>
+<label>North Atlantic onsets<select id="peak-events">
+<option value="full">Six full endings</option><option value="all">Nine including partials</option>
+</select></label>
+<label>Which ages must fit?<select id="peak-rule">
+<option value="possible">One age from each range</option><option value="central">Central dates only</option>
+<option value="guaranteed">Both complete ranges</option></select></label>
+<label>Allowed span · <output for="peak-width" id="peak-limit">5,000 years</output>
+<input type="range" min="0" max="15000" step="500" value="5000" id="peak-width"></label>
+</div>
+<details id="peak-more">
+<summary>Peak selection and earlier sea level</summary>
+<div class="peak-settings">
+<label>Higher than neighbors within<select id="peak-radius">
+<option value="1">1 kyr on either side</option><option value="4">4 kyr on either side</option></select></label>
+<label>Ranked by strength<select id="peak-strength">
+<option value="100">All peaks</option><option value="50">Top half</option><option value="25">Top quarter</option></select></label>
+<label>Sea level before each peak<select id="peak-lead">
+<option value="10">10 kyr earlier</option><option value="20" selected>20 kyr earlier</option><option value="30">30 kyr earlier</option></select></label>
+</div>
+<p>Each peak has a one-sample bracket of ±1 kyr. The four-neighbor rule helps reproduce the published 2017 table. Rank cutoffs round up and include ties. One kyr is 1,000 years.</p>
+</details>
+<p id="peak-method"></p>
+<p id="peak-status" role="status">Finding local highs…</p>
+<div id="peak-results" hidden>
+<div class="peak-counts">
+<div><strong id="peak-hit-onsets"></strong>onsets near a peak</div>
+<div><strong id="peak-hit-peaks"></strong>peaks near an onset</div>
+<div><strong id="peak-misses"></strong>peaks without a match</div>
+</div>
+<div class="controls">
+<label>Plot <select id="peak-axis"><option value="sun">Peak strength</option>
+<option value="sea">Earlier sea level</option></select></label>
+<span class="peak-hit">● Match</span><span class="peak-skip">◇ No match</span><span id="peak-omitted" hidden>× Outside rank</span>
+</div>
+<svg id="peak-plot" role="img" aria-label="Peaks by age in thousands of years before 1950. The table gives every value." aria-describedby="peak-selection"></svg>
+<div class="controls peak-nav">
+<label for="peak-index">Inspect peak</label>
+<input type="range" min="1" value="1" id="peak-index" aria-describedby="peak-selection">
+<button type="button" id="peak-highest">Select highest</button>
+</div>
+<p id="peak-selection" role="status"></p>
+<p id="peak-state"></p>
+<p id="peak-caution"></p>
+<details id="peak-detail">
+<summary>Inspect all peaks and age histories</summary>
+<p>Each row counts how many of 1,000 fixed-depth age histories put at least one onset within the chosen span. This varies dating alone. Published age limits also include uncertainty in the onset itself. BP means before 1950.</p>
+<div class="table-scroll"><table id="peak-table">
+<caption>Local highs from younger to older. Rows outside the selected rank are excluded from totals.</caption>
+<thead><tr><th scope="col">ka BP</th><th scope="col" id="peak-unit">Strength</th><th scope="col">In rank</th>
+<th scope="col">Onsets</th><th scope="col">Histories</th><th scope="col">Earlier sea level (m)</th></tr></thead>
+<tbody></tbody></table></div>
+</details>
+<p><button type="button" id="peak-download">Download all peaks (CSV)</button> <a id="peak-share">Link to this view</a></p>
+<p class="controls"><a href="guides/ice-ages.html#counting-skipped-peaks">Calculation and sources</a> <a id="peak-deep" href="deep-time.html?example=sunlight#deep-onsets">Check age histories and offsets in Deep Time →</a></p>
+</div>
+</section>
 <section class="comparison" id="glacial-severity">
 <h2>Did colder summers precede deeper sea-level lows?</h2>
-<p>For each of the six full terminations, CADENCE finds the lowest sea-level sample in the preceding 30,000 years. It compares how low sea level fell with sunlight at 65° N in the millennia leading up to that low.</p>
+<p>For each of the six full terminations, CADENCE finds the lowest sea-level sample in the preceding 30,000 years. It compares how low sea level fell with sunlight at 65° N in the millennia leading up to that low. A positive rank correlation means lower sunlight or fewer bright days accompany deeper lows.</p>
 <label for="severity-metric">Sunlight measure</label>
-<select id="severity-metric"><option value="solstice">June-solstice daily flux</option><option value="summer">March-to-September total energy</option><option value="excess">Summer energy above 275 W/m²</option></select>
+<select id="severity-metric"><option value="solstice">June-solstice daily flux</option><option value="summer">March-to-September total energy</option><option value="excess">Energy in excess of 275 W/m²</option><option value="qualifying">Full energy on days above 275 W/m²</option><option value="duration">Days above 275 W/m²</option></select>
 <label for="severity-window">Sunlight averaging window before each low</label>
 <select id="severity-window"><option value="5">5,000 years</option><option value="10" selected>10,000 years</option><option value="20">20,000 years</option></select>
-<p id="severity-status" role="status">Load La2004 to compare sunlight and sea-level lows.</p>
+<p id="severity-status" role="status">Comparing sunlight and sea-level lows…</p>
+<p><a id="severity-onsets" href="deep-time.html?example=sunlight#deep-onsets">Compare peaks in this measure with the six onsets using the packaged orbit</a></p>
 <div class="table-scroll"><table id="severity-scores" hidden>
 <caption>Rank correlation with deeper sea-level lows</caption>
 <thead><tr><th scope="col">Sunlight calculation</th><th scope="col">Spearman ρ</th><th scope="col">Range omitting one low at a time</th></tr></thead>
@@ -98,20 +185,32 @@
 <thead><tr><th scope="col">Following termination</th><th scope="col">Low (ka BP)</th><th scope="col">Sea level (m)</th><th scope="col">Published sea-level interval (m)</th><th scope="col" id="severity-units">Combined sunlight (W/m²)</th></tr></thead>
 <tbody></tbody>
 </table></div>
-<p>A positive score means lower summer sunlight accompanies deeper sea-level lows. The tilt-only calculation uses a circular orbit. The orbital-distance calculation keeps tilt fixed at 23.44° and lets perihelion and eccentricity vary. The combined calculation varies all three. This six-event comparison uses the central sea-level reconstruction and its published ages. The sea-level intervals do not enter the ranking. <a href="guides/ice-ages.html#testing-glacial-severity">Methods and results</a></p>
+<p>The tilt-only calculation uses a circular orbit. The orbital-distance calculation keeps tilt fixed at 23.44° and lets perihelion and eccentricity vary. The combined calculation varies all three. The rankings use central sea levels and the published ages. <a href="guides/ice-ages.html#testing-glacial-severity">Methods and results</a></p>
+<details id="severity-trials" hidden>
+<summary>How much does it matter which measure I pick?</summary>
+<p>These are all 15 combined-orbit rank correlations. Select any score to inspect the six lows above. Positive values indicate less sunlight or shorter bright seasons before deeper lows.</p>
+<div class="table-scroll"><table id="severity-grid">
+<caption>Spearman ρ by averaging window</caption>
+<thead><tr><th scope="col">Sunlight at 65° N</th><th scope="col">5 kyr</th><th scope="col">10 kyr</th><th scope="col">20 kyr</th></tr></thead>
+<tbody></tbody>
+</table></div>
+<p id="severity-best"></p>
+<p id="severity-reference" role="status"></p>
+<p>The check keeps the six dates fixed and tries all 720 assignments of sea-level depths to those dates. It compares magnitudes, so either direction counts. It assumes the depths can be exchanged. Ice sheets may share long-term changes that this exercise cannot represent. <a href="guides/ice-ages.html#testing-15-choices">Interpret the counts</a></p>
+<button type="button" id="severity-csv">Download the 15 comparisons (CSV)</button>
+</details>
 </section>
 <section class="comparison" aria-labelledby="beats-title">
 <h2 id="beats-title">Long Milankovitch beats</h2>
-<p id="beats-status">Open the full La2004 file above to explore 8 million years.</p>
+<p id="beats-status">Loading orbital cycles…</p>
 <label for="beats-mode">Display</label>
 <select id="beats-mode"><option value="range">Local amplitude (half the rolling range)</option><option value="raw">Original orbital values</option></select>
 <h3>Obliquity (°)</h3>
-<canvas id="deep-tilt" width="960" height="250" role="img" aria-label="Obliquity or its local amplitude over eight million years"></canvas>
+<canvas id="deep-tilt" width="960" height="250" role="img" aria-label="Obliquity or its local amplitude" aria-describedby="beats-status"></canvas>
 <h3>Eccentricity</h3>
-<canvas id="deep-eccentricity" width="960" height="250" role="img" aria-label="Eccentricity or its local amplitude over eight million years"></canvas>
+<canvas id="deep-eccentricity" width="960" height="250" role="img" aria-label="Eccentricity or its local amplitude" aria-describedby="beats-status"></canvas>
 <p>La2004 includes obliquity modulation near 1.2 million years and eccentricity modulation near 2.4 million years. The amplitude view uses centered windows of 101 kyr and 405 kyr respectively. It retains other frequencies as well. <a href="https://doi.org/10.1051/0004-6361:20041335">Laskar et al. (2004)</a></p>
 </section>
-<p>Both plots use thousands of years before 1950. The sea-level band shows reconstruction uncertainty in meters. Assess dating uncertainty and the chronology of the underlying records before testing lags or alignments.</p>
 </main>
 <script type="module" src="compare.js"></script>
 </html>

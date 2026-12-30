@@ -5,7 +5,7 @@
 <title>CADENCE | Find overlapping events</title>
 <link rel="stylesheet" href="style.css">
 <header><strong>CADENCE</strong><nav><a href="./">Quick search</a><a href="guides/overlap.html">Overlap walkthrough</a><a href="guides/">Explorers and guides</a></nav></header>
-<main>
+<main class="overlap-search">
 <h1>When did these last happen together?</h1>
 <p>Choose two or more events. CADENCE finds the latest group in which every selected event falls within your chosen number of calendar days.</p>
 <p><a href="#event-result-title">Jump to the overlap timeline</a></p>
@@ -13,6 +13,7 @@
 <summary>Other ways to compare events</summary>
 <ul>
 <li><a href="conjunctions.html">Find close approaches in the sky</a></li>
+<li><a href="planet-groups.html#mars-star">Compare Mars–star crossings with one or two calendar series</a></li>
 <li><a href="deep-time.html">Compare events over millions of years</a></li>
 <li><a href="eclipse-geometry.html">Measure and transfer lunar phase, node and eclipse dates</a></li>
 <li><a href="observations.html">Compare historical eclipse reports with calculations</a></li>
@@ -20,6 +21,7 @@
 </details>
 <section>
 <h2>Choose events</h2>
+<p><a href="sources/?view=events">Browse event series by topic, evidence and year</a> to start a comparison from the downloadable archives.</p>
 <div class="controls">
 <label>Filter event names <input id="event-filter" type="search" placeholder="e.g. lunar, perihelion, Venus"></label>
 <button type="button" id="clear-events">Clear selections</button>
@@ -27,9 +29,9 @@
 <div id="event-options" class="event-options" role="group" aria-label="Dated events"></div>
 <p id="event-filter-status" role="status"></p>
 <div class="controls">
-<label for="event-after">On or after (optional UTC date)</label>
+<label for="event-after">On or after (optional date)</label>
 <input id="event-after" type="text" placeholder="YYYY-MM-DD">
-<label for="event-before">On or before (UTC date)</label>
+<label for="event-before">On or before (calendar date)</label>
 <input id="event-before" type="text" value="2026-12-27">
 <label for="event-window">Maximum span (days)</label>
 <input id="event-window" type="number" min="0" step="1" value="21">
@@ -37,13 +39,14 @@
 <select id="event-certainty"><option value="possible">Possible</option><option value="guaranteed">Guaranteed</option></select>
 </div>
 <p id="event-history" role="status">Loading the historical event archive…</p>
+<p id="archive-warning" role="alert"></p>
 <button id="load-ancient-eclipses">Load five millennia of eclipses</button>
 <p id="ancient-eclipse-status" role="status">NASA’s calculated eclipse catalog covers 2000 BCE through 3000 CE. Ancient dates are converted to the proleptic Gregorian calendar.</p>
 <p><a href="data/eclipses-five-millennia.tsv" download>Five-millennium eclipse TSV</a></p>
 <button id="load-modeled-events" type="button">Load planetary, lunar and seasonal dates (1900–2100)</button>
 <p id="modeled-events-status" role="status">Includes oppositions, conjunctions with the Sun, elongations, transits, lunar phases, lunar nodes and apsides, Earth apsides, and each named season. <a href="guides/planetary.html#modeled-event-archive">Methods and coverage</a></p>
 <p><a href="data/modeled-events.tsv" download>Modeled events TSV</a></p>
-<p>Planetary entries are selected dates from the 2026 NAOJ calendar, converted from Japan time to UTC. <a href="https://eco.mtk.nao.ac.jp/cgi-bin/koyomi/cande/phenomena_f_en.cgi">NAOJ planetary calendar</a> · <a href="data/sky-history.tsv" download>Sky history TSV</a> · <a href="data/cadence-history.tsv" download>Historical cadence dates TSV</a> · <a href="guides/history.html">Search the full historical inventory</a></p>
+<p>Planetary entries are selected dates from the 2026 NAOJ calendar, converted from Japan time to UTC. <a href="https://eco.mtk.nao.ac.jp/cgi-bin/koyomi/cande/phenomena_fy_en.cgi?year=2026">NAOJ planetary calendar</a> · <a href="sources/?view=events#source-clocks">Check original dates</a> · <a href="data/sky-history.tsv" download>Sky history TSV</a> · <a href="data/cadence-history.tsv" download>Historical cadence dates TSV</a> · <a href="guides/history.html">Search the full historical inventory</a></p>
 <label for="event-file">Add your event dates (TSV)</label>
 <input id="event-file" type="file" accept=".tsv,.txt">
 <p>Use tab-separated columns <code>event</code>, <code>date</code>, <code>source</code> for exact dates, or <code>event</code>, <code>start</code>, <code>end</code>, <code>source</code> for inclusive date ranges. Use ISO dates such as <code>2026-01-03</code>, or signed six-digit years such as <code>-002799-01-01</code>. The file stays in this browser.</p>
@@ -52,6 +55,7 @@
 <section class="comparison" aria-labelledby="event-result-title">
 <h2 id="event-result-title">Latest matching window</h2>
 <p id="event-result" role="status">Loading this comparison…</p>
+<p id="event-counterparts" hidden>These archives include dates for the same event. A match between them checks calendar agreement. <a href="guides/source-review.html#near-midnight">Why one day can matter</a></p>
 <div id="overlap-visual" class="overlap-visual" hidden>
 <div class="controls">
 <label>Timeline span <select id="timeline-span"><option value="45">45 days</option><option value="365" selected>1 year</option><option value="3652">10 years</option><option value="36525">100 years</option><option value="all">All loaded dates</option></select></label>
@@ -75,14 +79,20 @@
 <button id="download-overlap-bundle" type="button" disabled>Download research bundle</button>
 <label>Open a research bundle <input id="open-overlap-bundle" type="file" accept=".json,application/json" disabled></label>
 </div>
-<p id="overlap-bundle-status" role="status">Bundles include the selected event records and any imported TSV files.</p>
-<p><span id="overlap-snapshot" role="status"></span> <a href="data/catalog.json">Dataset manifest</a></p>
+<p id="overlap-bundle-status" role="status">Bundles include the selected records, available archive credits and complete copies of imported TSV files. Check for private data before sharing.</p>
+<p><span id="overlap-snapshot" role="status"></span> <a href="sources/">Current data sources</a> · <a href="data/catalog.json">Dataset manifest</a></p>
+<details id="credit-details" hidden>
+<summary>Source credits for the selected records</summary>
+<ul id="selection-credits"></ul>
+<p id="other-sources"></p>
+<p>Counts include the full selected series before applying your date window. Check the source terms before sharing a bundle. <a href="guides/source-review.html#research-bundles">Reading the credits</a></p>
+</details>
 <p>A match is a timing overlap within the records searched. It does not imply that the bodies were close together in the sky or that one event caused another.</p>
 <p>For a possible match, each range must contain at least one date inside the window. For a guaranteed match, every date in every selected range must fit inside it. The guarantee is conditional on the input bounds.</p>
 <details>
 <summary>Loaded dates for the selected event types</summary>
 <table><thead><tr><th scope="col">Event</th><th scope="col">First date</th><th scope="col">Last date</th><th scope="col">Records</th></tr></thead><tbody id="event-coverage"></tbody></table>
-<p>First and last dates describe the loaded records. Imported series may have gaps.</p>
+<p>First and last dates describe the loaded records. There can be gaps. The finder compares calendar labels. It makes no additional time zone conversions. <a href="guides/source-review.html#calendar-series">Check the clocks and precision</a></p>
 </details>
 </section>
 <section class="comparison" id="chance-baseline"><h2>Chance baseline</h2>

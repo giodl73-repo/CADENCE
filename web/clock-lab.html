@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CADENCE | How long was that day?</title>
+<link rel="stylesheet" href="style.css">
+<header><a href="index.html">CADENCE</a><nav><a href="overlap.html">Find overlaps</a><a href="orientation.html">Orientation</a><a href="guides/clock-lab.html">Methods and sources</a><a href="guides/">All guides</a></nav></header>
+<main class="observatory">
+<h1>How long was that day?</h1>
+<p>Rank Earth’s rotation records, step through an extra second and see how an uncertain clock shifts an eclipse track. All three use the same unit of time. They measure different things.</p>
+<p><a href="#rotation">Rank days</a> · <a href="#epoch">Convert time</a> · <a href="#shift">Shift a shadow</a></p>
+<section id="rotation" class="comparison">
+<h2>Longest and shortest days</h2>
+<p>A value of +1 ms means a rotation day 0.001 second longer than 86,400 SI seconds. The IERS C04 snapshot runs from 1962-01-01 to 2026-11-29. Each value estimates the length of day at 00:00 UTC.</p>
+<form id="rotation-form" aria-controls="rotation-results">
+<details><summary>Use a local IERS file</summary><p>Choose a 21-column C04 midnight text file with UT1−UTC and LOD errors. Change the dates to match its coverage. The file stays in this tab. A shared URL restores the date filters on the bundled series.</p>
+<label>Optional C04 text file <input id="c04" type="file" accept=".txt,.dat,text/plain"></label> <button type="button" id="reset-c04">Use bundled record</button></details>
+<div class="quick-grid">
+<label>First date <input name="begin" type="date" value="1962-01-01" min="1962-01-01" max="2100-12-31" step="1" required></label>
+<label>Last date <input name="finish" type="date" value="2026-11-29" min="1962-01-01" max="2100-12-31" step="1" required></label>
+<label>Rank first <select name="order"><option>Longest</option><option>Shortest</option></select></label>
+<label>Rows to show <input name="count" type="number" value="8" min="1" max="50" step="1" required></label>
+</div>
+<button>Rank estimates</button> <span role="status">Loading…</span>
+</form>
+<div id="rotation-results" hidden>
+<p id="rotation-summary"></p>
+<canvas id="history" width="1000" height="325" aria-label="Length of day excess in milliseconds with the selected extremes highlighted"></canvas><p id="history-note"></p><div class="table-scroll result-rows reader-results" tabindex="0" aria-label="Calculation results"><table><thead><tr><th>UTC date</th><th>Excess (ms)</th><th>LOD error (ms)</th><th>UT1−UTC (s)</th><th>UT1 error (s)</th><th>Earth angle (°)</th></tr></thead><tbody id="ranks"></tbody></table></div><p><a id="rank-csv" download>Save all selected daily estimates</a> · <a id="rank-tsv" download>Save ranked dates for Find overlaps</a></p>
+</div>
+<p>Gold marks the ranked dates. Errors are the reported formal errors. The overlap count compares ± one reported error, ignoring covariance. The chart leaves missing dates unconnected. <a href="?order=Shortest&amp;begin=2020-01-01#rotation">Try recent short days</a>.</p>
+<p><a href="guides/clock-lab.html#q233">When was the longest day actually measured by Earth rotation records?</a> · <a href="guides/clock-lab.html#q273">What do observers measure to determine UT1, and how does a measurement become a time value?</a> · <a href="guides/clock-lab.html#q287">How can Earth speed up temporarily if its rotation is slowing over the long term?</a></p>
+</section>
+<section id="epoch" class="comparison">
+<h2>J2000 TT and UTC</h2>
+<p>Count SI seconds from 2000-01-01 at 12:00:00 Terrestrial Time (TT), or enter a UTC clock reading. The leap table covers 1972 through 2026. Results include the second on either side when available.</p>
+<form id="epoch-form" aria-controls="epoch-results">
+<div class="quick-grid">
+<label>Convert from <select name="direction"><option value="TT">Seconds from J2000 TT</option><option value="UTC">UTC date and clock</option></select></label>
+<label>TT seconds from J2000 <input name="seconds" type="number" value="0" min="-1000000000" max="1000000000" step="0.001" required></label>
+<label>UTC date <input name="utcDate" type="date" value="2016-12-31" min="1972-01-01" max="2026-12-31" step="1" required></label>
+<label>UTC clock including seconds <input name="utcClock" type="text" value="23:59:60" maxlength="12" required></label>
+</div>
+<button>Convert</button> <span role="status">Loading…</span>
+</form>
+<div id="epoch-results" hidden>
+<p id="epoch-summary"></p>
+<div class="table-scroll result-rows reader-results" tabindex="0" aria-label="Calculation results"><table><thead><tr><th>TT seconds from J2000</th><th>UTC</th><th>TAI−UTC (s)</th><th>TT−UTC (s)</th></tr></thead><tbody id="labels"></tbody></table></div><p><a id="clock-csv" download>Save clock readings</a></p>
+</div>
+<p><a href="?direction=UTC#epoch">Step through the leap second at the end of 2016</a>. Use TT for this epoch. A count labeled TDB, GPS, Unix or spacecraft clock needs its own conversion.</p>
+<p><a href="guides/clock-lab.html#q263">How do I convert seconds since the J2000 terrestrial time epoch into UTC timestamps?</a> · <a href="guides/clock-lab.html#q222">What is the term for skipping a second, and is there an equivalent for omitting a calendar day?</a> · <a href="guides/clock-lab.html#q245">Why don’t leap seconds correct the difference between the Gregorian and tropical years?</a></p>
+</section>
+<section id="shift" class="comparison">
+<h2>How far could an eclipse path move?</h2>
+<p>Hold the inertial shadow fixed and change ΔT = TT − UT1. A larger ΔT means Earth has turned less by the same TT, moving the ground longitude east. Enter a scenario of your own.</p>
+<form id="shift-form" aria-controls="shift-results">
+<div class="quick-grid">
+<label>Change in ΔT (seconds) <input name="delta" type="number" value="60" min="-3600" max="3600" step="0.1" required></label>
+<label>Latitude (° north) <input name="latitude" type="number" value="45" min="-90" max="90" step="any" required></label>
+</div>
+<button>Estimate the shift</button> <span role="status">Loading…</span>
+</form>
+<div id="shift-results" hidden>
+<p id="shift-summary"></p>
+<div class="table-scroll result-rows reader-results" tabindex="0" aria-label="Calculation results"><table><thead><tr><th>Latitude</th><th>Longitude shift</th><th>Along parallel (km)</th></tr></thead><tbody id="shifts"></tbody></table></div>
+</div>
+<p>Distance follows the latitude circle on a sphere of radius 6,371 km. Actual visibility needs the track angle, local topography, path width and the position of your site.</p>
+<p><a href="guides/clock-lab.html#q212">How much could unknown changes in Earth’s rotation disrupt an eclipse prediction made 600 years ahead?</a></p>
+</section>
+</main>
+<script type="module" src="clock-lab.js"></script>
+</html>

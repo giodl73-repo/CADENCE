@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CADENCE | When does a configuration return?</title>
+<link rel="stylesheet" href="style.css">
+<header><a href="index.html">CADENCE</a><nav><a href="planet-groups.html">Planet groups</a><a href="overlap.html">Find overlaps</a><a href="guides/return-search.html">Methods and sources</a><a href="guides/">All guides</a></nav></header>
+<main class="observatory">
+<h1>When does a configuration return?</h1>
+<p>Pick a date and ask how closely the planets and moons repeat their positions. Or compare a pair in the ancient sky and check whether an observer could have seen it.</p>
+<p><a href="#configuration">Repeat a pattern</a> · <a href="#gulf">Ancient sky</a></p>
+<section id="configuration" class="comparison">
+<h2>Find a near return</h2>
+<p>Compare the direction of each planet from the Sun, and each moon from its parent. Keep the axes fixed or rotate the entire configuration to align Earth’s longitude. Use a larger tolerance to see which body sets the limit.</p>
+<form id="configuration-form" aria-controls="configuration-results">
+<div class="quick-grid">
+<label>Reference day at 00:00 UT <input name="anchor" type="date" value="2026-01-01" min="1900-01-01" max="2099-12-31" step="1" required></label>
+<label>Planets <select name="system"><option value="All">All eight</option><option value="Inner">Mercury through Mars</option><option value="Outer">Earth and four outer planets</option><option value="Venus">Earth and Venus</option><option value="Mars">Earth and Mars</option><option value="Jupiter">Earth and Jupiter</option></select></label>
+<label>Add planet-centered motions <select name="moons"><option value="Both">Moon and four Galilean moons</option><option value="Moon">Moon about Earth</option><option value="Galilean">Four moons about Jupiter</option><option value="None">No moons</option></select></label>
+<label>Direction reference <select name="align"><option value="Relative">Rotate to Earth’s longitude</option><option value="Fixed">Fixed J2000 directions</option></select></label>
+<label>Angular tolerance per body (°) <input name="radiusDeg" type="number" value="10" min="0.001" max="180" step="any" required></label>
+<label>Distance tolerance (%, 0 ignores) <input name="radiusPct" type="number" value="0" min="0" max="100" step="any" required></label>
+<label>Skip first days <input name="skip" type="number" value="100" min="1" max="36000" step="1" required></label>
+<label>Last day after reference <input name="horizon" type="number" value="3653" min="2" max="36000" step="1" required></label>
+<label>Sample every (hours) <select name="stride"><option>6</option><option>3</option><option>1</option><option>12</option><option>24</option></select></label>
+</div>
+<button>Compare configurations</button> <span role="status">Loading…</span>
+</form>
+<div id="configuration-results" hidden>
+<p id="configuration-summary"></p>
+<p id="best-match"></p>
+<canvas id="scores" width="1000" height="325" aria-label="Worst error divided by its allowed tolerance at each sample, with the acceptance threshold at one"></canvas>
+<p>One or below passes every selected test. Teal follows the sampled scores, gold marks the cutoff and pink marks the best time found.</p>
+<h3>Each body's difference at the best time</h3>
+<div class="table-scroll result-rows reader-results" tabindex="0" aria-label="Calculation results"><table><thead><tr><th>Body</th><th>Direction change</th><th>Distance change</th></tr></thead><tbody id="members"></tbody></table></div>
+<h3>Best local minima checked</h3>
+<div class="table-scroll result-rows reader-results" tabindex="0" aria-label="Calculation results"><table><thead><tr><th>Time UT</th><th>Max angle</th><th>Max distance change</th><th>Limiting test</th><th>Score</th><th>Within limits?</th></tr></thead><tbody id="minima"></tbody></table></div>
+<p><a id="minima-csv" download>Save minima CSV</a> <a id="returns-tsv" download>Save qualifying dates for Find overlaps</a></p>
+</div>
+<p>Refines up to 24 of the most promising sampled minima. Short matches can fall between steps. Try <a href="?system=Venus&amp;moons=None&amp;radiusDeg=2#configuration">Earth and Venus</a>, then <a href="?system=Venus&amp;moons=Moon&amp;radiusDeg=2#configuration">add the Moon</a>. Import the TSV in <a href="overlap.html">Find overlaps</a>.</p>
+<p><a href="guides/return-search.html#q259">How long before the planets and their moons repeat an entire relative configuration?</a></p>
+</section>
+<section id="gulf" class="comparison">
+<h2>A conjunction over the Persian Gulf</h2>
+<p>Inspect Jupiter and Venus in 4 BCE or Mercury in 2 BCE. The three short DE441 tracks include every geocentric approach below 10° found in those two years. Each spans four days on either side of minimum separation. Change the site and Earth rotation assumptions.</p>
+<form id="gulf-form" aria-controls="gulf-results">
+<div class="quick-grid">
+<label>Latitude (° north) <input name="gulfLat" type="number" value="26" min="-89.99" max="89.99" step="any" required></label>
+<label>Longitude (° east) <input name="gulfLon" type="number" value="51" min="-180" max="180" step="any" required></label>
+<label>Display dates in <select name="calendar"><option>Gregorian</option><option>Julian</option></select></label>
+<label>Assumed TT − UT1 (s) <input name="dt" type="number" value="10580" min="5000" max="16000" step="any" required></label>
+<label>Try ± seconds <input name="uncertainty" type="number" value="260" min="0" max="2400" step="any" required></label>
+<label>Both planets above (°) <input name="floorG" type="number" value="5" min="0" max="80" step="any" required></label>
+<label>Sun below horizon by (°) <input name="dawn" type="number" value="6" min="0" max="24" step="any" required></label>
+</div>
+<button>Compare the ancient approaches</button> <span role="status">Loading…</span>
+</form>
+<div id="gulf-results" hidden>
+<p id="gulf-summary"></p>
+<div class="table-scroll result-rows reader-results" tabindex="0" aria-label="Calculation results"><table><thead><tr><th>Pair</th><th>Minimum (UT1)</th><th>Site / Earth gap</th><th>Equal longitude (UT1)</th><th>Closest qualifying view (UT1)</th><th>View gap</th></tr></thead><tbody id="ancient"></tbody></table></div>
+<h3>Check one encounter</h3>
+<label>Show <select id="encounter"><option value="0">Venus · May 4 BCE</option><option value="1">Mercury · July 2 BCE</option><option value="2">Mercury · August 2 BCE</option></select></label>
+<p id="encounter-time"></p>
+<canvas id="gulf-chart" width="1000" height="325" aria-label="Jupiter, the companion and the Sun in degrees above the horizon within one day of minimum separation"></canvas>
+<p>Hours before or after the site minimum. Teal is Jupiter, gold is the other planet and pink is the Sun. Dashed lines show the two altitude limits. The planet tracks can nearly coincide.</p>
+<div class="table-scroll result-rows reader-results" tabindex="0" aria-label="Calculation results"><table><thead><tr><th>TT − UT1 (s)</th><th>Closest (UT1)</th><th>Local mean time</th><th>Angle</th><th>Jupiter altitude</th><th>Companion</th><th>Sun</th></tr></thead><tbody id="uncertainties"></tbody></table></div>
+<p><a id="ancient-csv" download>Save the timing trials</a> · <a id="gulf-tsv" download>Save central estimates for Find overlaps</a></p>
+</div>
+<p>The export for <a href="overlap.html">Find overlaps</a> uses UT1 dates in the proleptic Gregorian calendar. Local mean time uses longitude only. This geometry cannot establish that anyone saw a pair. Ancient dates and Earth rotation are uncertain.</p>
+<p><a href="guides/return-search.html#q281">When and how closely did Jupiter approach Mercury in 2 BCE and Venus in 4 BCE as seen from the Persian Gulf?</a></p>
+</section>
+</main>
+<script src="vendor/astronomy-engine-2.1.19.js"></script>
+<script type="module" src="return-search.js"></script>
+</html>
